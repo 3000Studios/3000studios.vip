@@ -1,0 +1,205 @@
+@import './styles/variables.css';
+@import './styles/theme.css';
+@import './styles/vip-luxury.css';
+@import './styles/next-gen.css';
+@import './styles/global.css';
+@import './styles/components.css';
+@import './styles/landing.css';
+@import './styles/hero-golive.css';
+@import './styles/effects.css';
+@import './styles/app.css';
+@import './styles/console.css';
+@import './styles/mobile-touch.css';
+@import './styles/admin-easy.css';
+@import './styles/stream-studio.css';
+@import './styles/live-access.css';
+@import './styles/live-experience.css';
+@import './styles/music-video-generator.css';
+@import './styles/blackscreen-fix.css';
+@import './styles/velvet-machine.css';
+@import './styles/site-polish.css';
+@import './styles/cinematic-vip.css';
+@import './styles/nav-epic.css';
+@import './styles/zombie-fx.css';
+@import './styles/dj-system.css';
+@import './styles/spark-fx.css';
+@import './styles/yt-subscriber.css';
+@import './styles/carousel-3d.css';
+@import './styles/platform-logos.css';
+@import './styles/chrome-stage.css';
+@import './styles/discover.css';
+@import './styles/fit.css';
+@import './styles/lock.css';
+@import './styles/film-world.css';
+@import './styles/premium-shell.css';
+@import './styles/mobile-polish.css';
+@import './styles/platform-finish.css';
+@import './styles/stage-fx.css';
+@import './styles/million-dollar.css';
+@import './styles/music-deck.css';
+@import './styles/song-drop.css';
+@import './styles/swipe-slider.css';
+@import './styles/gloss-system.css';
+@import './v2/tokens.css';
+@import './v2/wallpaper.css';
+@import './v2/header.css';
+@import './v2/footer.css';
+@import './v3/v3.css';
+
+.routeLoader {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(255, 211, 106, 0.12), transparent 28%),
+    linear-gradient(145deg, #050505, #10100f 48%, #16030a);
+}
+
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+:root {
+  --css-build-revision: 20260914;
+}
+
+img,
+video,
+canvas,
+iframe,
+svg {
+  max-width: 100%;
+}
+
+.consentBanner {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 9999;
+  padding: 16px;
+  background: rgba(5, 6, 10, 0.96);
+  border-top: 1px solid rgba(255, 215, 0, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.consentBannerBody {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.consentBannerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+@media (min-width: 720px) {
+  .consentBannerBody {
+    flex-direction: row;
+    text-align: left;
+    justify-content: space-between;
+  }
+  .consentBannerActions {
+    flex-shrink: 0;
+  }
+}
+
+/* Gold-themed consent banner buttons (public VIP).
+   Overrides console.css .cBtn within .consentBanner scope so the
+   cookie bar matches the cinematic gold/black theme instead of
+   falling back to default browser button styles. */
+.consentBanner .cBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  background: rgba(212, 175, 55, 0.08);
+  color: var(--md-cream, #f4efe2);
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  white-space: nowrap;
+}
+
+.consentBanner .cBtn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(212, 175, 55, 0.65);
+  background: rgba(212, 175, 55, 0.14);
+}
+
+.consentBanner .cBtn:active {
+  transform: scale(0.96);
+}
+
+.consentBanner .cBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.consentBanner .cBtn.primary {
+  background: linear-gradient(135deg, #f6dd8a, #d4af37 55%, #8a6d1c);
+  border-color: transparent;
+  color: #171204;
+  box-shadow: 0 8px 22px -4px rgba(212, 175, 55, 0.3);
+}
+
+.consentBanner .cBtn.primary:hover {
+  filter: brightness(1.08);
+}
+
+.consentBanner .cBtn.ghost {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(212, 175, 55, 0.3);
+  color: var(--md-cream, #f4efe2);
+  backdrop-filter: blur(8px);
+}
+
+.consentBanner .cBtn.ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.consentBanner .cBtn.sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.lazyYouTube {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+}
+
+.lazyYouTubePoster {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.lazyYouTubePlay {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 44px;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 1.25rem;
+}

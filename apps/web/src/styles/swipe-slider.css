@@ -1,0 +1,243 @@
+.slickHome {
+  background: #2d3042;
+  color: #efefef;
+  text-align: center;
+  min-height: 0;
+}
+
+.slickHome .main-slider {
+  position: relative;
+  width: 100%;
+  height: min(72vh, 820px);
+  min-height: 280px;
+  overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.slickHome .slickTrack {
+  display: flex;
+  height: 100%;
+  will-change: transform;
+}
+
+.slickHome .slick-slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.slickHome .slick-slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0.32;
+  z-index: 1;
+}
+
+.slickHome .slick-slide figure {
+  position: relative;
+  height: 100%;
+  margin: 0;
+}
+
+.slickHome .slide-image {
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.slickHome .slick-slide.slick-active .slide-media {
+  animation: slickSlideIn 2.4s cubic-bezier(0.4, 0.29, 0.01, 1);
+}
+
+.slickHome .caption {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  z-index: 2;
+  margin: 0;
+  padding: 14px 18px;
+  border: 3px solid #fff;
+  color: #fff;
+  font-size: clamp(22px, 5.2vw, 52px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translate(-50%, 80px);
+  max-width: min(88%, 920px);
+  width: max-content;
+  box-sizing: border-box;
+  text-align: center;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.15;
+  pointer-events: none;
+}
+
+.slickHome .slick-active .caption {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition: all 0.7s cubic-bezier(0.32, 0.34, 0, 1.62) 0.35s;
+}
+.slickHome .slick-active .caption.cap-1 {
+  transform: translate(-50%, 0) scale(1.04);
+}
+.slickHome .slick-active .caption.cap-2 {
+  letter-spacing: 0.08em;
+}
+.slickHome .slick-active .caption.cap-3 {
+  transform: translate(-50%, 0) rotate(-1.2deg);
+}
+
+.slickHome .buyBtn {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  z-index: 4;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 2px solid #fff;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.slickHome .viz {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 88px;
+  height: 64px;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+.slickHome .viz i {
+  flex: 1;
+  height: calc(12% + var(--beat, 0.2) * 88%);
+  background: linear-gradient(to top, #d4af37, #fff);
+  opacity: 0.92;
+  transform-origin: bottom center;
+  animation: vizPulse 0.38s ease-in-out infinite alternate;
+}
+@keyframes vizPulse {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.slickHome .slick-dots {
+  text-align: center;
+  padding: 16px 8px 8px;
+  max-height: 72px;
+  overflow: hidden;
+}
+
+.slickHome .slick-dots li {
+  display: inline-block;
+  margin: 0 5px 6px;
+}
+
+.slickHome .slick-dots li button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #fff;
+  opacity: 0.35;
+  cursor: pointer;
+}
+
+.slickHome .slick-dots li.slick-active button {
+  opacity: 1;
+  box-shadow: 0 0 0 2px #fff;
+  border-color: #2d3042;
+}
+
+.slickHome .slickArrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 72px;
+  border: 0;
+  background: rgba(0, 0, 0, 0.28);
+  color: #fff;
+  font-size: 42px;
+  cursor: pointer;
+}
+
+.slickHome .slickArrow.prev {
+  left: 0;
+}
+.slickHome .slickArrow.next {
+  right: 0;
+}
+
+.slickHome .container.slickCopy {
+  background: #f2f2f2;
+  color: #444;
+  line-height: 1.6;
+  padding: clamp(20px, 3vw, 36px) 0 clamp(28px, 5vw, 56px);
+}
+
+.slickHome .slickCopy .content {
+  width: 90%;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.slickHome .slickCopy a {
+  color: #2d3042;
+}
+
+@keyframes slickSlideIn {
+  from {
+    filter: blur(15px);
+  }
+  to {
+    filter: blur(0);
+  }
+}
+
+.vipSite .vipHeaderMusic {
+  z-index: 20;
+}
+
+@media (min-width: 1800px) {
+  .slickHome .main-slider {
+    height: min(68vh, 920px);
+  }
+
+  .slickHome .caption {
+    font-size: clamp(44px, 2.6vw, 72px);
+  }
+
+  .slickHome .buyBtn {
+    min-height: 48px;
+    padding-inline: 28px;
+    font-size: 1rem;
+  }
+
+  .slickHome .slickArrow {
+    width: 64px;
+    height: 96px;
+  }
+}

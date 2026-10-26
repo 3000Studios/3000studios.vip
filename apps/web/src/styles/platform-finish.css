@@ -1,0 +1,436 @@
+/* Final cohesive platform layer: responsive chrome, active navigation, song cinema and admin social control. */
+.vipHeader.vipHeader--epic {
+  width: min(100% - 1rem, 1600px);
+  min-height: clamp(4.25rem, 7vw, 5.7rem);
+  padding-inline: clamp(0.75rem, 2vw, 1.5rem);
+  margin-inline: auto;
+}
+
+/* Active nav styling is owned by nav-epic.css (gold cinematic theme).
+   The cyan/blue override that previously lived here conflicted with
+   the brand gold and was removed per the Design.md blueprint. */
+
+.vipFooter {
+  position: relative;
+  width: 100% !important;
+  max-width: none !important;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.footerReactive {
+  position: absolute;
+  inset: auto 0 0;
+  height: 72%;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: clamp(2px, 0.42vw, 8px);
+  padding-inline: 2vw;
+  opacity: calc(0.22 + var(--player-beat, 0.04));
+  pointer-events: none;
+  z-index: -1;
+  mask-image: linear-gradient(to top, #000, transparent 92%);
+}
+
+.footerReactive i {
+  width: min(2.1vw, 26px);
+  height: 90%;
+  transform-origin: bottom;
+  transform: scaleY(
+    clamp(0.08, calc(var(--player-beat, 0.04) * 2.4 + var(--footer-energy, 0.1)), 1)
+  );
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(to top, rgba(0, 96, 255, 0.05), #00c8ff 62%, #fff);
+  box-shadow: 0 0 18px rgba(0, 184, 255, 0.48);
+  transition:
+    transform 90ms linear,
+    opacity 220ms ease;
+}
+
+.cinematicSongPage {
+  max-width: 1320px;
+  touch-action: pan-y;
+}
+.songPageTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: rgba(230, 245, 255, 0.68);
+  font-size: 0.78rem;
+  margin-bottom: 1rem;
+}
+.songCinema {
+  position: relative;
+  min-height: clamp(430px, 72vh, 850px);
+  overflow: hidden;
+  border-radius: clamp(18px, 3vw, 34px);
+  border: 1px solid rgba(74, 211, 255, 0.28);
+  background: #03060d;
+  box-shadow:
+    0 34px 100px rgba(0, 0, 0, 0.62),
+    0 0 50px rgba(0, 130, 255, 0.12);
+  isolation: isolate;
+}
+.songCinemaGlow {
+  position: absolute;
+  inset: -8%;
+  background: center/cover no-repeat;
+  filter: blur(42px) saturate(1.4);
+  opacity: 0.42;
+  transform: scale(1.12);
+  transition: opacity 1.1s ease;
+}
+.songCinemaCover,
+.songCinemaVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.songCinemaCover {
+  object-fit: contain;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  filter: drop-shadow(0 28px 50px rgba(0, 0, 0, 0.62));
+  opacity: 1;
+  transform: scale(0.88);
+  transition:
+    opacity 1.15s ease,
+    transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.15s ease;
+  z-index: 1;
+}
+.songCinemaVideo {
+  opacity: 0;
+  transform: scale(1.045);
+  transition:
+    opacity 1.2s ease,
+    transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+.songCinema.is-video .songCinemaCover {
+  opacity: 0;
+  transform: scale(1.08);
+  filter: blur(18px);
+}
+.songCinema.is-video .songCinemaVideo {
+  opacity: 1;
+  transform: scale(1);
+}
+.songCinema.is-video .songCinemaGlow {
+  opacity: 0.16;
+}
+.songCinemaShade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(180deg, transparent 42%, rgba(1, 4, 12, 0.92));
+  pointer-events: none;
+}
+.songCinemaMeta {
+  position: absolute;
+  z-index: 4;
+  left: clamp(1.25rem, 4vw, 3rem);
+  right: clamp(1.25rem, 4vw, 3rem);
+  bottom: clamp(1.5rem, 5vw, 3.4rem);
+}
+.songCinemaMeta h1 {
+  max-width: 18ch;
+  margin: 0.55rem 0 0.3rem;
+  font-size: clamp(2rem, 6vw, 5.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.songCinemaMeta p {
+  margin: 0;
+  color: rgba(235, 246, 255, 0.78);
+}
+.songSwipe {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  translate: 0 -50%;
+  width: 48px;
+  height: 64px;
+  border: 1px solid rgba(110, 221, 255, 0.3);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(3, 10, 24, 0.58);
+  backdrop-filter: blur(12px);
+  font-size: 2rem;
+  cursor: pointer;
+}
+.songSwipe.previous {
+  left: 1rem;
+}
+.songSwipe.next {
+  right: 1rem;
+}
+.songControlGlass {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  backdrop-filter: blur(22px);
+  background: rgba(4, 12, 28, 0.72);
+}
+.songProgressGroup {
+  min-width: 0;
+}
+.songProgressGroup p {
+  margin: 0.45rem 0 0;
+  color: rgba(225, 242, 255, 0.67);
+  font-size: 0.8rem;
+}
+
+.songShorts {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid rgba(74, 211, 255, 0.24);
+  border-radius: clamp(18px, 3vw, 28px);
+  background: rgba(4, 12, 28, 0.62);
+}
+.songShortsHead {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.songShortsHead span {
+  color: #5cecff;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.songShortsHead h2 { margin: 0.25rem 0 0; }
+.songShortsHead a { color: #baf5ff; font-weight: 700; white-space: nowrap; }
+.songShortsRail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 30vw);
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: rgba(92, 236, 255, 0.45) transparent;
+}
+.songShortCard {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.songShortFrame {
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #02050c;
+}
+.songShortFrame iframe,
+.songShortFrame .lazyYouTubePoster {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.songShortCard > a {
+  color: rgba(237, 248, 255, 0.86);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.songShortCard > a:focus-visible,
+.songShortCard > a:hover { color: #5cecff; text-decoration: underline; }
+
+.tiktokAdminButton {
+  color: #fff !important;
+  background: linear-gradient(110deg, #25f4ee, #0f7cff 48%, #fe2c55) !important;
+  border: 0 !important;
+}
+.tiktokAdminPanel {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 50%, rgba(37, 244, 238, 0.12), transparent 34%),
+    radial-gradient(circle at 94% 14%, rgba(254, 44, 85, 0.12), transparent 35%),
+    rgba(2, 7, 18, 0.86) !important;
+}
+.tiktokAdminGrid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.4rem;
+  align-items: center;
+}
+.tiktokStatusOrb {
+  width: clamp(74px, 10vw, 112px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 30%;
+  background: linear-gradient(145deg, rgba(37, 244, 238, 0.18), rgba(254, 44, 85, 0.16));
+  border: 1px solid rgba(128, 234, 255, 0.35);
+  box-shadow: 0 0 36px rgba(0, 198, 255, 0.2);
+  font-size: 2.2rem;
+  animation: tiktokOrb 3s ease-in-out infinite;
+}
+.adminEyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: #5cecff;
+}
+.tiktokFeatureRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.tiktokFeatureRow span {
+  padding: 0.38rem 0.64rem;
+  border-radius: 999px;
+  border: 1px solid rgba(98, 215, 255, 0.23);
+  color: rgba(225, 246, 255, 0.82);
+  font-size: 0.74rem;
+}
+@keyframes tiktokOrb {
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+    box-shadow: 0 0 46px rgba(254, 44, 85, 0.25);
+  }
+}
+
+@media (max-width: 720px) {
+  .songPageTopline span {
+    display: none;
+  }
+  .songCinema {
+    min-height: 68dvh;
+    border-radius: 18px;
+  }
+  .songCinemaCover {
+    padding: 1rem;
+  }
+  .songSwipe {
+    top: auto;
+    bottom: 1rem;
+    width: 44px;
+    height: 48px;
+  }
+  .songControlGlass {
+    grid-template-columns: auto 1fr;
+  }
+  .songControlGlass .bigAction {
+    grid-column: 1/-1;
+    text-align: center;
+  }
+  .songShortsHead { align-items: start; }
+  .songShortsRail { grid-auto-columns: minmax(196px, 72vw); }
+  .tiktokAdminGrid {
+    grid-template-columns: 1fr;
+  }
+  .tiktokStatusOrb {
+    width: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vipNavLink.is-active .vipNavLabel,
+  .tiktokStatusOrb {
+    animation: none;
+  }
+  .songCinemaCover,
+  .songCinemaVideo {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* Owner console: fill the viewport without clipped previews or empty columns. */
+.vipSite:has(.adminWithNav) .vipMain,
+.vipSite:has(.adminWithNav) .console.adminWithNav,
+.vipSite:has(.adminWithNav) .console.adminWithNav .cStack {
+  width: 100%;
+  max-width: none;
+}
+.vipSite:has(.adminWithNav) .console.adminWithNav .cScroll {
+  padding-inline: clamp(12px, 2.2vw, 34px);
+}
+.adminPublicPreviewPanel .cPanelBody { padding: clamp(10px, 1.5vw, 18px); }
+.adminPreviewFrame {
+  display: block;
+  width: 100%;
+  height: clamp(560px, 78dvh, 980px);
+  min-height: 560px;
+  border: 0;
+  border-radius: 16px;
+  background: #020202;
+}
+.vipFooter,
+.vipFooter.vipFooter--slim {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: clamp(14px, 4vw, 64px);
+}
+.adminNoticeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.adminNotice {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 13px;
+  border: 1px solid rgba(91, 140, 255, 0.26);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(91, 140, 255, 0.11), rgba(6, 10, 18, 0.78));
+}
+.adminNotice.hasUpdate { border-color: rgba(52, 211, 153, 0.42); }
+.adminNotice > span { color: #4fd1c5; }
+.adminNotice p { margin: 0; line-height: 1.45; color: rgba(238, 242, 251, 0.86); }
+.adminFullLog { margin-top: 16px; border-top: 1px solid var(--c-line); padding-top: 16px; }
+.adminLogSummary { display: grid; grid-template-columns: repeat(3, auto 1fr); gap: 4px 9px; align-items: baseline; margin-bottom: 14px; }
+.adminLogSummary strong { color: #4fd1c5; font-size: 1.35rem; }
+.adminLogSummary span { color: var(--c-muted); font-size: 12px; }
+.adminFullLog ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 430px; overflow: auto; }
+.adminFullLog li { display: grid; grid-template-columns: minmax(140px, auto) minmax(160px, .45fr) 1fr; gap: 10px; padding: 11px 12px; border-radius: 10px; background: rgba(7, 11, 20, .62); border: 1px solid var(--c-line); }
+.adminFullLog time { color: var(--c-faint); font-size: 12px; }
+.adminFullLog p { margin: 0; color: var(--c-muted); overflow-wrap: anywhere; }
+.adminLogLimit { margin: 14px 0 0; font-size: 12px; }
+.advisorSafety { margin: 10px 0 0; font-size: 12px; }
+.studioBackgroundGuard {
+  display: grid;
+  gap: 3px;
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(52, 211, 153, .35);
+  border-radius: 10px;
+  background: rgba(6, 78, 59, .22);
+}
+.studioBackgroundGuard.limited { border-color: rgba(251, 191, 36, .4); background: rgba(120, 53, 15, .22); }
+.studioBackgroundGuard strong { color: #6ee7b7; }
+.studioBackgroundGuard.limited strong { color: #fde68a; }
+.studioBackgroundGuard span { color: rgba(238, 242, 251, .72); font-size: 12px; line-height: 1.4; }
+
+@media (max-width: 1359px) {
+  .prodStudio { grid-template-columns: 1fr !important; }
+  .prodStudioPreview { position: relative; top: auto; }
+  .prodStudioPreview .studioPreviewFrame { min-height: 0; height: auto; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 760px) {
+  .adminPreviewFrame { height: 72dvh; min-height: 520px; border-radius: 12px; }
+  .adminNoticeGrid { grid-template-columns: 1fr; }
+  .adminLogSummary { grid-template-columns: auto 1fr; }
+  .adminFullLog li { grid-template-columns: 1fr; gap: 4px; }
+  .vipSite:has(.adminWithNav) .console.adminWithNav .cTopbar { align-items: flex-start; flex-wrap: wrap; }
+  .vipSite:has(.adminWithNav) .cTopbarRight { width: 100%; margin-left: 0; justify-content: stretch; }
+  .vipSite:has(.adminWithNav) .cTopbarRight > * { flex: 1; justify-content: center; }
+}
+@media (max-width: 420px) {
+  .adminPreviewFrame { height: 68dvh; min-height: 460px; }
+  .vipFooter { padding-inline: 12px; }
+}

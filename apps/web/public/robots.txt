@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /vault
+Disallow: /admin
+Disallow: /agent
+
+Sitemap: https://3000studios.vip/sitemap.xml

@@ -1,0 +1,118 @@
+/* Public visual finish: one type system and restrained moving-gloss treatment. */
+:root {
+  --font-display: 'Syne', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --md-font-display: 'Syne', ui-sans-serif, system-ui, sans-serif;
+  --md-font-body: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+}
+
+.vipSite :is(h1, h2, h3, .brandName, .cardTitle, .kpiValue) {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.vipSite :is(button, .md-btn, .md-chip, .studioButton, .bigAction, .vipNavLink, .vipNavCta, .ytCta, .globalMusicToggle, .songSwipe, .playBig, .cBtn) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.vipSite :is(button, .md-btn, .md-chip, .studioButton, .bigAction, .vipNavLink, .vipNavCta, .ytCta, .globalMusicToggle, .songSwipe, .playBig, .cBtn)::after {
+  content: '';
+  position: absolute;
+  inset: -120% -52%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    108deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.12) 46%,
+    rgba(255, 255, 255, 0.52) 50%,
+    rgba(255, 255, 255, 0.12) 54%,
+    transparent 60%
+  );
+  transform: translateX(-68%) rotate(12deg);
+  animation: buttonGloss 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.vipSite :is(button, .md-btn, .md-chip, .studioButton, .bigAction, .vipNavLink, .vipNavCta, .ytCta, .globalMusicToggle, .songSwipe, .playBig, .cBtn):is(:hover, :focus-visible)::after {
+  animation-duration: 1.25s;
+}
+
+.vipSite :is(button, .md-btn, .md-chip, .studioButton, .bigAction, .vipNavLink, .vipNavCta, .ytCta, .globalMusicToggle, .songSwipe, .playBig, .cBtn) :is(svg, .globalMusicToggleIcon) {
+  filter: drop-shadow(0 0 7px rgba(246, 221, 138, 0.48));
+  transition: filter 220ms ease, transform 220ms var(--md-ease, ease);
+}
+
+.vipSite :is(button, .md-btn, .md-chip, .studioButton, .bigAction, .vipNavLink, .vipNavCta, .ytCta, .globalMusicToggle, .songSwipe, .playBig, .cBtn):is(:hover, :focus-visible) :is(svg, .globalMusicToggleIcon) {
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.72)) drop-shadow(0 0 18px rgba(212, 175, 55, 0.64));
+  transform: scale(1.08);
+}
+
+.vipSite .vipHeader,
+.vipSite .vipFooter,
+.vipSite .songShorts,
+.vipSite .md-pay-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* The home footer only contains platform links. Its page wrapper normally uses
+   a three-row grid, which can stretch this final row into an empty stage.
+   Make the compact route a normal document flow and keep the footer content-sized. */
+.vipSite.is-compact {
+  display: block;
+}
+
+.vipSite.is-compact .md-scope {
+  min-height: 0;
+}
+
+.vipSite.is-compact .vipFooter.vipFooter--slim {
+  min-height: 0 !important;
+  min-block-size: 0 !important;
+  height: auto !important;
+  gap: 0.75rem;
+  padding: 0.85rem max(1rem, env(safe-area-inset-right, 0px)) max(0.85rem, env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px)) !important;
+}
+
+/* Footer-only artwork was the visible empty panel in the compact home route.
+   Keep the real platform links, but reserve the stage treatment for full pages. */
+.vipSite.is-compact .vipFooter--slim .chromeWall,
+.vipSite.is-compact .vipFooter--slim .footerReactive {
+  display: none;
+}
+
+/* The compact home has no footer copy or required controls. Removing its empty
+   container prevents a blank final panel after the last home section. */
+.vipSite.is-compact .vipFooter--slim {
+  display: none !important;
+}
+
+/* Keep public-page footers content-sized. Earlier visual layers reserved a
+   large stage and bottom-dock clearance here, leaving a visible blank panel
+   after the legal links on non-compact routes. The dock is fixed, so its
+   clearance belongs to page content rather than the document footer. */
+.vipSite .vipFooter {
+  min-height: 0 !important;
+  min-block-size: 0 !important;
+  align-content: start;
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px)) !important;
+}
+
+@keyframes buttonGloss {
+  0%, 64% { opacity: 0; transform: translateX(-68%) rotate(12deg); }
+  70% { opacity: 0.8; }
+  82% { opacity: 0; transform: translateX(68%) rotate(12deg); }
+  100% { opacity: 0; transform: translateX(68%) rotate(12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vipSite :is(button, .md-btn, .md-chip, .studioButton, .bigAction, .vipNavLink, .vipNavCta, .ytCta, .globalMusicToggle, .songSwipe, .playBig, .cBtn)::after {
+    animation: none;
+    opacity: 0.22;
+    transform: translateX(0) rotate(12deg);
+  }
+}

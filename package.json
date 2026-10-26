@@ -1,0 +1,58 @@
+{
+  "name": "3000studios-vip",
+  "version": "1.0.0",
+  "packageManager": "npm@11.12.1",
+  "description": "",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "check:placeholders": "node scripts/check-no-placeholders.mjs",
+    "smoke:sitemap": "node scripts/smoke-sitemap.mjs",
+    "test": "turbo test",
+    "lint": "turbo lint",
+    "format": "turbo format",
+    "music-video:package": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Create-MusicVideoPackage.ps1",
+    "env:sync": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Sync-CloudflareEnv.ps1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/3000Studios/3000studios.vip.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/3000Studios/3000studios.vip/issues"
+  },
+  "homepage": "https://github.com/3000Studios/3000studios.vip#readme",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.11",
+    "eslint": "^10.12.0",
+    "playwright": "^1.61.1",
+    "prettier": "^3.8.3",
+    "turbo": "^2.9.6",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.11"
+  },
+  "overrides": {
+    "esbuild": "^0.28.1",
+    "vite": "^8.3.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "sharp@0.34.5": true,
+    "workerd@1.20260623.1": true
+  }
+}

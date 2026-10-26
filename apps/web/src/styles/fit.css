@@ -1,0 +1,166 @@
+html, body, #root { max-width: 100vw; overflow-x: hidden; }
+img, video, iframe { max-width: 100%; }
+.musicDock {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  bottom: calc(68px + env(safe-area-inset-bottom));
+  z-index: var(--z-dock, 300);
+  display: grid;
+  grid-template-columns: 44px 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  background: rgba(6, 8, 14, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #f3e6c4;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+.musicDock img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; }
+.musicDockMeta { display: grid; min-width: 0; }
+.musicDockMeta strong, .musicDockMeta span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.musicDockPlay {
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 999px;
+  border: 0;
+  background: #ffd700;
+  color: #16120a;
+  font-weight: 800;
+  cursor: pointer;
+}
+.musicDockBuy {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f6d876 0%, #d4af37 60%, #b8860b 100%);
+  color: #16120a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+}
+.musicDockBuy:hover { filter: brightness(1.08); }
+.musicVideoWall {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.musicVideoWall iframe {
+  width: 100vw;
+  height: 56.25vw;
+  min-height: 100vh;
+  min-width: 177.77vh;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 0;
+  opacity: .35;
+}
+.musicDeckPage { position: relative; z-index: 1; }
+.adminScrim { z-index: 1 !important; }
+.adminCodeModal {
+  z-index: 81;
+  width: min(440px, calc(100vw - 24px)) !important;
+}
+.adminCodeModal input {
+  min-height: 56px !important;
+  font-size: 22px !important;
+  letter-spacing: .2em;
+  background: #111 !important;
+  color: #fff !important;
+  border: 2px solid #d4af37 !important;
+}
+.ytSubBanner { display: none !important; }
+.vipMain, .discoverPage, .musicDeckPage, .cinePage { padding-bottom: calc(150px + env(safe-area-inset-bottom)) !important; }
+@media (min-width: 980px) {
+  .musicDock { left: 24%; right: 24%; bottom: 16px; }
+}
+
+/* Universal Viewport & Responsive Polish: Prevent horizontal scroll glitches across all viewports */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body, #root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  overflow-x: clip;
+}
+
+.vipSite {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: clip;
+}
+
+/* Ensure live wallpapers scale smoothly without viewport distortion */
+.liveWallpaper {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.liveWallpaperCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@media (max-width: 768px) {
+  .phoneGoLive {
+    min-height: calc(100dvh - 120px);
+  }
+}
+
+/* Visual Glitch & Filter Stabilization */
+*, *::before, *::after {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img, video, canvas {
+  image-rendering: auto;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Prevent unwanted filter jitter / color flashing during transitions */
+.liveWallpaper,
+.liveWallpaperCanvas,
+.filmGrain,
+.filmScan,
+.filmLetterbox {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Prevent stutter or jitter on camera/studio preview containers */
+.studioCanvas,
+.phoneGoLiveVideo,
+.adminPreviewFrame {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  border-radius: inherit;
+}
+
+

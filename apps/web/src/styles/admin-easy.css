@@ -1,0 +1,414 @@
+/* Admin sits in the page: public header + footer stay visible and the console scrolls */
+.console.adminWithNav {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: 1;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  overflow: visible !important;
+  grid-template-columns: 1fr !important;
+}
+.console.adminWithNav .cMain {
+  overflow: visible;
+  min-height: 0;
+}
+.console.adminWithNav .cScroll {
+  overflow: visible;
+  flex: none;
+  height: auto;
+  padding-bottom: 2.5rem;
+}
+.console.adminWithNav .cTopbar {
+  position: sticky;
+  top: var(--nav-h, 64px);
+  z-index: 3;
+}
+.vipSite:has(.adminWithNav) {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.vipSite .adminScrim.adminWithNav {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 1 !important;
+  min-height: min(70dvh, 640px);
+  padding-top: 1.25rem;
+  padding-bottom: 2rem;
+}
+.vipHeader {
+  z-index: var(--z-header, 40);
+}
+.vipHeader.vipHeader--epic {
+  z-index: var(--z-drawer, 60);
+}
+
+/* Admin Go Live — simple guided UI */
+
+.easyWhipReadyBanner {
+  border: 1px solid rgba(30, 240, 120, 0.35) !important;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 0%, rgba(30, 240, 120, 0.12), transparent 55%),
+    rgba(0, 0, 0, 0.35) !important;
+}
+.easyWhipReadyBanner strong {
+  display: block;
+  color: #1ef078;
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+.easyWhipReadyBanner p {
+  margin: 0 0 0.75rem;
+  color: rgba(244, 239, 231, 0.82);
+  line-height: 1.45;
+  font-size: 0.9rem;
+}
+.easyWhipReadyBanner a {
+  color: #ffd700;
+}
+.easyGoLiveFlow {
+  border-color: rgba(78, 156, 255, 0.42) !important;
+  background: linear-gradient(135deg, rgba(78, 156, 255, 0.12), rgba(155, 108, 255, 0.08), rgba(2, 6, 14, 0.8)) !important;
+}
+.easyFlowHead { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.easyFlowHead span { color: #b7ff4d; font: 800 .7rem/1 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
+.easyFlowHead h2 { margin: .35rem 0 0; font-size: clamp(1.1rem, 3vw, 1.45rem); }
+.easyGoLiveFlow ol { display: grid; gap: .65rem; margin: 1rem 0; padding-left: 1.35rem; color: rgba(244,239,231,.9); line-height: 1.45; }
+.studioPermissionStep { display: grid; gap: .55rem; margin-bottom: .9rem; padding: 1rem; border: 1px solid rgba(183,255,77,.42); border-radius: 14px; background: rgba(183,255,77,.07); }
+.studioPermissionStep > span { color: #b7ff4d; font: 800 .68rem/1 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
+.studioPermissionStep strong { color: #fff; font-size: 1rem; }
+.studioPermissionStep p { margin: 0; color: rgba(244,239,231,.82); line-height: 1.45; font-size: .88rem; }
+@media (max-width: 600px) { .easyFlowHead { align-items: flex-start; flex-direction: column; } .easyFlowHead .cBtn { width: 100%; justify-content: center; } }
+
+.studioPermBanner {
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  background: rgba(255, 180, 0, 0.1);
+  margin-bottom: 0.85rem;
+}
+.studioPermBanner strong {
+  display: block;
+  color: #ffd700;
+  margin-bottom: 0.35rem;
+}
+.studioPermBanner p {
+  margin: 0 0 0.65rem;
+  color: rgba(244, 239, 231, 0.82);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+.studioHelp {
+  font-size: 12px;
+  margin-top: 10px;
+  line-height: 1.45;
+}
+.easyWhipOk {
+  margin: 0.45rem 0 0;
+  color: #1ef078;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.adminStandbyWrap {
+  position: relative;
+}
+.adminStandbyNote {
+  margin: 0.75rem 0 0;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 215, 0, 0.18);
+  background: rgba(0, 0, 0, 0.35);
+  color: rgba(244, 239, 231, 0.78);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.easyGuide code {
+  font-size: 0.78em;
+  color: #ffd700;
+  word-break: break-all;
+}
+
+.adminEasyShell .adminCodeModal {
+  max-width: 440px;
+  width: calc(100vw - 32px);
+  margin: 1.5rem auto;
+  display: grid;
+  gap: 16px;
+  padding: 2rem 1.75rem;
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 215, 0, 0.14), rgba(6, 10, 20, 0.97));
+  border: 2px solid rgba(255, 215, 0, 0.45);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 35px rgba(255, 215, 0, 0.2);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  animation: adminModalEntrance 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes adminModalEntrance {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.adminEasyShell .adminCodeModal span:first-child {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffd700;
+}
+.adminEasyShell .adminCodeModal h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+.adminEasyShell .adminCodeModal p {
+  margin: 0;
+  color: rgba(226, 232, 240, 0.82);
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+.adminEasyShell .adminCodeModal label span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffd700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.adminEasyShell .adminCodeModal input {
+  width: 100%;
+  min-height: 56px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 215, 0, 0.4);
+  background: rgba(2, 6, 14, 0.95);
+  color: #ffd700;
+  padding: 10px 16px;
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.25em;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.adminEasyShell .adminCodeModal input:focus {
+  border-color: #ffd700;
+  box-shadow: 0 0 24px rgba(255, 215, 0, 0.5);
+  outline: none;
+}
+.adminError {
+  color: #ff6b6b;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 107, 107, 0.12);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+}
+.adminBackLink {
+  text-align: center;
+  color: rgba(148, 163, 184, 0.8);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.adminBackLink:hover {
+  color: #ffd700;
+}
+
+.easyStatusStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.easyChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.7);
+  color: #e2e8f0;
+}
+.easyChip.ok {
+  border-color: rgba(34, 197, 94, 0.35);
+  background: rgba(22, 101, 52, 0.25);
+  color: #bbf7d0;
+}
+.easyChip.warn {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(120, 53, 15, 0.25);
+  color: #fde68a;
+}
+.easyChip.bad {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(127, 29, 29, 0.3);
+  color: #fecaca;
+}
+.easyChip.info {
+  border-color: rgba(59, 130, 246, 0.3);
+  background: rgba(30, 58, 138, 0.25);
+  color: #bfdbfe;
+}
+
+.easyPathTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.easyPathTab {
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(2, 6, 14, 0.55);
+  color: #e2e8f0;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 15px;
+  display: grid;
+  gap: 6px;
+}
+.easyPathTab small {
+  font-weight: 600;
+  font-size: 12px;
+  color: rgba(148, 163, 184, 0.85);
+}
+.easyPathTab.active {
+  border-color: rgba(255, 215, 0, 0.45);
+  background: linear-gradient(160deg, rgba(40, 28, 8, 0.9), rgba(12, 10, 6, 0.95));
+  box-shadow: 0 0 0 1px rgba(255, 215, 0, 0.12), 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.easyGuide h3 {
+  margin: 0 0 10px;
+  color: #f6e7b0;
+  font-size: 1.05rem;
+}
+.easySteps {
+  margin: 0 0 14px;
+  padding-left: 1.2rem;
+  color: rgba(226, 232, 240, 0.88);
+  line-height: 1.55;
+  font-size: 14px;
+}
+.easySteps li { margin-bottom: 6px; }
+.easySteps a { color: #ffd700; }
+
+.easyField {
+  display: block;
+  margin-bottom: 12px;
+}
+.easyField span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(203, 213, 225, 0.75);
+}
+.easyField input {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(2, 6, 14, 0.85);
+  color: #e2e8f0;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.easyBtnRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.easyHint {
+  margin-top: 12px !important;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.easyCopyGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.easyCopyCard {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(2, 6, 14, 0.6);
+}
+.easyCopyLabel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.8);
+}
+.easyCopyCard code {
+  font-size: 12px;
+  color: #fde68a;
+  word-break: break-all;
+}
+
+.easyObsTips {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 215, 0, 0.18);
+  background: rgba(40, 28, 8, 0.35);
+  margin-bottom: 12px;
+  color: rgba(244, 239, 231, 0.88);
+  font-size: 13px;
+}
+.easyObsTips strong { color: #ffd700; }
+.easyObsTips ul {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  line-height: 1.5;
+}
+
+.easyCheatGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+.easyCheatGrid > div {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(2, 6, 14, 0.45);
+}
+.easyCheatGrid strong {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffd700;
+}
+.easyCheatGrid span {
+  font-size: 13px;
+  color: rgba(226, 232, 240, 0.9);
+  word-break: break-word;
+}
+
+@media (max-width: 900px) {
+  .easyPathTabs,
+  .easyCopyGrid {
+    grid-template-columns: 1fr;
+  }
+}

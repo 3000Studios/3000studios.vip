@@ -1,0 +1,469 @@
+/* Mobile nav auto-size, touch scroll, admin FAB, hide TEST banner */
+
+/* Remove temporary TEST hero text */
+.heroCopy > div[aria-label="TEST"] {
+  display: none !important;
+}
+
+.adminFab {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 16px 0 14px;
+  border: 1px solid rgba(246, 199, 95, 0.55);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(8, 12, 18, 0.96), rgba(2, 5, 7, 0.94));
+  color: #ffd700;
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.45),
+    0 0 20px rgba(255, 215, 0, 0.18);
+  cursor: pointer;
+  font: 900 0.78rem/1 Arial, Helvetica, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.adminFab:hover,
+.adminFab:focus-visible {
+  border-color: rgba(30, 240, 120, 0.7);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(30, 240, 120, 0.28);
+  outline: none;
+}
+
+.adminFabIcon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.adminFabLabel {
+  padding-right: 2px;
+}
+
+.adminCodeError {
+  color: #fecaca;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.adminUnlockBtn {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ffd700, #1ef078);
+  color: #06100a;
+  font: 900 0.88rem/1 Arial, Helvetica, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+@media (min-width: 1081px) {
+  .vipNav {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 4px;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .vipNav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vipNav a {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 0 10px;
+    font-size: clamp(0.62rem, 0.9vw, 0.74rem);
+    white-space: nowrap;
+  }
+
+  .ownerTag {
+    font-size: clamp(0.42rem, 0.85vw, 0.62rem);
+  }
+}
+
+@media (max-width: 1080px) {
+  .vipNav.open {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: min(70vh, 520px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 8px 0 4px;
+  }
+
+  .vipNav.open a {
+    width: 100%;
+    min-height: 46px;
+    font-size: 0.82rem;
+    justify-content: flex-start;
+    padding: 0 16px;
+  }
+}
+
+.itunesScroller,
+.noteArena,
+.messageList,
+.featureRail,
+.networkGrid,
+.blogGrid,
+.trackList {
+  touch-action: pan-y pinch-zoom;
+}
+
+.itunesScroller {
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+  user-select: none;
+}
+
+.itunesItem {
+  touch-action: manipulation;
+}
+
+@media (max-width: 720px) {
+  .heroCopy,
+  .vipSection,
+  .vipPageHero,
+  .itunesScrollerSection,
+  .adsenseSlot,
+  .videoGrid,
+  .streamPublicPanel,
+  .interactionGrid,
+  .blogGrid,
+  .sponsorGrid,
+  .noteCatcher {
+    width: min(100% - 24px, 1180px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .vipPageHero {
+    width: min(100% - 24px, 1180px) !important;
+  }
+
+  .vipMenu {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    min-width: 72px;
+    justify-self: end;
+  }
+
+  .vipHeader {
+    grid-template-columns: auto auto;
+  }
+
+  .adminFab {
+    right: 12px;
+    bottom: 14px;
+    min-height: 48px;
+    padding: 0 14px 0 12px;
+  }
+}
+
+@media (max-width: 720px) {
+  .globalPlayer--pro.globalPlayer--collapsible {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "cover meta controls"
+      "mute mute volume"
+      "hide hide hide";
+    gap: 0.45rem 0.55rem;
+    padding: 0.55rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom, 0px));
+    min-height: 0;
+    align-items: center;
+  }
+  .globalPlayer--pro.globalPlayer--collapsible .globalPlayerCover {
+    grid-area: cover;
+    width: 36px;
+    height: 36px;
+  }
+  .globalPlayer--pro.globalPlayer--collapsible .globalPlayerMeta {
+    grid-area: meta;
+    min-width: 0;
+  }
+  .globalPlayer--pro.globalPlayer--collapsible .globalPlayerMeta strong {
+    max-width: min(48vw, 200px);
+    font-size: 0.9rem;
+  }
+  .globalPlayer--pro.globalPlayer--collapsible .globalPlayerControls {
+    grid-area: controls;
+  }
+  .globalPlayer--pro.globalPlayer--collapsible .gpVolume {
+    grid-area: volume;
+    max-width: none;
+    min-width: 0;
+  }
+  .globalPlayer--pro.globalPlayer--collapsible .gpMute {
+    grid-area: mute;
+    justify-self: start;
+  }
+  .globalPlayer--pro.globalPlayer--collapsible .gpCollapseBtn {
+    grid-area: hide;
+    width: 100%;
+    margin-left: 0;
+  }
+  .globalPlayer--collapsed {
+    bottom: calc(0.55rem + env(safe-area-inset-bottom, 0px));
+    right: 0.55rem;
+    z-index: 85;
+  }
+  .adminFab {
+    bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+    right: 12px;
+  }
+  .liveOnlyFeed,
+  .livePublicStage.mobileSafe .liveOnlyFeed {
+    min-height: min(62vh, 520px);
+  }
+  .liveStreamIframe,
+  .liveOnlyFeed .cfManifestVideo,
+  .liveOnlyFeed .cfWhepPlayer {
+    width: 100%;
+    height: 100%;
+    min-height: min(55vh, 420px);
+  }
+  body {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+  html.music-bar-collapsed body {
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  }
+}
+
+/* Kill flicker sources on phones: grain, beat letters, zombie, spark loops */
+@media (max-width: 900px), (pointer: coarse) {
+  .zombieFxLayer,
+  .zombieHands,
+  .zombieDustCloud,
+  .zombieHand {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .beatGoldLetter,
+  .live3dLetter,
+  .filmGrain,
+  .velvetGrain,
+  .sparkBurst,
+  .carouselStage {
+    animation: none !important;
+  }
+
+  .beatGoldLetter,
+  .live3dLetter {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  canvas,
+  .liveWallpaper,
+  .wallpaperLayer,
+  .velvetStage {
+    animation: none !important;
+    will-change: auto !important;
+  }
+
+  .ytSubModalScrim {
+    backdrop-filter: none !important;
+    background: rgba(6, 4, 2, 0.88) !important;
+  }
+
+  .ytSubFab {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    right: 12px;
+  }
+
+  .liveStandbyBadge,
+  .liveOnAirBadge {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    z-index: 4;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font: 700 0.72rem/1 Arial, Helvetica, sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  .liveStandbyBadge {
+    background: rgba(0, 0, 0, 0.55);
+    color: #ffd36a;
+  }
+
+  .liveOnAirBadge {
+    background: #c4302b;
+    color: #fff;
+  }
+}
+
+.liveStandbyBadge,
+.liveOnAirBadge {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 4;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font: 700 0.72rem/1 Arial, Helvetica, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.liveStandbyBadge {
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffd36a;
+}
+.liveOnAirBadge {
+  background: #c4302b;
+  color: #fff;
+}
+.liveOnlyFeed {
+  position: relative;
+}
+
+/* ========== MOBILE-FIRST HERO + SPACE FIX (2026-09-24) ========== */
+@media (max-width: 768px) {
+  /* Hero: fill viewport, no giant empty black */
+  .redCarpetHero {
+    min-height: 100svh !important;
+    max-height: 100svh !important;
+    height: 100svh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    padding: 0 0 calc(1.25rem + env(safe-area-inset-bottom, 0px)) !important;
+    overflow: hidden !important;
+  }
+
+  .redCarpetHero > video {
+    object-fit: cover !important;
+    object-position: center 30% !important;
+  }
+
+  .heroCopy,
+  .heroCopy--yt {
+    width: min(100% - 28px, 420px) !important;
+    margin: 0 auto 0.5rem !important;
+    padding: 0.85rem 0 0 !important;
+    text-align: center !important;
+  }
+
+  .heroCopy .vipKicker {
+    font-size: 0.68rem !important;
+    letter-spacing: 0.12em !important;
+    margin-bottom: 0.35rem !important;
+  }
+
+  .heroCopy h1,
+  .heroCopy .beatTitle,
+  .heroCopy [class*="Beat"] {
+    font-size: clamp(1.85rem, 9vw, 2.6rem) !important;
+    line-height: 1.05 !important;
+    margin: 0.15rem 0 0.4rem !important;
+  }
+
+  .heroCopy p {
+    font-size: 0.88rem !important;
+    line-height: 1.35 !important;
+    max-width: 34ch !important;
+    margin: 0 auto 0.75rem !important;
+    opacity: 0.92;
+  }
+
+  .heroFeature {
+    margin: 0.5rem auto 0.85rem !important;
+    max-width: 100% !important;
+  }
+
+  .heroFeatureCard {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.65rem !important;
+    padding: 0.5rem 0.65rem !important;
+    border-radius: 12px !important;
+    background: rgba(0, 0, 0, 0.55) !important;
+    border: 1px solid rgba(255, 215, 0, 0.28) !important;
+  }
+
+  .heroFeatureCard img {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 8px !important;
+    object-fit: cover !important;
+  }
+
+  .heroActions {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.55rem !important;
+    width: 100% !important;
+    max-width: 320px !important;
+    margin: 0 auto !important;
+  }
+
+  .heroActions a,
+  .heroActions button,
+  .heroActions .studioButton,
+  .heroActions .magneticButton {
+    width: 100% !important;
+    min-height: 48px !important;
+    justify-content: center !important;
+    font-size: 0.9rem !important;
+  }
+
+  /* Sections after hero: tighter vertical rhythm */
+  .ytSubscribeBar,
+  .vipSection,
+  .featureRail,
+  .networkSection {
+    padding-top: 1.75rem !important;
+    padding-bottom: 1.75rem !important;
+  }
+
+  .vipSection {
+    gap: 0.85rem !important;
+  }
+
+  .vipCard {
+    padding: 1rem 1.1rem !important;
+  }
+
+  /* Cookie / consent: keep it from covering primary CTA */
+  [class*="cookie"],
+  [class*="consent"],
+  [id*="cookie"],
+  .cc-window,
+  .cookie-banner {
+    bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    max-width: calc(100% - 24px) !important;
+    left: 12px !important;
+    right: 12px !important;
+    margin: 0 auto !important;
+    font-size: 0.78rem !important;
+    z-index: 80 !important;
+  }
+}

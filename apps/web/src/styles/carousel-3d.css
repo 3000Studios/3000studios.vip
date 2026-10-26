@@ -1,0 +1,150 @@
+/* Responsive 3D release carousel — perfectly fitted to container & screen width */
+.releaseCarousel {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 0 4px;
+}
+.releaseCarouselHint {
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 215, 0, 0.75);
+  margin: 0 0 8px;
+}
+.releaseCarouselViewport {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  perspective: 900px;
+  perspective-origin: 50% 45%;
+  transform-style: preserve-3d;
+}
+.releaseCarouselRing {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.releaseCarouselCard {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: var(--card-width, 210px);
+  min-height: var(--card-height, 210px);
+  margin-left: calc(var(--card-width, 210px) / -2);
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 215, 0, 0.4);
+  background: rgba(8, 10, 18, 0.95);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  overflow: hidden;
+  cursor: pointer;
+}
+.releaseCarouselCard:hover,
+.releaseCarouselCard.is-playing {
+  border-color: #ffd700 !important;
+  box-shadow:
+    0 0 25px rgba(255, 215, 0, 0.9),
+    0 0 50px rgba(255, 215, 0, 0.4),
+    inset 0 0 12px rgba(255, 215, 0, 0.5) !important;
+  z-index: 10;
+}
+.releasePreviewArt {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.releasePreviewArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.releasePreviewPlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.35);
+  font-size: 1.6rem;
+  color: #ffd700;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.releaseCarouselCard:hover .releasePreviewPlay,
+.releaseCarouselCard.is-playing .releasePreviewPlay {
+  opacity: 1;
+}
+.releasePreviewArt small {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.releasePreviewTitle {
+  display: block;
+  padding: 6px 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: center;
+  color: #ffd700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.releaseCarouselControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+.releaseCarouselControls button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  background: rgba(15, 23, 42, 0.8);
+  color: #ffd700;
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.releaseCarouselControls button:hover {
+  background: #ffd700;
+  color: #000;
+}
+.releaseCarouselControls span {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+@media (max-width: 540px) {
+  .releaseCarouselViewport {
+    height: 230px;
+    perspective: 700px;
+  }
+  .releaseCarouselCard {
+    top: 5px;
+    width: 140px;
+    min-height: 140px;
+    margin-left: -70px;
+  }
+}
