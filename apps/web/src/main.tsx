@@ -14,7 +14,8 @@ import { StageFX } from './components/StageFX';
 import { EmpireHome } from './empire/EmpireHome';
 import { EmpireFX } from './empire/EmpireFX';
 import './empire/empire.css';
-import { WaterWallpaper } from './components/WaterWallpaper';
+import { RouteWallpaper } from './components/RouteWallpaper';
+import './styles/v3-wallpaper.css';
 
 /* Route-level code splitting (fast-track 2026-10-29, audit Phase 2):
    every secondary page is lazy-loaded. Only the home page and the layout
@@ -119,10 +120,10 @@ function FxGate({ children }: { children: React.ReactNode }) {
 function RootLayout() {
   return (
     <>
-      {/* Water wallpaper from 3000studios.space (Boss order, 2026-10-31):
-          fixed ripple canvas behind all public pages; self-excludes on
-          owner/office routes. */}
-      <WaterWallpaper />
+      {/* V3 background refresh (Boss order, 2026-12-03): treated routes get
+          a custom per-route live wallpaper (RouteWallpaper); every other
+          route keeps the space-water wallpaper from 2026-10-31. */}
+      <RouteWallpaper />
       {/* VIP redesign 2026-10-27: fleet ACSS scroll progress bar (CSS-only). */}
       <div className="acss-progress" aria-hidden="true" />
       {/* EMPIRE redesign 2026-11-18: per-page live aura, touch glow, click

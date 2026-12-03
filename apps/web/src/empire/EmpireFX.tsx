@@ -6,6 +6,7 @@ import { playSfx } from './sfx';
 import { tilt } from './tilt';
 import { HeadingFX } from './HeadingFX';
 import { LiveWallpaper, type SceneId } from './LiveWallpaper';
+import { v3RouteFor } from '../lib/v3Routes';
 
 const SCENES: Record<string, SceneId> = {
   home: 'home', aeropocalypse: 'aeropocalypse', music: 'music', song: 'music', video: 'video', podcast: 'podcast',
@@ -267,7 +268,10 @@ export function EmpireFX() {
   return (
     <>
       <div className="em-aura" ref={auraRef} aria-hidden="true">
-        {!reduced && <LiveWallpaper scene={SCENES[routeKey(pathname)] ?? 'page'} />}
+        {/* V3 routes run their own dedicated RouteWallpaper canvas — the
+            aura keeps only its tint blobs there (one animated background
+            per page, no double-canvas cost). */}
+        {!reduced && !v3RouteFor(pathname) && <LiveWallpaper scene={SCENES[routeKey(pathname)] ?? 'page'} />}
         <div className="grid" />
         <i className="a1" />
         <i className="a2" />
