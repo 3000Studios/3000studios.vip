@@ -14,38 +14,38 @@ import { StageFX } from './components/StageFX';
 import { EmpireHome } from './empire/EmpireHome';
 import { EmpireFX } from './empire/EmpireFX';
 import './empire/empire.css';
-import { WaterWallpaper } from './components/WaterWallpaper';
+import { RouteWallpaper } from './components/RouteWallpaper';
+import './styles/v3-wallpaper.css';
 
 /* Route-level code splitting (fast-track 2026-10-29, audit Phase 2):
    every secondary page is lazy-loaded. Only the home page and the layout
    chrome stay in the initial bundle. */
-const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
-const BlogPage = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogPage })));
+const AboutPage = lazy(() => import('./empire/pages/AboutEmpire').then((m) => ({ default: m.AboutEmpire })));
+const BlogPage = lazy(() => import('./empire/pages/StudioNotes').then((m) => ({ default: m.StudioNotes })));
+const DailyPostPage = lazy(() => import('./empire/pages/DailyPostPage').then((m) => ({ default: m.DailyPostPage })));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage })));
 const CommunityPage = lazy(() => import('./pages/CommunityPage').then((m) => ({ default: m.CommunityPage })));
-const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const ContactPage = lazy(() => import('./empire/pages/BookingDesk').then((m) => ({ default: m.BookingDesk })));
 const LegalPage = lazy(() => import('./pages/LegalPage').then((m) => ({ default: m.LegalPage })));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })));
-const RequestsPage = lazy(() => import('./pages/RequestsPage').then((m) => ({ default: m.RequestsPage })));
-const SponsorsPage = lazy(() => import('./pages/SponsorsPage').then((m) => ({ default: m.SponsorsPage })));
-const AeropocalypsePage = lazy(() => import('./pages/AeropocalypsePage').then((m) => ({ default: m.AeropocalypsePage })));
+const RequestsPage = lazy(() => import('./empire/pages/ConceptBoard').then((m) => ({ default: m.ConceptBoard })));
+const SponsorsPage = lazy(() => import('./empire/pages/SponsorDesk').then((m) => ({ default: m.SponsorDesk })));
+const AeropocalypsePage = lazy(() => import('./empire/pages/AeroPage').then((m) => ({ default: m.AeroPage })));
 const AeropocalypsePrivacyPage = lazy(() => import('./pages/AeropocalypsePrivacyPage').then((m) => ({ default: m.AeropocalypsePrivacyPage })));
-const AppsPage = lazy(() => import('./pages/AppsPage').then((m) => ({ default: m.AppsPage })));
-const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then((m) => ({ default: m.ProjectsPage })));
-const VipPage = lazy(() => import('./pages/VipPage').then((m) => ({ default: m.VipPage })));
-const MusicPage = lazy(() => import('./pages/MusicPage').then((m) => ({ default: m.MusicPage })));
-const VideoPage = lazy(() => import('./pages/VideoPage').then((m) => ({ default: m.VideoPage })));
-const LiveBroadcastPage = lazy(() => import('./pages/LiveBroadcastPage').then((m) => ({ default: m.LiveBroadcastPage })));
-const PodcastPage = lazy(() => import('./pages/PodcastPage').then((m) => ({ default: m.PodcastPage })));
-const BeatsPage = lazy(() => import('./pages/BeatsPage').then((m) => ({ default: m.BeatsPage })));
+const AppsPage = lazy(() => import('./empire/pages/AppsLab').then((m) => ({ default: m.AppsLab })));
+const ProjectsPage = lazy(() => import('./empire/pages/ProjectsLab').then((m) => ({ default: m.ProjectsLab })));
+const VipPage = lazy(() => import('./empire/pages/VipRope').then((m) => ({ default: m.VipRope })));
+const MusicPage = lazy(() => import('./empire/pages/MusicVault').then((m) => ({ default: m.MusicVault })));
+const VideoPage = lazy(() => import('./empire/pages/VideoVault').then((m) => ({ default: m.VideoVault })));
+const LiveBroadcastPage = lazy(() => import('./empire/pages/LiveCommand').then((m) => ({ default: m.LiveCommand })));
+const PodcastPage = lazy(() => import('./empire/pages/PodcastHub').then((m) => ({ default: m.PodcastHub })));
+const BeatsPage = lazy(() => import('./empire/pages/BeatPacks').then((m) => ({ default: m.BeatPacks })));
 const BooksPage = lazy(() => import('./pages/BooksPage').then((m) => ({ default: m.BooksPage })));
 const CommandDeckPage = lazy(() => import('./pages/CommandDeckPage').then((m) => ({ default: m.CommandDeckPage })));
 const OfficePage = lazy(() => import('./pages/OfficePage').then((m) => ({ default: m.OfficePage })));
-const PhoneGoLive = lazy(() => import('./pages/PhoneGoLive').then((m) => ({ default: m.PhoneGoLive })));
-const ShopPage = lazy(() => import('./pages/Shop').then((m) => ({ default: m.ShopPage })));
+const ShopPage = lazy(() => import('./empire/pages/EmpireShop').then((m) => ({ default: m.EmpireShop })));
 const ConceptBoard = lazy(() => import('./pages/ConceptBoard').then((m) => ({ default: m.ConceptBoard })));
 const WallpaperPage = lazy(() => import('./pages/WallpaperPage').then((m) => ({ default: m.WallpaperPage })));
-import { BottomDock } from './components/BottomDock';
 import { MusicDock } from './components/MusicDock';
 import { SampleGate } from './components/SampleGate';
 import { ConsentManager } from './components/ConsentManager';
@@ -120,10 +120,10 @@ function FxGate({ children }: { children: React.ReactNode }) {
 function RootLayout() {
   return (
     <>
-      {/* Water wallpaper from 3000studios.space (Boss order, 2026-10-31):
-          fixed ripple canvas behind all public pages; self-excludes on
-          owner/office routes. */}
-      <WaterWallpaper />
+      {/* V3 background refresh (Boss order, 2026-12-03): treated routes get
+          a custom per-route live wallpaper (RouteWallpaper); every other
+          route keeps the space-water wallpaper from 2026-10-31. */}
+      <RouteWallpaper />
       {/* VIP redesign 2026-10-27: fleet ACSS scroll progress bar (CSS-only). */}
       <div className="acss-progress" aria-hidden="true" />
       {/* EMPIRE redesign 2026-11-18: per-page live aura, touch glow, click
@@ -139,7 +139,6 @@ function RootLayout() {
       <SampleGate />
       <Outlet />
       <MusicDock />
-      <BottomDock />
       <AdminFab />
       <ConsentManager />
     </>
@@ -337,17 +336,7 @@ const router = createBrowserRouter([
           </Titled>
         ),
       },
-      {
-        path: '/go-live',
-        element: (
-          <Titled
-            title="Go Live"
-            description="Start a 3000 Studios live broadcast from your phone."
-          >
-            <RouteLoader><PhoneGoLive /></RouteLoader>
-          </Titled>
-        ),
-      },
+      { path: '/go-live', element: <Navigate to="/admin#go-live" replace /> },
       {
         path: '/concepts',
         element: (
@@ -403,6 +392,7 @@ const router = createBrowserRouter([
           </Titled>
         ),
       },
+      { path: '/blog/daily/:date', element: <RouteLoader><DailyPostPage /></RouteLoader> },
       { path: '/blog/:slug', element: <RouteLoader><BlogPostPage /></RouteLoader> },
       {
         path: '/sponsors',

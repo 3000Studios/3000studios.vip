@@ -55,6 +55,18 @@ export const priorityShorts: PriorityShort[] = [
     "priority": true
   },
   {
+    "videoId": "gWWkjpBWgG8",
+    "title": "Not Giving Up Tonight | 3000 Studios",
+    "kind": "short",
+    "priority": false
+  },
+  {
+    "videoId": "Z3EwekSas78",
+    "title": "SUBWOOFER PRESSURE | 3000 Studios",
+    "kind": "short",
+    "priority": false
+  },
+  {
     "videoId": "rsCfczHMTIE",
     "title": "Always Feel Like | 3000 Studios",
     "kind": "short",
