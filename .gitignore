@@ -15,6 +15,13 @@ global.env
 apps/web/preview-*.png
 .playwright-mcp/
 
+# Committed junk removed 2026-10-11 (dead-code cleanup) — do not re-commit
+.codex-agent-preview.*.log
+_worker.bundle
+apps/android-agent/device-*.png
+apps/android-agent/installed-*.png
+apps/web/design-implementation-*.png
+
 # Android build artifacts
 **/app/build/
 **/.gradle/
@@ -32,3 +39,14 @@ shared-media/
 
 # Audio masters live in R2 (studios-vip-media) — never commit
 apps/web/public/media/**/*.mp3
+
+# Studio OS local state and large release binaries (checksums + refs only in git)
+.studio-os/
+music/releases/**/assets/
+reports/*.html
+reports/*.lighthouse.json
+reports/phase3-baseline/*.report.json
+reports/phase3-baseline/*.report.html
+apps/web/test-results/
+apps/web/public/hq/
+promotion/campaigns/wifi-fridge-funk/

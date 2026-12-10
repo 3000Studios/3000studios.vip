@@ -13,7 +13,7 @@ import {
   GameController,
   Lifebuoy,
 } from '@phosphor-icons/react';
-import { LiveBand } from '../empire/LiveBand';
+import { FooterSea } from '../empire/FooterSea';
 import { AERO_PLAY_URL, AERO_SITE_URL, BOOK_STORE_URL, SUBSTACK_URL, SUPPORT_EMAIL, TEAM_EMAIL } from '../empire/links';
 
 const SHOP_URL = 'https://boughtitonline.com';
@@ -31,7 +31,7 @@ const SOCIALS = [
 ];
 
 const EXPLORE = [
-  { to: '/aeropocalypse', label: 'Aeropocalypse' },
+  { to: '/aeropocalypse', label: 'Aeropocalypse: Online' },
   { to: '/books', label: 'Books' },
   { to: '/music', label: 'Music' },
   { to: '/video', label: 'Videos' },
@@ -58,7 +58,7 @@ const STORES = [
   { to: GUMROAD_URL, label: 'Tools on Gumroad' },
   { to: SHOP_URL, label: 'Bought It Online' },
   { to: 'https://open.spotify.com/show/033SHVotmOb7vSOUOOcmFI', label: 'Podcast on Spotify' },
-  { to: 'https://paypal.me/3000Studios', label: 'Tip the studio on PayPal' },
+  { to: 'https://www.paypal.com/donate/?business=mr.jwswain@gmail.com&currency_code=USD', label: 'Tip the studio on PayPal' },
 ];
 
 const LEGAL = [
@@ -98,7 +98,7 @@ export function Footer() {
 
   return (
     <footer className="em-footer">
-      <LiveBand variant="footer" />
+      <FooterSea />
       <div className="em-footer-in">
         <p className="em-footer-big" aria-hidden="true">
           3000 Studios

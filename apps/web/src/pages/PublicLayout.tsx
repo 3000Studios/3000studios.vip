@@ -30,6 +30,7 @@ const navItems = [
   { to: '/community', label: 'Chat', icon: '◎', hint: 'Community' },
   { to: '/requests', label: 'Requests', icon: '♬', hint: 'Pitch Songs' },
   { to: '/sponsors', label: 'Sponsors', icon: '◆', hint: 'Partners' },
+  { to: '/wallpaper', label: 'Wallpaper', icon: '🎨', hint: 'Live visuals' },
   { to: '/about', label: 'About', icon: '◇', hint: 'The Studio' },
   { to: '/contact', label: 'Contact', icon: '✉', hint: 'Direct Inquiry' },
   { to: '/admin', label: 'Admin', icon: '⚙', hint: 'Owner Console' },
@@ -388,7 +389,7 @@ export function PublicLayout({
                 <li><a href="https://3000studios.gumroad.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--vip-cream)', textDecoration: 'none' }}>🧰 Tools & Bundles — Gumroad</a></li>
                 <li><a href="https://www.barnesandnoble.com/w/family-game-night-games-jeremy-swain/1151782724" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--vip-cream)', textDecoration: 'none' }}>📖 Books at Barnes & Noble</a></li>
                 <li><a href="https://3000studios.substack.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--vip-cream)', textDecoration: 'none' }}>📰 Studio Newsletter — Substack</a></li>
-                <li><a href="https://paypal.me/3000Studios" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--vip-cream)', textDecoration: 'none' }}>♥ Tip the Studio (PayPal)</a></li>
+                <li><a href="https://www.paypal.com/donate/?business=mr.jwswain@gmail.com&currency_code=USD" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--vip-cream)', textDecoration: 'none' }}>♥ Tip the Studio (PayPal)</a></li>
                 <li><a href="https://open.spotify.com/show/033SHVotmOb7vSOUOOcmFI" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--vip-cream)', textDecoration: 'none' }}>🎙 3000 Studios Podcast (Spotify)</a></li>
                 <li><a href="https://aeropocalypse.online" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--vip-cream)', textDecoration: 'none' }}>🎮 Aeropocalypse: Online</a></li>
               </ul>
@@ -426,7 +427,7 @@ export function PublicLayout({
               <a href="https://payhip.com/3000Studios" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--vip-cream)', textDecoration: 'none' }}>Payhip Books</a>
               <a href="https://3000studios.gumroad.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--vip-cream)', textDecoration: 'none' }}>Gumroad</a>
               <a href="https://www.barnesandnoble.com/w/family-game-night-games-jeremy-swain/1151782724" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--vip-cream)', textDecoration: 'none' }}>Barnes & Noble</a>
-              <a href="https://aeropocalypse.online" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--vip-cream)', textDecoration: 'none' }}>Aeropocalypse</a>
+              <a href="https://aeropocalypse.online" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--vip-cream)', textDecoration: 'none' }}>Aeropocalypse: Online</a>
               <a href="https://voicetowebsite.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--vip-cream)', textDecoration: 'none' }}>VoiceToWebsite</a>
               <a href="https://getnexa.space" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--vip-cream)', textDecoration: 'none' }}>Nexa</a>
               <a href="https://swain.pro" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--vip-cream)', textDecoration: 'none' }}>Swain.pro</a>

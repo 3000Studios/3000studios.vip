@@ -17,9 +17,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://www.youtube-nocookie.com" />
     <link rel="preconnect" href="https://i.ytimg.com" />
+    <link rel="preload" as="image" href="/media/hero-lcp-480.webp" type="image/webp" fetchpriority="high" />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Cinzel:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="3000 Studios VIP" />
@@ -77,8 +78,15 @@
       }
     </script>
     <title>3000 Studios VIP — Official Music & Live Stage</title>
+    <!--HOME_SHELL_CSS-->
   </head>
   <body>
+    <!--HOME_SHELL-->
+    <script>
+      if (location.pathname === '/' || location.pathname === '') {
+        document.documentElement.classList.add('is-home-lcp');
+      }
+    </script>
     <div id="root"></div>
     <div id="consent-banner"></div>
     <script type="module" src="/src/main.tsx"></script>
