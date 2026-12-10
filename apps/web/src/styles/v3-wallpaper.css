@@ -1,0 +1,59 @@
+/* V3 background refresh (Boss order, 2026-12-03) — per-route identity for
+   3000studios.vip. Uniqueness is the rule: every treated route gets its own
+   palette, its own display face and its own scene (RouteWallpaper.tsx).
+   UWS-4.0 was used as a style guide only — no shared house theme is forced.
+   Fonts are free Google Fonts already loaded by index.html (plus Cinzel);
+   each page pairs ONE display face with the Manrope body — max 2 families. */
+
+/* --- layers: gradient fallback under the canvas, scrim above it --------- */
+.v3-wallpaper-fallback,
+.v3-wallpaper,
+.v3-wallpaper-scrim {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.v3-wallpaper-fallback { z-index: 0; }
+.v3-wallpaper { z-index: 0; }
+.v3-wallpaper-scrim { z-index: 0; }
+
+/* CSS gradient fallback per route palette (paints before/without canvas). */
+.v3-wallpaper-fallback[data-v3-scene='home']    { background: linear-gradient(180deg, #0a0603 0%, #171006 55%, #070503 100%); }
+.v3-wallpaper-fallback[data-v3-scene='music']   { background: linear-gradient(180deg, #0a0616 0%, #150b2e 55%, #080510 100%); }
+.v3-wallpaper-fallback[data-v3-scene='song']    { background: linear-gradient(180deg, #0c0714 0%, #170d24 55%, #0a0710 100%); }
+.v3-wallpaper-fallback[data-v3-scene='blog']    { background: linear-gradient(180deg, #140e08 0%, #1f1509 55%, #100b07 100%); }
+.v3-wallpaper-fallback[data-v3-scene='about']   { background: linear-gradient(180deg, #040914 0%, #071228 55%, #040914 100%); }
+.v3-wallpaper-fallback[data-v3-scene='contact'] { background: linear-gradient(180deg, #03100e 0%, #06231d 55%, #03100c 100%); }
+.v3-wallpaper-fallback[data-v3-scene='legal']   { background: linear-gradient(180deg, #0a0b0e 0%, #12141a 55%, #090a0d 100%); }
+
+/* Scrim: surface separation so body text stays >= 4.5:1 over the scene. */
+.v3-wallpaper-scrim { background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.30) 58%, rgba(0,0,0,0.52) 100%); }
+.v3-wallpaper-scrim[data-v3-scene='blog']  { background: linear-gradient(180deg, rgba(10,6,2,0.22) 0%, rgba(10,6,2,0.36) 58%, rgba(10,6,2,0.55) 100%); }
+.v3-wallpaper-scrim[data-v3-scene='legal'] { background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.40) 58%, rgba(0,0,0,0.58) 100%); }
+
+/* --- per-route display type ---------------------------------------------
+   --em-display feeds every display face on the site (headings, hero type,
+   legacy --font-display / --v2 / --v3 tokens all resolve through it), so
+   one override re-types the whole route. Body stays Manrope everywhere:
+   display + body = 2 families per page. Song pages override --em-display
+   inline from the slug hash (RouteWallpaper.tsx), beating this sheet. */
+html:root[data-v3-route='home']    { --em-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif; }
+html:root[data-v3-route='music']   { --em-display: 'Syne', 'Arial Black', sans-serif; }
+html:root[data-v3-route='blog']    { --em-display: 'Playfair Display', Georgia, serif; }
+html:root[data-v3-route='about']   { --em-display: 'Space Grotesk', 'Segoe UI', sans-serif; }
+html:root[data-v3-route='contact'] { --em-display: 'JetBrains Mono', ui-monospace, Consolas, monospace; }
+html:root[data-v3-route='legal']   { --em-display: 'Cinzel', 'Playfair Display', Georgia, serif; }
+
+/* Per-route accent pairs for treated routes whose EmpireFX aura tint was
+   previously shared with another page (about/contact shared one pair). */
+html:root[data-v3-route='about']   { --em-accent: #6ea8ff; --em-accent-2: #3ee8ff; }
+html:root[data-v3-route='contact'] { --em-accent: #3df2a8; --em-accent-2: #3ee8ff; }
+html:root[data-v3-route='blog']    { --em-accent: #e8c58d; --em-accent-2: #c69860; }
+html:root[data-v3-route='legal']   { --em-accent: #a8b2c7; --em-accent-2: #d4af37; }
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-wallpaper-scrim { background: linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.45) 58%, rgba(0,0,0,0.60) 100%); }
+}
