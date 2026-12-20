@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MagnifyingGlass } from '@phosphor-icons/react';
 import { PublicLayoutV2 } from '../v2/PublicLayoutV2';
+import { SpineRack } from '../components/SpineRack';
 import { LEANPUB_TITLES } from '../data/books';
 import { FULL_SHELVES, FULL_BOOKS, type FullShelfId, type FullBook } from '../data/storeBooks.full';
 import { BOOK_STORE_URL, SUBSTACK_URL } from '../empire/links';
@@ -57,7 +58,8 @@ export function BooksPage() {
   return (
     <PublicLayoutV2>
       <div className="em-wrap" style={{ paddingTop: 'clamp(28px, 6vw, 64px)' }}>
-        <header className="em-sec-head" style={{ marginBottom: 8 }}>
+        <SpineRack />
+        <header className="em-sec-head" style={{ marginBottom: 8, marginTop: 28 }}>
           <div>
             <span className="em-kicker">3000 Studios Press</span>
             <h1 style={{ fontSize: 'clamp(54px, 13vw, 140px)', margin: '10px 0 0' }}>Books</h1>

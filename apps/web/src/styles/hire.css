@@ -1,0 +1,211 @@
+/* hire.css — /hire and /hire/audit (3000 Studios services).
+ * Electric Blue (#008CFF) is the Hire world accent; prices and buy actions
+ * stay Cyber Green per the flagship design spec. Scoped to .hire-* only. */
+
+.hire-wrap {
+  padding-top: clamp(28px, 6vw, 64px);
+  padding-bottom: clamp(36px, 6vw, 72px);
+}
+
+.hire-hero h1 {
+  font-size: clamp(46px, 10vw, 104px);
+  margin: 10px 0 0;
+  line-height: 0.98;
+}
+
+.hire-hero p {
+  max-width: 62ch;
+  color: var(--em-dim, #9ca3af);
+  line-height: 1.65;
+  font-size: clamp(16px, 2vw, 19px);
+}
+
+.hire-accent {
+  color: #008cff;
+}
+
+.hire-lanes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.hire-lane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: 16px;
+  border: 1px solid rgba(0, 140, 255, 0.28);
+  background: linear-gradient(145deg, rgba(16, 19, 28, 0.92), rgba(8, 9, 13, 0.94));
+}
+
+.hire-lane h3 {
+  margin: 0;
+  font-size: clamp(20px, 2.6vw, 25px);
+  line-height: 1.15;
+}
+
+.hire-lane p {
+  margin: 0;
+  color: var(--em-dim, #9ca3af);
+  line-height: 1.6;
+  font-size: 15px;
+  flex: 1;
+}
+
+.hire-lane a.hire-proof {
+  align-self: flex-start;
+  font-weight: 700;
+  color: #008cff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 140, 255, 0.45);
+  padding-bottom: 2px;
+}
+
+.hire-lane a.hire-proof:hover {
+  color: #4db2ff;
+}
+
+.hire-menu {
+  margin-top: clamp(28px, 5vw, 48px);
+}
+
+.hire-menu-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.hire-menu-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 18px clamp(16px, 3vw, 26px);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.hire-menu-row h3 {
+  margin: 0 0 4px;
+  font-size: 19px;
+}
+
+.hire-menu-row p {
+  margin: 0;
+  color: var(--em-dim, #9ca3af);
+  line-height: 1.55;
+  font-size: 14.5px;
+  max-width: 62ch;
+}
+
+.hire-price {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 20px;
+  color: #b6ff42;
+  white-space: nowrap;
+}
+
+.hire-scope {
+  font-weight: 600;
+  color: #f4f3ef;
+  white-space: nowrap;
+}
+
+.hire-cta {
+  margin-top: clamp(28px, 5vw, 48px);
+  padding: clamp(22px, 4vw, 36px);
+  border-radius: 16px;
+  border: 1px solid rgba(0, 140, 255, 0.35);
+  background:
+    radial-gradient(90% 120% at 0% 0%, rgba(0, 140, 255, 0.16), transparent 55%),
+    linear-gradient(145deg, rgba(16, 19, 28, 0.95), rgba(8, 9, 13, 0.96));
+}
+
+.hire-cta h2 {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 5vw, 40px);
+}
+
+.hire-cta p {
+  margin: 0 0 18px;
+  color: var(--em-dim, #9ca3af);
+  line-height: 1.6;
+  max-width: 60ch;
+}
+
+/* /hire/audit */
+.hire-audit-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 18px;
+  margin: 18px 0 6px;
+}
+
+.hire-audit-price .hire-price {
+  font-size: clamp(34px, 6vw, 52px);
+}
+
+.hire-audit-price span {
+  color: var(--em-dim, #9ca3af);
+}
+
+.hire-includes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.hire-includes .hire-lane h3 {
+  font-size: 19px;
+}
+
+.hire-buyrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.hire-buy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d8ff8a, #b6ff42 55%, #7ed321);
+  color: #101604;
+  font-weight: 800;
+  font-size: 16px;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(182, 255, 66, 0.22);
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.hire-buy:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.hire-buy--ghost {
+  background: transparent;
+  color: #b6ff42;
+  border: 1px solid rgba(182, 255, 66, 0.55);
+  box-shadow: none;
+}
+
+.hire-note {
+  margin-top: 14px;
+  color: var(--em-dim, #9ca3af);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 64ch;
+}

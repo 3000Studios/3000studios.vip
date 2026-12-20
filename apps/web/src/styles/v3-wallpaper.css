@@ -28,6 +28,25 @@
 .v3-wallpaper-fallback[data-v3-scene='about']   { background: linear-gradient(180deg, #040914 0%, #071228 55%, #040914 100%); }
 .v3-wallpaper-fallback[data-v3-scene='contact'] { background: linear-gradient(180deg, #03100e 0%, #06231d 55%, #03100c 100%); }
 .v3-wallpaper-fallback[data-v3-scene='legal']   { background: linear-gradient(180deg, #0a0b0e 0%, #12141a 55%, #090a0d 100%); }
+/* Flagship routes (2026-12-20) — one fallback gradient per new scene. */
+.v3-wallpaper-fallback[data-v3-scene='books']     { background: linear-gradient(180deg, #120b04 0%, #241503 55%, #0f0903 100%); }
+.v3-wallpaper-fallback[data-v3-scene='library']   { background: linear-gradient(180deg, #050612 0%, #0a0d26 55%, #040510 100%); }
+.v3-wallpaper-fallback[data-v3-scene='games']     { background: linear-gradient(180deg, #03121a 0%, #062a3d 55%, #020a10 100%); }
+.v3-wallpaper-fallback[data-v3-scene='apps']      { background: linear-gradient(180deg, #031412 0%, #06302a 55%, #020e0c 100%); }
+.v3-wallpaper-fallback[data-v3-scene='projects']  { background: linear-gradient(180deg, #0d0819 0%, #1c1038 55%, #080614 100%); }
+.v3-wallpaper-fallback[data-v3-scene='video']     { background: linear-gradient(180deg, #0a0906 0%, #171208 55%, #070605 100%); }
+.v3-wallpaper-fallback[data-v3-scene='live']      { background: linear-gradient(180deg, #120406 0%, #26070c 55%, #0d0305 100%); }
+.v3-wallpaper-fallback[data-v3-scene='podcast']   { background: linear-gradient(180deg, #120903 0%, #261605 55%, #0e0702 100%); }
+.v3-wallpaper-fallback[data-v3-scene='beats']     { background: linear-gradient(180deg, #12051a 0%, #230a33 55%, #0d0412 100%); }
+.v3-wallpaper-fallback[data-v3-scene='shop']      { background: linear-gradient(90deg, #0a1210 0%, #0d2018 50%, #070a09 100%); }
+.v3-wallpaper-fallback[data-v3-scene='vip']       { background: linear-gradient(180deg, #120306 0%, #2a050d 55%, #0d0204 100%); }
+.v3-wallpaper-fallback[data-v3-scene='concepts']  { background: linear-gradient(180deg, #071224 0%, #0e2142 55%, #050b16 100%); }
+.v3-wallpaper-fallback[data-v3-scene='requests']  { background: linear-gradient(180deg, #04120e 0%, #07271e 55%, #030d0a 100%); }
+.v3-wallpaper-fallback[data-v3-scene='community'] { background: linear-gradient(180deg, #080c14 0%, #101a2c 55%, #060810 100%); }
+.v3-wallpaper-fallback[data-v3-scene='sponsors']  { background: linear-gradient(180deg, #120c03 0%, #261a05 55%, #0e0902 100%); }
+.v3-wallpaper-fallback[data-v3-scene='wallpaper'] { background: linear-gradient(180deg, #04120c 0%, #0a2417 55%, #030e0a 100%); }
+.v3-wallpaper-fallback[data-v3-scene='hire']      { background: linear-gradient(180deg, #030814 0%, #061a38 55%, #020610 100%); }
+.v3-wallpaper-fallback[data-v3-scene='audit']     { background: linear-gradient(180deg, #0e0c08 0%, #1d1910 55%, #0b0a07 100%); }
 
 /* Scrim: surface separation so body text stays >= 4.5:1 over the scene. */
 .v3-wallpaper-scrim { background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.30) 58%, rgba(0,0,0,0.52) 100%); }
@@ -53,6 +72,27 @@ html:root[data-v3-route='about']   { --em-accent: #6ea8ff; --em-accent-2: #3ee8f
 html:root[data-v3-route='contact'] { --em-accent: #3df2a8; --em-accent-2: #3ee8ff; }
 html:root[data-v3-route='blog']    { --em-accent: #e8c58d; --em-accent-2: #c69860; }
 html:root[data-v3-route='legal']   { --em-accent: #a8b2c7; --em-accent-2: #d4af37; }
+
+/* Flagship routes (2026-12-20) — per-route accent pairs, matching each
+   scene's palette above (spec §2.1 world signatures where they apply). */
+html:root[data-v3-route='books']     { --em-accent: #f59e0b; --em-accent-2: #b45309; }
+html:root[data-v3-route='library']   { --em-accent: #818cf8; --em-accent-2: #c4b5fd; }
+html:root[data-v3-route='games']     { --em-accent: #22d3ee; --em-accent-2: #0284c7; }
+html:root[data-v3-route='apps']      { --em-accent: #2dd4bf; --em-accent-2: #14b8a6; }
+html:root[data-v3-route='projects']  { --em-accent: #a78bfa; --em-accent-2: #8b5cf6; }
+html:root[data-v3-route='video']     { --em-accent: #f5c56b; --em-accent-2: #fff4d6; }
+html:root[data-v3-route='live']      { --em-accent: #ef4444; --em-accent-2: #fca5a5; }
+html:root[data-v3-route='podcast']   { --em-accent: #e8a45a; --em-accent-2: #c67838; }
+html:root[data-v3-route='beats']     { --em-accent: #ff2daa; --em-accent-2: #a855f7; }
+html:root[data-v3-route='shop']      { --em-accent: #34d399; --em-accent-2: #d1d5db; }
+html:root[data-v3-route='vip']       { --em-accent: #d4af37; --em-accent-2: #991b1b; }
+html:root[data-v3-route='concepts']  { --em-accent: #93c5fd; --em-accent-2: #60a5fa; }
+html:root[data-v3-route='requests']  { --em-accent: #2dd4bf; --em-accent-2: #34d399; }
+html:root[data-v3-route='community'] { --em-accent: #f4f3ef; --em-accent-2: #67e8f9; }
+html:root[data-v3-route='sponsors']  { --em-accent: #facc15; --em-accent-2: #f59e0b; }
+html:root[data-v3-route='wallpaper'] { --em-accent: #4ade80; --em-accent-2: #a78bfa; }
+html:root[data-v3-route='hire']      { --em-accent: #008cff; --em-accent-2: #38bdf8; }
+html:root[data-v3-route='audit']     { --em-accent: #94a3b8; --em-accent-2: #d4af37; }
 
 @media (prefers-reduced-motion: reduce) {
   .v3-wallpaper-scrim { background: linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.45) 58%, rgba(0,0,0,0.60) 100%); }

@@ -15,6 +15,7 @@ import {
   EnvelopeSimple,
   SpeakerHigh,
   SpeakerSlash,
+  Briefcase,
   Play,
   Pause,
   X,
@@ -43,6 +44,7 @@ const ITEMS: Item[] = [
   { to: '/blog', label: 'Blog', sub: 'News and guides', icon: <Article size={20} weight="duotone" />, color: '#3ee8ff', nav: true },
   { to: '/apps', label: 'Apps', sub: 'Studio apps', icon: <DeviceMobile size={20} weight="duotone" />, color: '#3df2a8' },
   { to: '/contact', label: 'Contact', sub: SUPPORT_EMAIL, icon: <EnvelopeSimple size={20} weight="duotone" />, color: '#9b6bff', nav: true },
+  { to: '/hire', label: 'Hire', sub: 'Services & the $249 Audit Sprint', icon: <Briefcase size={20} weight="duotone" />, color: '#008CFF', nav: true },
 ];
 
 function activeItem(pathname: string): Item | undefined {

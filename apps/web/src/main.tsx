@@ -41,6 +41,8 @@ const LiveBroadcastPage = lazy(() => import('./empire/pages/LiveCommand').then((
 const PodcastPage = lazy(() => import('./empire/pages/PodcastHub').then((m) => ({ default: m.PodcastHub })));
 const BeatsPage = lazy(() => import('./empire/pages/BeatPacks').then((m) => ({ default: m.BeatPacks })));
 const BooksPage = lazy(() => import('./pages/BooksPage').then((m) => ({ default: m.BooksPage })));
+const HirePage = lazy(() => import('./pages/HirePage').then((m) => ({ default: m.HirePage })));
+const HireAuditPage = lazy(() => import('./pages/HireAuditPage').then((m) => ({ default: m.HireAuditPage })));
 const FloatingLibraryPage = lazy(() => import('./pages/FloatingLibraryPage').then((m) => ({ default: m.FloatingLibraryPage })));
 const CommandDeckPage = lazy(() => import('./pages/CommandDeckPage').then((m) => ({ default: m.CommandDeckPage })));
 const OfficePage = lazy(() => import('./pages/OfficePage').then((m) => ({ default: m.OfficePage })));
@@ -203,6 +205,28 @@ const router = createBrowserRouter([
             description="All 264 books by Jeremy Swain from 3000 Studios Press: fantasy, mystery, cookbooks, exam prep, creator playbooks and more, on sale at Payhip, XinXii, Gumroad and more."
           >
             <RouteLoader><BooksPage /></RouteLoader>
+          </Titled>
+        ),
+      },
+      {
+        path: '/hire',
+        element: (
+          <Titled
+            title="Hire 3000 Studios"
+            description="Hire 3000 Studios for custom web and e-commerce systems, AI and automation pipelines, games and interactive media, and music, voice and brand production."
+          >
+            <RouteLoader><HirePage /></RouteLoader>
+          </Titled>
+        ),
+      },
+      {
+        path: '/hire/audit',
+        element: (
+          <Titled
+            title="$249 Audit Fix Sprint"
+            description="The 3000 Studios $249 Audit Fix Sprint: a full site audit covering performance, SEO, accessibility and conversion, with a written fix list and the fixes applied."
+          >
+            <RouteLoader><HireAuditPage /></RouteLoader>
           </Titled>
         ),
       },
