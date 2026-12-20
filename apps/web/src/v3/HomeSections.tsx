@@ -110,6 +110,9 @@ export function PressSection() {
         <Link className="empire-text-link" to="/books">
           Browse the books <span aria-hidden="true">→</span>
         </Link>
+        <Link className="empire-text-link" to="/floating-library">
+          Drift through the Floating Library <span aria-hidden="true">&rarr;</span>
+        </Link>
       </Reveal>
     </section>
   );

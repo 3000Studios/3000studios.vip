@@ -1,0 +1,177 @@
+/* The Floating Library — night-sky scene for the full book catalogue.
+   Ported from the staged floating-library design (2026-12-19 package):
+   star fields, violet/ice nebula washes, covers bobbing at three depths,
+   pointer parallax on the whole sky, motion off under reduced motion. */
+
+.fl-page {
+  --fl-ink: #f4efe8;
+  --fl-amber: #ffb454;
+  position: relative;
+  overflow: hidden;
+  color: var(--fl-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  background:
+    radial-gradient(1200px 600px at 70% -10%, #2b1b4d 0%, transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, #123a4d 0%, transparent 55%),
+    linear-gradient(#070512, #0d0a1e 55%, #070512);
+}
+
+.fl-stars,
+.fl-stars2 {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: repeat;
+  opacity: 0.7;
+}
+
+.fl-stars {
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 130px 90px, #cfe4ff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 220px 160px, #ffe9c9 50%, transparent 51%);
+  background-size: 260px 200px;
+}
+
+.fl-stars2 {
+  background-image:
+    radial-gradient(1px 1px at 60px 120px, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 180px 40px, #fff 50%, transparent 51%);
+  background-size: 340px 260px;
+  opacity: 0.45;
+}
+
+.fl-head {
+  position: relative;
+  text-align: center;
+  padding: 56px 20px 6px;
+  z-index: 3;
+}
+
+.fl-kicker {
+  color: var(--fl-amber);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.fl-head h1 {
+  font-size: clamp(38px, 8vw, 72px);
+  margin: 10px 0 6px;
+  text-shadow: 0 6px 40px rgba(120, 80, 255, 0.45);
+}
+
+.fl-head p {
+  color: #cfc4e8;
+  max-width: 64ch;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+
+.fl-head a {
+  color: var(--fl-amber);
+}
+
+.fl-sky {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(10px, 2.4vw, 26px);
+  padding: 34px clamp(10px, 4vw, 48px) 90px;
+  perspective: 900px;
+}
+
+.fl-book {
+  position: relative;
+  display: block;
+  width: clamp(96px, 15vw, 150px);
+  text-decoration: none;
+  color: var(--fl-ink);
+  animation: fl-bob var(--fl-t) ease-in-out var(--fl-d) infinite alternate;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.fl-book img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+  box-shadow:
+    0 18px 34px rgba(0, 0, 0, 0.55),
+    0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.fl-book span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1.35em;
+  font-size: 11.5px;
+  text-align: center;
+  color: #d9cff2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.fl-book:hover span,
+.fl-book:focus span {
+  opacity: 1;
+}
+
+.fl-book:hover,
+.fl-book:focus {
+  animation-play-state: paused;
+  z-index: 5;
+}
+
+.fl-book:hover img,
+.fl-book:focus img {
+  box-shadow:
+    0 26px 50px rgba(0, 0, 0, 0.65),
+    0 0 0 2px var(--fl-amber);
+}
+
+.fl-d0 {
+  scale: 0.82;
+  filter: saturate(0.85) brightness(0.82);
+}
+
+.fl-d1 {
+  scale: 0.93;
+}
+
+.fl-d2 {
+  scale: 1.04;
+}
+
+@keyframes fl-bob {
+  from {
+    transform: translateY(-9px) rotate(-1.1deg);
+  }
+  to {
+    transform: translateY(11px) rotate(1.1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-book {
+    animation: none;
+  }
+}
+
+.fl-foot {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  color: #a99cc9;
+  padding: 0 20px 54px;
+  font-size: 14px;
+}

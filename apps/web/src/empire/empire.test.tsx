@@ -6,6 +6,7 @@ import { GlobalMusicProvider } from '../components/GlobalMusic';
 import { EmpireHome } from './EmpireHome';
 import { BooksPage } from '../pages/BooksPage';
 import { STORE_BOOKS } from '../data/storeBooks';
+import { FULL_BOOKS } from '../data/storeBooks.full';
 import { AERO_PLAY_URL, SUPPORT_EMAIL } from './links';
 
 beforeAll(() => {
@@ -55,6 +56,6 @@ describe('empire redesign', () => {
   it('renders every book on the Books page', () => {
     wrap(<BooksPage />, '/books');
     expect(screen.getByRole('heading', { level: 1, name: 'Books' })).toBeInTheDocument();
-    expect(document.querySelectorAll('.em-shelf a.em-book').length).toBe(STORE_BOOKS.length);
+    expect(document.querySelectorAll('.em-shelf a.em-book').length).toBe(FULL_BOOKS.length);
   });
 });

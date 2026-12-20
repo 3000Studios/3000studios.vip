@@ -41,6 +41,7 @@ const LiveBroadcastPage = lazy(() => import('./empire/pages/LiveCommand').then((
 const PodcastPage = lazy(() => import('./empire/pages/PodcastHub').then((m) => ({ default: m.PodcastHub })));
 const BeatsPage = lazy(() => import('./empire/pages/BeatPacks').then((m) => ({ default: m.BeatPacks })));
 const BooksPage = lazy(() => import('./pages/BooksPage').then((m) => ({ default: m.BooksPage })));
+const FloatingLibraryPage = lazy(() => import('./pages/FloatingLibraryPage').then((m) => ({ default: m.FloatingLibraryPage })));
 const CommandDeckPage = lazy(() => import('./pages/CommandDeckPage').then((m) => ({ default: m.CommandDeckPage })));
 const OfficePage = lazy(() => import('./pages/OfficePage').then((m) => ({ default: m.OfficePage })));
 const ShopPage = lazy(() => import('./empire/pages/EmpireShop').then((m) => ({ default: m.EmpireShop })));
@@ -199,9 +200,20 @@ const router = createBrowserRouter([
         element: (
           <Titled
             title="Books"
-            description="All 93 books by Jeremy Swain from 3000 Studios Press: fantasy, mystery, cookbooks, creator playbooks and more, $9.99 each direct from the studio store."
+            description="All 264 books by Jeremy Swain from 3000 Studios Press: fantasy, mystery, cookbooks, exam prep, creator playbooks and more, on sale at Payhip, XinXii, Gumroad and more."
           >
             <RouteLoader><BooksPage /></RouteLoader>
+          </Titled>
+        ),
+      },
+      {
+        path: '/floating-library',
+        element: (
+          <Titled
+            title="Floating Library"
+            description="Drift through all 264 books from 3000 Studios Press floating in a night-sky library. Tap any cover to buy the book."
+          >
+            <RouteLoader><FloatingLibraryPage /></RouteLoader>
           </Titled>
         ),
       },

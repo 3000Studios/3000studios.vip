@@ -32,7 +32,8 @@ type Item = { to: string; label: string; sub: string; icon: React.ReactNode; col
 const ITEMS: Item[] = [
   { to: '/', label: 'Home', sub: 'The empire', icon: <House size={20} weight="duotone" />, color: '#f2c867' },
   { to: '/aeropocalypse', label: 'Aeropocalypse', sub: 'Our game on Google Play', icon: <GameController size={22} weight="duotone" />, color: '#ff5a2c', nav: true },
-  { to: '/books', label: 'Books', sub: '93 titles', icon: <BookOpen size={20} weight="duotone" />, color: '#f2c867', nav: true },
+  { to: '/books', label: 'Books', sub: '264 titles', icon: <BookOpen size={20} weight="duotone" />, color: '#f2c867', nav: true },
+  { to: '/floating-library', label: 'Floating Library', sub: 'All 264 books in the clouds', icon: <BookOpen size={20} weight="duotone" />, color: '#9b6bff', nav: true },
   { to: '/music', label: 'Music', sub: 'Songs and albums', icon: <MusicNote size={20} weight="duotone" />, color: '#9b6bff', nav: true },
   { to: '/video', label: 'Videos', sub: 'Music videos', icon: <FilmStrip size={20} weight="duotone" />, color: '#ff3d7f', nav: true },
   { to: '/podcast', label: 'Podcast', sub: 'Every episode', icon: <Microphone size={20} weight="duotone" />, color: '#3df2a8', nav: true },

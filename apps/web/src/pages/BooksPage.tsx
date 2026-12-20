@@ -3,23 +3,23 @@ import { Link } from 'react-router-dom';
 import { MagnifyingGlass } from '@phosphor-icons/react';
 import { PublicLayoutV2 } from '../v2/PublicLayoutV2';
 import { LEANPUB_TITLES } from '../data/books';
-import { SHELVES, STORE_BOOKS, STORE_PRICE, coverUrl, type ShelfId, type StoreBook } from '../data/storeBooks';
+import { FULL_SHELVES, FULL_BOOKS, type FullShelfId, type FullBook } from '../data/storeBooks.full';
 import { BOOK_STORE_URL, SUBSTACK_URL } from '../empire/links';
 
-type Filter = ShelfId | 'all';
+type Filter = FullShelfId | 'all';
 
-function Cover({ book, eager }: { book: StoreBook; eager: boolean }) {
+function Cover({ book, eager }: { book: FullBook; eager: boolean }) {
   return (
     <a
       className="em-book"
-      href={book.url}
+      href={book.stores[0].url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${book.title}, ${STORE_PRICE} on Payhip`}
+      aria-label={`${book.title}, ${book.price} on ${book.stores[0].name}`}
     >
       <span className="em-book-cover">
         <img
-          src={coverUrl(book, 320)}
+          src={book.cover}
           alt={`${book.title} book cover`}
           width={320}
           height={480}
@@ -29,7 +29,7 @@ function Cover({ book, eager }: { book: StoreBook; eager: boolean }) {
       </span>
       <span className="em-book-meta">
         <b>{book.title}</b>
-        <span>{STORE_PRICE} · Buy on Payhip</span>
+        <span>{book.price} &middot; Buy on {book.stores.map((s) => s.name).join(', ')}</span>
       </span>
     </a>
   );
@@ -41,18 +41,18 @@ export function BooksPage() {
 
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return STORE_BOOKS.filter(
+    return FULL_BOOKS.filter(
       (b) => (filter === 'all' || b.cat === filter) && (!needle || b.title.toLowerCase().includes(needle)),
     );
   }, [filter, q]);
 
   const counts = useMemo(() => {
-    const c = new Map<ShelfId, number>();
-    for (const b of STORE_BOOKS) c.set(b.cat, (c.get(b.cat) ?? 0) + 1);
+    const c = new Map<FullShelfId, number>();
+    for (const b of FULL_BOOKS) c.set(b.cat, (c.get(b.cat) ?? 0) + 1);
     return c;
   }, []);
 
-  const shelves = filter === 'all' ? SHELVES.filter((s) => counts.get(s.id)) : SHELVES.filter((s) => s.id === filter);
+  const shelves = filter === 'all' ? FULL_SHELVES.filter((s) => counts.get(s.id)) : FULL_SHELVES.filter((s) => s.id === filter);
 
   return (
     <PublicLayoutV2>
@@ -62,8 +62,7 @@ export function BooksPage() {
             <span className="em-kicker">3000 Studios Press</span>
             <h1 style={{ fontSize: 'clamp(54px, 13vw, 140px)', margin: '10px 0 0' }}>Books</h1>
             <p>
-              {STORE_BOOKS.length} original titles by Jeremy Swain. {STORE_PRICE} each, sold direct from the studio store on Payhip,
-              delivered as an instant download at checkout. Tap any cover to buy.
+              {FULL_BOOKS.length} original titles by Jeremy Swain, on sale now at Payhip, XinXii, Gumroad, Books2Read, Ko-fi and itch.io, each with its price on its cover card. Tap any cover to buy.
             </p>
           </div>
           <a className="em-btn" href={BOOK_STORE_URL} target="_blank" rel="noopener noreferrer">
@@ -73,9 +72,9 @@ export function BooksPage() {
 
         <div className="em-shelfnav" role="toolbar" aria-label="Filter books by shelf">
           <button type="button" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>
-            All · {STORE_BOOKS.length}
+            All · {FULL_BOOKS.length}
           </button>
-          {SHELVES.filter((s) => counts.get(s.id)).map((s) => (
+          {FULL_SHELVES.filter((s) => counts.get(s.id)).map((s) => (
             <button key={s.id} type="button" aria-pressed={filter === s.id} onClick={() => setFilter(s.id)}>
               {s.label} · {counts.get(s.id)}
             </button>
@@ -105,7 +104,7 @@ export function BooksPage() {
               </div>
               <div className="em-shelf em-nostagger">
                 {list.map((b, i) => (
-                  <Cover key={b.url} book={b} eager={shelfIndex === 0 && i < 6} />
+                  <Cover key={b.slug} book={b} eager={shelfIndex === 0 && i < 6} />
                 ))}
               </div>
             </section>
