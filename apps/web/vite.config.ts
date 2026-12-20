@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { readFileSync, rmSync } from 'node:fs';
+import { ROUTE_CONTENT } from './functions/lib/route-content.generated';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -98,9 +99,23 @@ const homeShellPlugin = {
   transformIndexHtml: {
     order: 'pre' as const,
     handler(html: string) {
-      return html
+      let out = html
         .replace('<!--HOME_SHELL_CSS-->', `<style>${homeShellCriticalCss()}</style>`)
         .replace('<!--HOME_SHELL-->', homeShellHtml());
+      // Prerender the homepage's real body content (incl. the Privacy Policy
+      // / Terms footer nav) into #root, exactly as the Pages middleware does
+      // per-route when Functions run (functions/lib/route-meta.ts,
+      // bodyContentFor). In the direct-upload static deployment the
+      // middleware does not run, so without this the served homepage is an
+      // empty #root: no Privacy/Terms links in the HTML until React boots
+      // (regression flagged by Website Fleet Agent 1, cycle 20261220T200406Z).
+      // React replaces #root's children on boot, so JS visitors are
+      // unaffected; crawlers and no-JS readers get the substance.
+      const homeContent = ROUTE_CONTENT['/'];
+      if (homeContent && out.includes('<div id="root"></div>')) {
+        out = out.replace('<div id="root"></div>', `<div id="root">${homeContent}</div>`);
+      }
+      return out;
     },
   },
 };
