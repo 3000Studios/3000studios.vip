@@ -1,11 +1,13 @@
 /**
  * The full 3000 Studios Press catalogue: every live book, generated from the
- * verified 2026-12-19 catalogue package (284 books, 405 store links across
+ * verified 2026-12-19 catalogue package (296 books, 417 store links across
  * Payhip, XinXii, Gumroad, Books2Read, Ko-fi and itch.io). Covers are served
  * locally from /covers/books/<slug>.webp. Prices are each book's real store
  * price. The 20 P3-CB26 coloring titles were appended 2026-12-21 from
  * ~/workspace/system/empire-loops/books-xinxii/catalogue.json (titles, prices
- * and XinXii URLs copied verbatim). Regenerate from the package data instead
+ * and XinXii URLs copied verbatim). The 12 BATCH-2026-12-21 titles (4 adult coloring,
+ * 1 word search, 3 planners, 4 journals) were appended 2026-12-21 after live
+ * verification of each XinXii product page (IDs 540741-540755). Regenerate from the package data instead
  * of editing by hand.
  */
 
@@ -332,4 +334,16 @@ export const FULL_BOOKS: FullBook[] = [
   {"title":"Wild America Trails Coloring Book","slug":"wild-america-trails-coloring-book","cat":"coloring","price":"$5.99","cover":"/covers/books/wild-america-trails-coloring-book.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/hobbies-76/crafts-96?product_id=540676"}]},
   {"title":"Wings and Wildflowers Coloring Book","slug":"wings-and-wildflowers-coloring-book","cat":"coloring","price":"$5.49","cover":"/covers/books/wings-and-wildflowers-coloring-book.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/hobbies-76/crafts-96?product_id=540677"}]},
   {"title":"Large Print Farm Days Coloring Book","slug":"large-print-farm-days-coloring-book","cat":"coloring","price":"$5.99","cover":"/covers/books/large-print-farm-days-coloring-book.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/hobbies-76/crafts-96?product_id=540678"}]},
+  {"title": "Written in the Stars", "slug": "written-in-the-stars", "cat": "coloring", "price": "$5.99", "cover": "/covers/books/written-in-the-stars.webp", "stores": [{"name": "XinXii", "url": "https://www.xinxii.com/index.php?route=product/product&product_id=540741"}]},
+  {"title": "Kingdoms of the Deep", "slug": "kingdoms-of-the-deep", "cat": "coloring", "price": "$5.99", "cover": "/covers/books/kingdoms-of-the-deep.webp", "stores": [{"name": "XinXii", "url": "https://www.xinxii.com/index.php?route=product/product&product_id=540743"}]},
+  {"title": "The Mushroom Forest", "slug": "the-mushroom-forest", "cat": "coloring", "price": "$5.49", "cover": "/covers/books/the-mushroom-forest.webp", "stores": [{"name": "XinXii", "url": "https://www.xinxii.com/index.php?route=product/product&product_id=540744"}]},
+  {"title": "The Clockwork Emporium", "slug": "the-clockwork-emporium", "cat": "coloring", "price": "$5.99", "cover": "/covers/books/the-clockwork-emporium.webp", "stores": [{"name": "XinXii", "url": "https://www.xinxii.com/index.php?route=product/product&product_id=540745"}]},
+  {"title": "The World's Hardest Word Search", "slug": "the-worlds-hardest-word-search", "cat": "guides", "price": "$49.99", "cover": "/covers/books/the-worlds-hardest-word-search.webp", "stores": [{"name": "XinXii", "url": "https://www.xinxii.com/index.php?route=product/product&product_id=540746"}]},
+  {"title": "2027 Daily Planner", "slug": "2027-daily-planner", "cat": "guides", "price": "$9.99", "cover": "/covers/books/2027-daily-planner.webp", "stores": [{"name": "XinXii", "url": "https://www.xinxii.com/index.php?route=product/product&product_id=540748"}]},
+  {"title": "Any Day Daily Planner", "slug": "any-day-daily-planner", "cat": "guides", "price": "$7.99", "cover": "/covers/books/any-day-daily-planner.webp", "stores": [{"name": "XinXii", "url": "https://www.xinxii.com/index.php?route=product/product&product_id=540749"}]},
+  {"title": "The 90-Day Goal Planner", "slug": "the-90-day-goal-planner", "cat": "guides", "price": "$8.99", "cover": "/covers/books/the-90-day-goal-planner.webp", "stores": [{"name": "XinXii", "url": "https://www.xinxii.com/index.php?route=product/product&product_id=540750"}]},
+  {"title": "The Midnight Journal", "slug": "the-midnight-journal", "cat": "reference", "price": "$9.99", "cover": "/covers/books/the-midnight-journal.webp", "stores": [{"name": "XinXii", "url": "https://www.xinxii.com/index.php?route=product/product&product_id=540752"}]},
+  {"title": "The Botanical Journal", "slug": "the-botanical-journal", "cat": "reference", "price": "$9.99", "cover": "/covers/books/the-botanical-journal.webp", "stores": [{"name": "XinXii", "url": "https://www.xinxii.com/index.php?route=product/product&product_id=540753"}]},
+  {"title": "Wander — The Travel Journal", "slug": "wander-the-travel-journal", "cat": "reference", "price": "$9.99", "cover": "/covers/books/wander-the-travel-journal.webp", "stores": [{"name": "XinXii", "url": "https://www.xinxii.com/index.php?route=product/product&product_id=540754"}]},
+  {"title": "Grateful — A Daily Gratitude Journal", "slug": "grateful-a-daily-gratitude-journal", "cat": "reference", "price": "$9.99", "cover": "/covers/books/grateful-a-daily-gratitude-journal.webp", "stores": [{"name": "XinXii", "url": "https://www.xinxii.com/index.php?route=product/product&product_id=540755"}]},
 ];
