@@ -81,7 +81,7 @@ export const STATIC_ROUTES: Record<string, RouteMetaEntry> = {
   },
   "/books": {
     "title": "Books — 3000 Studios VIP",
-    "description": "All 264 books by Jeremy Swain from 3000 Studios Press: fantasy, mystery, cookbooks, exam prep, creator playbooks and more, on sale at Payhip, XinXii, Gumroad and more."
+    "description": "All 284 books by Jeremy Swain from 3000 Studios Press: fantasy, mystery, cookbooks, exam prep, creator playbooks and more, on sale at Payhip, XinXii, Gumroad and more."
   },
   "/hire": {
     "title": "Hire 3000 Studios — 3000 Studios VIP",
@@ -93,7 +93,7 @@ export const STATIC_ROUTES: Record<string, RouteMetaEntry> = {
   },
   "/floating-library": {
     "title": "Floating Library — 3000 Studios VIP",
-    "description": "Drift through all 264 books from 3000 Studios Press floating in a night-sky library. Tap any cover to buy the book."
+    "description": "Drift through all 284 books from 3000 Studios Press floating in a night-sky library. Tap any cover to buy the book."
   },
   "/beats": {
     "title": "Beat Packs — 3000 Studios VIP",

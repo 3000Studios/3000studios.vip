@@ -1,9 +1,12 @@
 /**
  * The full 3000 Studios Press catalogue: every live book, generated from the
- * verified 2026-12-19 catalogue package (264 books, 385 store links across
+ * verified 2026-12-19 catalogue package (284 books, 405 store links across
  * Payhip, XinXii, Gumroad, Books2Read, Ko-fi and itch.io). Covers are served
  * locally from /covers/books/<slug>.webp. Prices are each book's real store
- * price. Regenerate from the package data instead of editing by hand.
+ * price. The 20 P3-CB26 coloring titles were appended 2026-12-21 from
+ * ~/workspace/system/empire-loops/books-xinxii/catalogue.json (titles, prices
+ * and XinXii URLs copied verbatim). Regenerate from the package data instead
+ * of editing by hand.
  */
 
 export type FullShelfId =
@@ -309,4 +312,24 @@ export const FULL_BOOKS: FullBook[] = [
   {"title":"365 Days of Fortune: Taurus 2026","slug":"365-days-of-fortune-taurus-2026","cat":"fortune","price":"$9.99","cover":"/covers/books/365-days-of-fortune-taurus-2026.webp","stores":[{"name":"Payhip","url":"https://payhip.com/b/hpk7n"}]},
   {"title":"365 Days of Fortune: Aries 2026","slug":"365-days-of-fortune-aries-2026","cat":"fortune","price":"$9.99","cover":"/covers/books/365-days-of-fortune-aries-2026.webp","stores":[{"name":"Payhip","url":"https://payhip.com/b/1XQR7"}]},
   {"title":"365 Days of Fortune: Pisces 2026","slug":"365-days-of-fortune-pisces-2026","cat":"fortune","price":"$9.99","cover":"/covers/books/365-days-of-fortune-pisces-2026.webp","stores":[{"name":"Payhip","url":"https://payhip.com/b/sNvgH"}]},
+  {"title":"My Very First Coloring Book","slug":"my-very-first-coloring-book","cat":"coloring","price":"$4.49","cover":"/covers/books/my-very-first-coloring-book.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/childrens-ebooks-730/games-fun-733/my-very-first-coloring-book-540650"}]},
+  {"title":"Dinosaur Days Coloring Book","slug":"dinosaur-days-coloring-book","cat":"coloring","price":"$4.99","cover":"/covers/books/dinosaur-days-coloring-book.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/childrens-ebooks-730/games-fun-733/dinosaur-days-coloring-book-540651"}]},
+  {"title":"Trucks, Diggers and Things That Go Coloring Book","slug":"trucks-diggers-and-things-that-go-coloring-book","cat":"coloring","price":"$4.99","cover":"/covers/books/trucks-diggers-and-things-that-go-coloring-book.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/childrens-ebooks-730/games-fun-733/trucks-diggers-and-things-that-go-coloring-book-540652"}]},
+  {"title":"Color by Number Quest","slug":"color-by-number-quest","cat":"coloring","price":"$5.49","cover":"/covers/books/color-by-number-quest.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/childrens-ebooks-730/games-fun-733/color-by-number-quest-540653"}]},
+  {"title":"Dragons of the Ember Isles","slug":"dragons-of-the-ember-isles","cat":"coloring","price":"$5.99","cover":"/covers/books/dragons-of-the-ember-isles.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/crafts-hobbies-760/coloring-books-764/dragons-of-the-ember-isles-540654"}]},
+  {"title":"Kawaii Sweet Shop Coloring Book","slug":"kawaii-sweet-shop-coloring-book","cat":"coloring","price":"$4.99","cover":"/covers/books/kawaii-sweet-shop-coloring-book.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/crafts-hobbies-760/coloring-books-764/kawaii-sweet-shop-coloring-book-540656"}]},
+  {"title":"Hygge Home Coloring Book","slug":"hygge-home-coloring-book","cat":"coloring","price":"$4.99","cover":"/covers/books/hygge-home-coloring-book.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/crafts-hobbies-760/coloring-books-764/hygge-home-coloring-book-540658"}]},
+  {"title":"Breathe In, Color Out","slug":"breathe-in-color-out","cat":"coloring","price":"$4.99","cover":"/covers/books/breathe-in-color-out.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/crafts-hobbies-760/coloring-books-764/breathe-in-color-out-540660"}]},
+  {"title":"Mandala Menagerie","slug":"mandala-menagerie","cat":"coloring","price":"$5.49","cover":"/covers/books/mandala-menagerie.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/crafts-hobbies-760/coloring-books-764/mandala-menagerie-540662"}]},
+  {"title":"Large Print Garden Days","slug":"large-print-garden-days","cat":"coloring","price":"$5.99","cover":"/covers/books/large-print-garden-days.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/crafts-hobbies-760/coloring-books-764/large-print-garden-days-540665"}]},
+  {"title":"Color the Promises","slug":"color-the-promises","cat":"coloring","price":"$5.49","cover":"/covers/books/color-the-promises.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/hobbies-76/crafts-96?product_id=540669"}]},
+  {"title":"Cats in Bloom","slug":"cats-in-bloom","cat":"coloring","price":"$4.99","cover":"/covers/books/cats-in-bloom.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/hobbies-76/crafts-96?product_id=540670"}]},
+  {"title":"Puppy Parade Coloring Book","slug":"puppy-parade-coloring-book","cat":"coloring","price":"$4.99","cover":"/covers/books/puppy-parade-coloring-book.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/childrens-ebooks-730/games-fun-733?product_id=540671"}]},
+  {"title":"Under the Sea Friends Coloring Book","slug":"under-the-sea-friends-coloring-book","cat":"coloring","price":"$4.99","cover":"/covers/books/under-the-sea-friends-coloring-book.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/childrens-ebooks-730/games-fun-733?product_id=540672"}]},
+  {"title":"Blast Off! Space Coloring Book","slug":"blast-off-space-coloring-book","cat":"coloring","price":"$5.49","cover":"/covers/books/blast-off-space-coloring-book.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/childrens-ebooks-730/games-fun-733?product_id=540673"}]},
+  {"title":"Axolotl and Friends Coloring Book","slug":"axolotl-and-friends-coloring-book","cat":"coloring","price":"$4.99","cover":"/covers/books/axolotl-and-friends-coloring-book.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/childrens-ebooks-730/games-fun-733?product_id=540674"}]},
+  {"title":"Chrome and Classics Coloring Book","slug":"chrome-and-classics-coloring-book","cat":"coloring","price":"$5.49","cover":"/covers/books/chrome-and-classics-coloring-book.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/hobbies-76/crafts-96?product_id=540675"}]},
+  {"title":"Wild America Trails Coloring Book","slug":"wild-america-trails-coloring-book","cat":"coloring","price":"$5.99","cover":"/covers/books/wild-america-trails-coloring-book.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/hobbies-76/crafts-96?product_id=540676"}]},
+  {"title":"Wings and Wildflowers Coloring Book","slug":"wings-and-wildflowers-coloring-book","cat":"coloring","price":"$5.49","cover":"/covers/books/wings-and-wildflowers-coloring-book.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/hobbies-76/crafts-96?product_id=540677"}]},
+  {"title":"Large Print Farm Days Coloring Book","slug":"large-print-farm-days-coloring-book","cat":"coloring","price":"$5.99","cover":"/covers/books/large-print-farm-days-coloring-book.webp","stores":[{"name":"XinXii","url":"https://www.xinxii.com/hobbies-76/crafts-96?product_id=540678"}]},
 ];
