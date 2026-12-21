@@ -492,7 +492,7 @@ V.home=()=>`
 
 <section style="padding-top:0"><div class="wrap grid g2">
   <div class="glass gilt card lift"><span class="eyebrow" style="color:var(--violet)">Latest episode &middot; 26</span><h3>Stars After Dark</h3><div class="wave" aria-hidden="true">${Array.from({length:42},(_,i)=>`<i style="--h:${30+Math.round(Math.abs(Math.sin(i*1.7))*70)};--i:${i}"></i>`).join("")}</div><p>Follow and Subscribe open with the day and weather in Acworth and close the same way every time: stay mentally happy, and mentally healthy.</p><div class="foot">${go("podcast","All 26 episodes")}</div></div>
-  <div class="glass gilt card lift"><span class="eyebrow" style="color:var(--jade)">3000 Studios Press</span><h3>Eight books, $9.99 each</h3><div style="display:flex;gap:10px;margin-block:6px">${BOOKS.slice(0,5).map(b=>`<div style="width:18%;aspect-ratio:2/3;border-radius:3px 6px 6px 3px;background:${b[2]};box-shadow:6px 10px 16px -8px #000"></div>`).join("")}</div><p>EPUB and PDF sold direct from the studio store. Print through IngramSpark.</p><div class="foot">${go("books","Browse the books")}</div></div>
+  <div class="glass gilt card lift"><span class="eyebrow" style="color:var(--jade)">3000 Studios Press</span><h3>Eight books, $9.99 each</h3><div style="display:flex;gap:10px;margin-block:6px">${BOOKS.slice(0,5).map(b=>`<div style="width:18%;aspect-ratio:2/3;border-radius:3px 6px 6px 3px;background:${b[2]};box-shadow:6px 10px 16px -8px #000"></div>`).join("")}</div><p>EPUB and PDF sold direct from the studio store. Direct from the studio store and authorized partners.</p><div class="foot">${go("books","Browse the books")}</div></div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
@@ -553,7 +553,7 @@ V.podcast=()=>phero("podcast","The 3000 Studios Podcast","Follow and<br>Subscrib
   <div class="glass" id="episodes">${EPISODES.map((t,i)=>`<div class="ep"><span class="no tab">${i+1}</span><span class="ti">${esc(t)}</span><span class="act"><a href="https://www.youtube.com/@3000Studio" target="_blank" rel="noopener">Watch</a><a href="https://open.spotify.com/artist/6VVHgvCMlHO6Ah7dkAIlik" target="_blank" rel="noopener">Listen</a></span></div>`).reverse().join("")}</div>
 </div></section>`;
 
-V.books=()=>phero("books","3000 Studios Press","The<br>bookshelf","Fiction, mystery, cookbooks and creator guides. Ebooks are $9.99, EPUB and PDF, sold direct. Print through IngramSpark.","rgba(61,242,168,.3)")+`
+V.books=()=>phero("books","3000 Studios Press","The<br>bookshelf","Fiction, mystery, cookbooks and creator guides. Ebooks are $9.99, EPUB and PDF, sold direct. Direct from the studio store and authorized partners.","rgba(61,242,168,.3)")+`
 <section style="padding-top:0"><div class="wrap"><div class="shelf">${BOOKS.map(b=>`<div class="book"><div class="cv" style="--bc:${b[2]}"><span class="pr">3000 STUDIOS PRESS</span><h4>${esc(b[0])}</h4><span class="sub">${esc(b[1])}</span></div><div class="cap"><b>${esc(b[0])}</b>EPUB + PDF</div><a class="btn gold" href="https://payhip.com/3000Studios" target="_blank" rel="noopener" style="justify-content:center;padding:11px 16px">Buy the ebook, $9.99</a></div>`).join("")}</div>
 <div class="glass card" style="margin-top:40px"><span class="eyebrow">More ways to read</span><p>Grow the Channel, Compounding Content and The Twelve Cookies of Christmas are also on Leanpub. Selected ebooks are on Kobo and XinXii.</p></div></div></section>`;
 
