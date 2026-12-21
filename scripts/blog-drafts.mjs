@@ -125,7 +125,7 @@ function shelfArticle(shelf, books, price) {
         heading: 'Price and formats',
         body: [
           `Every title on the shelf is ${price}. Each purchase includes both EPUB and PDF, delivered at checkout from the studio store on Payhip, so the same book works on an e-reader, a tablet, a phone or a printer.`,
-          `Print editions of the wider 3000 Studios Press catalog are distributed through IngramSpark, which means bookstores and libraries can order copies through their usual channels.`,
+          `The wider 3000 Studios Press catalog is sold direct across Payhip, XinXii, Gumroad, Books2Read, Ko-fi, and itch.io.`,
         ],
       },
       {

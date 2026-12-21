@@ -152,8 +152,7 @@ export function BooksPage() {
                 <b>Leanpub:</b> {LEANPUB_TITLES.join(', ')}.
               </li>
               <li>
-                <b>Print:</b> the wider catalog is distributed in print through IngramSpark, so bookstores and libraries can
-                order copies. Selected ebooks also appear on Kobo and XinXii.
+                <b>Direct digital editions:</b> full catalog available direct across Payhip, XinXii, Gumroad, Books2Read, Ko-fi, and itch.io.
               </li>
               <li>
                 <b>Bulk orders or rights:</b> <Link to="/contact">contact the studio</Link>.

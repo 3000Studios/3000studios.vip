@@ -958,7 +958,7 @@ export const BLOG_ROUTES: Record<string, RouteMetaEntry> = {
   },
   "inside-3000-studios-press-how-a-book-is-published": {
     "title": "Inside 3000 Studios Press: How a Book Goes From Manuscript to Print and Ebook — 3000 Studios VIP",
-    "description": "How 3000 Studios Press publishes a book: manuscript standards, editing passes, cover and interior production, EPUB validation, direct ebook sales, and print distribution through IngramSpark.",
+    "description": "How 3000 Studios Press publishes a book: manuscript standards, editing passes, cover and interior production, EPUB validation, and direct multi-store ebook distribution.",
     "type": "article"
   }
 };

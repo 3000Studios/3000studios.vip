@@ -483,7 +483,7 @@ routeContent['/books'] = wrapMain(
       .join('') +
     `
 <h2>More ways to read</h2>
-<p>Grow the Channel, Compounding Content, and The Twelve Cookies of Christmas are also published on Leanpub. The wider 3000 Studios Press catalog — 44 published titles across fiction, mystery, cookbooks, and creator guides — is distributed in print through IngramSpark, so bookstores and libraries can order copies through their usual channels. Selected ebooks also appear on Kobo and XinXii.</p>`,
+<p>Grow the Channel, Compounding Content, and The Twelve Cookies of Christmas are also published on Leanpub. The wider 3000 Studios Press catalog — 296 listed titles (264 on sale now) across fiction, mystery, cookbooks, and creator guides — is sold direct across Payhip, XinXii, Gumroad, Books2Read, Ko-fi, and itch.io.</p>`,
 );
 
 routeContent['/about'] = wrapMain(
@@ -819,7 +819,7 @@ const llmsTxt = `# 3000 Studios VIP
 - [Video Vault](${ORIGIN}/video): Official music videos and Aeropocalypse cinematics.
 - [Live Stage](${ORIGIN}/live): Watch 3000 Studios live broadcasts.
 - [Podcast](${ORIGIN}/podcast): The 3000 Studios Podcast — every episode.
-- [Books](${ORIGIN}/books): Books by Jeremy Swain from 3000 Studios Press — ebooks in the studio store, print through IngramSpark.
+- [Books](${ORIGIN}/books): Books by Jeremy Swain from 3000 Studios Press — 296 listed titles (264 on sale now) across Payhip, XinXii, Gumroad, Books2Read, Ko-fi, and itch.io.
 - [Beat Packs](${ORIGIN}/beats): License 3000 Studios instrumentals and bundles.
 - [AEROPOCALYPSE: ONLINE](${ORIGIN}/aeropocalypse): AEROPOCALYPSE: ONLINE — the arcade flight combat game with 25 stages and ${bosses.length} bosses.
 - [Shop](${ORIGIN}/shop): Merch, singles, and studio services.

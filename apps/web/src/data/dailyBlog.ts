@@ -94,7 +94,7 @@ export const DAILY_TOPICS: DailyTopic[] = [
       'new mystery novels',
       'creator guide books',
       'EPUB and PDF ebooks',
-      'IngramSpark print books',
+      'direct digital books',
       '3000 Studios Press',
     ],
     cta: { label: 'Browse the books', to: '/books' },
@@ -316,7 +316,7 @@ const COPY: Record<DailyTopicId, TopicCopy> = {
         heading: 'Direct sales and print distribution',
         paragraphs: [
           'Ebooks are sold direct from the studio store, delivered at checkout in EPUB and PDF. Direct sales keep things simple: one store, both formats, no lock in.',
-          'Print editions go out through IngramSpark, which places Press titles in the catalogues that bookstores and libraries order from.',
+          'Catalog editions also publish across XinXii, Gumroad, Books2Read, Ko-fi, and itch.io so readers can pick their preferred storefront.',
         ],
       },
       {
