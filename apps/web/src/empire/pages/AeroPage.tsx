@@ -8,7 +8,10 @@ import { MERCH_ITEMS } from '../../data/merch';
 import { AeroTrailer } from '../../components/AeroTrailer';
 import { AdSenseUnit } from '../../v2/PublicLayoutV2';
 import { ADSENSE_HOME_SLOT } from '../../lib/adsense';
-import { AERO_PLAY_URL, AERO_SITE_URL } from '../links';
+import { AERO_SITE_URL } from '../links';
+
+/** Tracked shortlink for this page's Play CTAs (carries install-referrer UTMs). Other pages keep the raw store URL. */
+const AERO_TRACKED_URL = 'https://3000studios.vip/go/aeropocalypse';
 
 const CLASSES = ['ALL', 'ALPHA', 'OMEGA', 'TITAN', 'NEXUS'] as const;
 type Cls = (typeof CLASSES)[number];
@@ -54,17 +57,29 @@ export function AeroPage() {
               and take the fight online.
             </p>
             <div className="ep-ctas">
-              <a className="em-btn em-btn--play" href={AERO_PLAY_URL} target="_blank" rel="noopener noreferrer">
+              <a className="em-btn em-btn--play" href={AERO_TRACKED_URL} target="_blank" rel="noopener noreferrer">
                 <GooglePlayLogo size={20} weight="fill" /> Download on Google Play
               </a>
               <a className="em-btn em-btn--ghost" href={AERO_SITE_URL} target="_blank" rel="noopener noreferrer">
                 <Globe size={18} weight="duotone" /> aeropocalypse.online
               </a>
             </div>
+            <div
+              className="ep-glass"
+              style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', padding: '12px 16px' }}
+            >
+              <span className="ep-chip is-on">Santa event</span>
+              <span style={{ fontSize: 14 }}>
+                Santa has joined the fight — Santa&rsquo;s sleigh is available in-game through <strong>Jan 1</strong>.
+              </span>
+              <a className="em-btn em-btn--play" href={AERO_TRACKED_URL} target="_blank" rel="noopener noreferrer">
+                <GooglePlayLogo size={16} weight="fill" /> Play now
+              </a>
+            </div>
           </div>
           <a
             className="ep-playcard"
-            href={AERO_PLAY_URL}
+            href={AERO_TRACKED_URL}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Download Aeropocalypse: Online on Google Play"
@@ -212,7 +227,7 @@ export function AeroPage() {
           </h2>
           <p className="ep-lead">Free to download on Android phones and tablets.</p>
           <div className="ep-ctas">
-            <a className="em-btn em-btn--play" href={AERO_PLAY_URL} target="_blank" rel="noopener noreferrer">
+            <a className="em-btn em-btn--play" href={AERO_TRACKED_URL} target="_blank" rel="noopener noreferrer">
               <GooglePlayLogo size={20} weight="fill" /> Download on Google Play
             </a>
             <Go to="/aeropocalypse/privacy">Game privacy policy</Go>

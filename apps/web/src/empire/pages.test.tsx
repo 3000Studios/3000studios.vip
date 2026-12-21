@@ -19,7 +19,7 @@ import { StudioNotes } from './pages/StudioNotes';
 import { AboutEmpire } from './pages/AboutEmpire';
 import { BookingDesk } from './pages/BookingDesk';
 import { AERO_BOSSES } from '../data/aeropocalypse';
-import { AERO_PLAY_URL, SUPPORT_EMAIL } from './links';
+import { SUPPORT_EMAIL } from './links';
 
 beforeAll(() => {
   class IO {
@@ -86,7 +86,7 @@ describe('EMPIRE inner pages', () => {
     wrap(<AeroPage />, '/aeropocalypse');
     expect(screen.getAllByText(new RegExp(`${AERO_BOSSES.length} names to`)).length).toBeGreaterThan(0);
     const play = screen.getAllByRole('link', { name: /Download on Google Play/ });
-    expect(play[0].getAttribute('href')).toBe(AERO_PLAY_URL);
+    expect(play[0].getAttribute('href')).toBe('https://3000studios.vip/go/aeropocalypse');
   });
 
   it('contact page routes support to the studio address, not a personal inbox', () => {
