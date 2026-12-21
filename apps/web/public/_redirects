@@ -40,3 +40,6 @@
 
 # SPA fallback for client routes only
 /*  /index.html  200
+
+# Aeropocalypse tracked shortlink (2026-12-21 marketing push)
+/go/aeropocalypse  https://play.google.com/store/apps/details?id=com.studios3000.thunderdome&referrer=utm_source%3D3000studios.vip%26utm_medium%3Dgo-link%26utm_campaign%3Daeropocalypse-push  302
