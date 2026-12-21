@@ -27,9 +27,9 @@
 /arcade  /tiktok-games/  302
 /arcade/  /tiktok-games/  302
 /arcade/*  /tiktok-games/:splat  302
-/releases  /music  302
-/releases/  /music  302
-/releases/*  /music  302
+/releases  /music/  302
+/releases/  /music/  302
+/releases/*  /music/  302
 
 # Canonical privacy page is the static /privacy; dedupe the SPA duplicate.
 /privacy-policy  /privacy  301

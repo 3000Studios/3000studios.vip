@@ -110,10 +110,41 @@ export function isKnownRoute(pathname: string): boolean {
  * www -> apex 301 (same path + query), then the Crew B redirects contract.
  * Returns the Location to redirect to, or null.
  */
+/** Exact paths whose cached no-slash response is a stale, noindex page.
+ *  The trailing-slash URL serves the current site, so send visitors there.
+ *  Checked on the raw pathname: normalizePath strips the slash and would loop.
+ */
+const STALE_EXACT_PATHS = new Set([
+  '/about',
+  '/aeropocalypse',
+  '/apps',
+  '/beats',
+  '/blog',
+  '/books',
+  '/concepts',
+  '/contact',
+  '/cookies',
+  '/live',
+  '/music',
+  '/podcast',
+  '/projects',
+  '/requests',
+  '/returns',
+  '/shipping',
+  '/shop',
+  '/sponsors',
+  '/vip',
+]);
+
 export function redirectFor(url: URL): { status: 301; location: string } | null {
   if (url.hostname === WWW_HOST) {
     const target = new URL(url.toString());
     target.hostname = APEX_HOST;
+    return { status: 301, location: target.toString() };
+  }
+  if (!url.pathname.endsWith('/') && STALE_EXACT_PATHS.has(url.pathname)) {
+    const target = new URL(url.toString());
+    target.pathname = `${url.pathname}/`;
     return { status: 301, location: target.toString() };
   }
   const dest = ROUTE_REDIRECTS[normalizePath(url.pathname)];
