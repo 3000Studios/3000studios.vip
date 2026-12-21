@@ -21,7 +21,9 @@ import { Header } from '../v2/Header';
 import { Footer } from '../v2/Footer';
 import { usePageMeta } from '../lib/usePageMeta';
 import { settlePendingPurchase } from '../v3/MusicSection';
-import { STORE_BOOKS, STORE_PRICE, coverUrl, type StoreBook } from '../data/storeBooks';
+import { FULL_BOOKS } from '../data/storeBooks.full';
+import { BOOKS_LISTED, BOOKS_ON_SALE } from '../data/catalogCounts';
+import { SpineRack } from '../components/SpineRack';
 import { officialReleaseVideos, youtubeArtworkUrl, type OfficialReleaseVideo } from '../data/officialReleases';
 import { PODCAST_EPISODES, PODCAST_SHOW, podcastWatchUrl } from '../data/podcastEpisodes';
 import { MERCH_ITEMS } from '../data/merch';
@@ -46,13 +48,30 @@ const LATEST_POSTS = [...BLOG_ARTICLES].sort((a, b) => b.publishedAt.localeCompa
 const MERCH = MERCH_ITEMS.filter((m) => m.kind === 'merch');
 const price = (cents: number) => `$${(cents / 100).toFixed(cents % 100 ? 2 : 0)}`;
 
-/* Two rows of covers for the top-of-page marquee: every title appears once. */
-const ROW_A = STORE_BOOKS.filter((_, i) => i % 2 === 0);
-const ROW_B = STORE_BOOKS.filter((_, i) => i % 2 === 1);
+const FEATURED_BOOKS = FULL_BOOKS.slice(0, 24);
+
+const BOUGHT_URL = 'https://boughtitonline.com';
+const SHOP_URL = 'https://3000studios.shop';
+
+/* The five wings of the studio. Each blade is a real route or storefront. */
+const WINGS = [
+  { to: '/books', label: 'Books', sub: `${BOOKS_LISTED} listed, ${BOOKS_ON_SALE} on sale`, icon: BookOpen, c: '#f2c867' },
+  { to: '/aeropocalypse', label: 'Games', sub: 'Aeropocalypse: Online and apps', icon: GameController, c: '#ff7a30' },
+  { to: '/music', label: 'Music', sub: 'The original catalogue', icon: MusicNote, c: '#9b6bff' },
+  { to: '/shop', label: 'Stores', sub: 'boughtitonline.com and 3000studios.shop', icon: ShoppingBag, c: '#c4ced8' },
+  { to: '/contact', label: 'Hire the studio', sub: 'Scoped project inquiries', icon: EnvelopeSimple, c: '#3df2a8' },
+];
+
+const HIRE_LANES = [
+  { to: '/projects', title: 'Games and apps', body: 'Mobile and web games and apps, built the way Aeropocalypse: Online was.' },
+  { to: '/contact', title: 'Books and publishing', body: 'Manuscript to storefront: formatting, covers and multi-store distribution.' },
+  { to: '/contact', title: 'Music and video', body: 'Original songs, music videos and podcast production.' },
+  { to: '/sponsors', title: 'Sponsorship', body: 'Partner with the podcast, the catalogue or the game.' },
+];
 
 const FIND = [
   { to: '/aeropocalypse', label: 'Game', sub: 'Aeropocalypse: Online', icon: GameController, c: '#ff5a2c' },
-  { to: '/books', label: 'Books', sub: `${STORE_BOOKS.length} titles`, icon: BookOpen, c: '#f2c867' },
+  { to: '/books', label: 'Books', sub: `${BOOKS_ON_SALE} on sale`, icon: BookOpen, c: '#f2c867' },
   { to: '/music', label: 'Music', sub: 'Songs and albums', icon: MusicNote, c: '#9b6bff' },
   { to: '/video', label: 'Videos', sub: 'Music videos', icon: FilmStrip, c: '#ff3d7f' },
   { to: '/podcast', label: 'Podcast', sub: `${PODCAST_EPISODES.length} episodes`, icon: Microphone, c: '#3df2a8' },
@@ -71,54 +90,6 @@ function Words({ text }: { text: string }) {
         </span>
       ))}
     </>
-  );
-}
-
-function BookCard({ book, eager = false, copy = false }: { book: StoreBook; eager?: boolean; copy?: boolean }) {
-  return (
-    <a
-      className="em-book"
-      href={book.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${book.title}, ${STORE_PRICE} on Payhip`}
-      tabIndex={copy ? -1 : undefined}
-    >
-      <span className="em-book-cover">
-        <img
-          src={coverUrl(book, 320)}
-          alt={`${book.title} book cover`}
-          width={320}
-          height={480}
-          loading={eager ? 'eager' : 'lazy'}
-          decoding="async"
-        />
-      </span>
-      <span className="em-book-meta">
-        <b>{book.title}</b>
-        <span>{STORE_PRICE} · Buy</span>
-      </span>
-    </a>
-  );
-}
-
-function Marquee({ books, reverse, dur }: { books: StoreBook[]; reverse?: boolean; dur: number }) {
-  // The track holds the row twice so the loop is seamless. The copy stays
-  // clickable (it scrolls into view) but is hidden from assistive tech and
-  // skipped by the keyboard.
-  return (
-    <div className={`em-marquee${reverse ? ' rev' : ''}`} style={{ '--dur': `${dur}s` } as React.CSSProperties}>
-      <div className="em-marquee-track">
-        {books.map((b, i) => (
-          <BookCard key={b.url} book={b} eager={i < 6} />
-        ))}
-        <div aria-hidden="true" style={{ display: 'contents' }}>
-          {books.map((b) => (
-            <BookCard key={`${b.url}-dup`} book={b} copy />
-          ))}
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -175,7 +146,7 @@ export function EmpireHome() {
   usePageMeta({
     title: 'Aeropocalypse, Books, Music & Podcast',
     description:
-      '3000 Studios: play Aeropocalypse: Online on Google Play, shop 93 original books, watch official music videos and catch every episode of the podcast.',
+      '3000 Studios: play Aeropocalypse: Online on Google Play, browse 296 listed books with 264 on sale, watch official music videos and catch every episode of the podcast.',
   });
 
   useEffect(() => {
@@ -225,7 +196,7 @@ export function EmpireHome() {
                 <b>{AERO_BOSSES.length}</b>Bosses
               </span>
               <span>
-                <b>{STORE_BOOKS.length}</b>Books
+                <b>{BOOKS_ON_SALE}</b>Books on sale
               </span>
               <span>
                 <b>{PODCAST_EPISODES.length}</b>Episodes
@@ -246,19 +217,46 @@ export function EmpireHome() {
           </div>
         </AeroTrailer>
 
-        {/* 2. Book covers at the top. */}
-        <section className="em-sec em-nostagger" aria-labelledby="em-books-title" style={{ paddingTop: 34 }}>
-          <div className="em-wrap em-sec-head">
-            <div>
-              <span className="em-kicker">3000 Studios Press</span>
-              <h2 id="em-books-title">{STORE_BOOKS.length} books. One shelf.</h2>
+        {/* 1c. The five-wing switchboard: every product line, one tap away. */}
+        <section className="em-sec" aria-labelledby="em-wings-title" style={{ paddingTop: 34 }}>
+          <div className="em-wrap">
+            <div className="em-sec-head">
+              <div>
+                <span className="em-kicker">3000 Studios</span>
+                <h2 id="em-wings-title">One studio, five wings</h2>
+              </div>
             </div>
-            <Link className="em-more" to="/books">
-              See every book →
-            </Link>
+            <div className="em-find">
+              {WINGS.map(({ to, label, sub, icon: Icon, c }) => (
+                <Link key={to} to={to} className="em-card" style={{ '--c': c } as React.CSSProperties}>
+                  <Icon size={30} weight="duotone" className="ic" />
+                  <span>
+                    <b>{label}</b>
+                    <span style={{ display: 'block' }}>{sub}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
-          <Marquee books={ROW_A} dur={150} />
-          <Marquee books={ROW_B} dur={170} reverse />
+        </section>
+
+        {/* 2. The spine rack: the catalogue, standing on a shelf. */}
+        <section className="em-sec" aria-labelledby="em-books-title" style={{ paddingTop: 34 }}>
+          <div className="em-wrap">
+            <div className="em-sec-head">
+              <div>
+                <span className="em-kicker">3000 Studios Press</span>
+                <h2 id="em-books-title">
+                  {BOOKS_LISTED} titles listed. {BOOKS_ON_SALE} on sale.
+                </h2>
+                <p>Run a finger along the shelf to lift a spine, then open it for the cover and every store.</p>
+              </div>
+              <Link className="em-more" to="/books">
+                Browse all {BOOKS_ON_SALE} →
+              </Link>
+            </div>
+            <SpineRack books={FEATURED_BOOKS} label="Featured books" />
+          </div>
         </section>
 
         {/* 3. Quick find. */}
@@ -369,6 +367,34 @@ export function EmpireHome() {
           </div>
         </section>
 
+        {/* 6b. Two storefronts. */}
+        <section className="em-sec" aria-labelledby="em-stores-title">
+          <div className="em-wrap">
+            <div className="em-sec-head">
+              <div>
+                <span className="em-kicker">Two storefronts</span>
+                <h2 id="em-stores-title">Where to buy</h2>
+              </div>
+            </div>
+            <div className="em-find">
+              <a className="em-card" href={BOUGHT_URL} target="_blank" rel="noopener noreferrer" style={{ '--c': '#f2c867' } as React.CSSProperties}>
+                <ShoppingBag size={30} weight="duotone" className="ic" />
+                <span>
+                  <b>boughtitonline.com</b>
+                  <span style={{ display: 'block' }}>Merch, beats, gift cards and studio services</span>
+                </span>
+              </a>
+              <a className="em-card" href={SHOP_URL} target="_blank" rel="noopener noreferrer" style={{ '--c': '#c4ced8' } as React.CSSProperties}>
+                <ShoppingBag size={30} weight="duotone" className="ic" />
+                <span>
+                  <b>3000studios.shop</b>
+                  <span style={{ display: 'block' }}>The 3000 Studios shop</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </section>
+
         {/* 7. Shop: real product photos, real Stripe checkout links. */}
         <section className="em-sec" aria-labelledby="em-shop-title">
           <div className="em-wrap">
@@ -397,6 +423,31 @@ export function EmpireHome() {
             <p style={{ marginTop: 14, color: 'var(--em-dim)', fontSize: 13 }}>
               Books check out on <a href={BOOK_STORE_URL} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--em-gold)' }}>Payhip</a>. Merch checks out securely on Stripe.
             </p>
+          </div>
+        </section>
+
+        {/* 7b. Hire the studio. */}
+        <section className="em-sec" aria-labelledby="em-hire-title">
+          <div className="em-wrap">
+            <div className="em-sec-head">
+              <div>
+                <span className="em-kicker">Hire 3000 Studios</span>
+                <h2 id="em-hire-title">Build something with the studio</h2>
+              </div>
+              <Link className="em-more" to="/contact">
+                Start an inquiry →
+              </Link>
+            </div>
+            <div className="em-find">
+              {HIRE_LANES.map((l) => (
+                <Link key={l.title} to={l.to} className="em-card" style={{ '--c': '#3df2a8' } as React.CSSProperties}>
+                  <span>
+                    <b>{l.title}</b>
+                    <span style={{ display: 'block' }}>{l.body}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 

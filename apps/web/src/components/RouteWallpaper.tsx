@@ -35,6 +35,9 @@ const CONFIGS: Record<Exclude<V3RouteKey, 'song'>, SceneCfg> = {
   about: { base: [4, 9, 20], colors: ['62,232,255', '110,168,255', '180,225,255'] },
   contact: { base: [3, 12, 12], colors: ['61,242,168', '62,232,255', '190,255,225'] },
   legal: { base: [9, 10, 13], colors: ['168,178,199', '212,175,55', '230,234,242'] },
+  books: { base: [20, 14, 8], colors: ['236,208,150', '176,122,64', '250,238,212'] },
+  aero: { base: [3, 9, 18], colors: ['255,122,48', '90,200,255', '200,236,255'] },
+  shop: { base: [8, 9, 11], colors: ['196,206,220', '242,200,103', '120,132,150'] },
 };
 
 const TAU = Math.PI * 2;
@@ -107,7 +110,7 @@ export function RouteWallpaper() {
     let w = 0;
     let h = 0;
     const size = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = Math.max(1, Math.floor(w * dpr));
@@ -226,6 +229,99 @@ export function RouteWallpaper() {
             ctx.fill();
           }
         }
+      } else if (route === 'books') {
+        // Vellum and ink: a warm lamp glow, ruled baselines and slow ink-drop ripples.
+        const gx = (0.5 + 0.18 * Math.sin(t * 0.00005) + (px - 0.5) * 0.12) * w;
+        const glow = ctx.createRadialGradient(gx, h * 0.18, 0, gx, h * 0.18, Math.max(w, h) * 0.7);
+        glow.addColorStop(0, rgb(col[0], 0.16));
+        glow.addColorStop(0.55, rgb(col[1], 0.05));
+        glow.addColorStop(1, rgb(col[1], 0));
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = rgb(col[0], 0.045);
+        ctx.lineWidth = 1;
+        const sy = ((t * 0.006) % 34);
+        for (let y = -34 + sy; y < h; y += 34) {
+          ctx.beginPath(); ctx.moveTo(w * 0.04, y); ctx.lineTo(w * 0.96, y); ctx.stroke();
+        }
+        for (let i = 0; i < 3; i++) {
+          const ph = (t * 0.00007 + i / 3) % 1;
+          const ix = w * (0.2 + 0.3 * i) + Math.sin(i * 4.1) * 40;
+          const iy = h * (0.35 + 0.2 * (((i * 5) % 3) / 2));
+          ctx.strokeStyle = rgb(col[1], 0.16 * (1 - ph));
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(ix, iy, 8 + ph * 150, 0, TAU); ctx.stroke();
+        }
+        ctx.fillStyle = rgb(col[2], 0.04);
+        for (const g of grain) ctx.fillRect(g.x * w, g.y * h, g.r, g.r);
+      } else if (route === 'aero') {
+        // Flight-deck HUD: horizon, radar sweep and telemetry ticks.
+        const hy = h * (0.62 + (py - 0.5) * 0.04);
+        const sky = ctx.createLinearGradient(0, 0, 0, hy);
+        sky.addColorStop(0, rgb(col[1], 0.0));
+        sky.addColorStop(1, rgb(col[0], 0.14));
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, hy);
+        ctx.strokeStyle = rgb(col[1], 0.32);
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(w, hy); ctx.stroke();
+        const rcx = w * 0.78; const rcy = h * 0.3; const rr = Math.min(w, h) * 0.2;
+        ctx.lineWidth = 1;
+        for (let i = 1; i <= 3; i++) {
+          ctx.strokeStyle = rgb(col[1], 0.12);
+          ctx.beginPath(); ctx.arc(rcx, rcy, (rr * i) / 3, 0, TAU); ctx.stroke();
+        }
+        const ang = (t * 0.0012) % TAU;
+        const sw = ctx.createLinearGradient(rcx, rcy, rcx + Math.cos(ang) * rr, rcy + Math.sin(ang) * rr);
+        sw.addColorStop(0, rgb(col[0], 0.0));
+        sw.addColorStop(1, rgb(col[0], 0.55));
+        ctx.strokeStyle = sw;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(rcx, rcy); ctx.lineTo(rcx + Math.cos(ang) * rr, rcy + Math.sin(ang) * rr); ctx.stroke();
+        ctx.strokeStyle = rgb(col[1], 0.14);
+        ctx.lineWidth = 1;
+        const tk = ((t * 0.05) % 28);
+        for (let y = hy - 280 + tk; y < h; y += 28) {
+          const len = (Math.round((y - tk) / 28) % 5 === 0) ? 26 : 12;
+          ctx.beginPath(); ctx.moveTo(w * 0.06, y); ctx.lineTo(w * 0.06 + len, y); ctx.stroke();
+        }
+        for (const p of motes) {
+          p.x -= p.s * 1.6;
+          if (p.x < -4) { p.x = w + 4; p.y = Math.random() * hy; }
+          ctx.fillStyle = rgb(col[2], 0.12);
+          ctx.fillRect(p.x, Math.min(p.y, hy), p.r * 7, 1);
+        }
+      } else if (route === 'shop') {
+        // Dual atelier: carbon-weave half and brushed-titanium half, with a travelling sheen.
+        const mid = w * (0.5 + (px - 0.5) * 0.06);
+        ctx.fillStyle = rgb(col[2], 0.05);
+        ctx.fillRect(0, 0, mid, h);
+        ctx.strokeStyle = rgb(col[0], 0.05);
+        ctx.lineWidth = 1;
+        for (let k = -h; k < mid; k += 12) {
+          ctx.beginPath(); ctx.moveTo(k, 0); ctx.lineTo(k + h, h); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(k + h, 0); ctx.lineTo(k, h); ctx.stroke();
+        }
+        const brushed = ctx.createLinearGradient(mid, 0, w, 0);
+        brushed.addColorStop(0, rgb(col[0], 0.14));
+        brushed.addColorStop(0.5, rgb(col[0], 0.05));
+        brushed.addColorStop(1, rgb(col[0], 0.12));
+        ctx.fillStyle = brushed;
+        ctx.fillRect(mid, 0, w - mid, h);
+        ctx.strokeStyle = rgb(col[0], 0.05);
+        for (let y = 0; y < h; y += 5) {
+          ctx.beginPath(); ctx.moveTo(mid, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+        ctx.strokeStyle = rgb(col[1], 0.5);
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(mid, 0); ctx.lineTo(mid, h); ctx.stroke();
+        const sh = ((t * 0.00006) % 1.5) - 0.25;
+        const sg = ctx.createLinearGradient(w * sh, 0, w * (sh + 0.18), h * 0.5);
+        sg.addColorStop(0, 'rgba(255,255,255,0)');
+        sg.addColorStop(0.5, 'rgba(255,255,255,0.07)');
+        sg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = sg;
+        ctx.fillRect(0, 0, w, h);
       } else if (route === 'blog') {
         // Paper grain + slow warm light drift. Calm on purpose.
         const gx = (0.3 + 0.14 * Math.sin(t * 0.00006) + (px - 0.5) * 0.1) * w;

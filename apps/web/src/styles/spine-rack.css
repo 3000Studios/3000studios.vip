@@ -1,0 +1,153 @@
+/* SpineRack — 3D spine-to-cover rack. Compositor-only motion (transform). */
+.sr-wrap { position: relative; }
+
+.sr-rack {
+  list-style: none;
+  margin: 0;
+  padding: 40px 64px 26px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  overflow-x: auto;
+  overflow-y: visible;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  perspective: 1100px;
+  perspective-origin: 50% 40%;
+  touch-action: pan-x pan-y;
+  background:
+    linear-gradient(180deg, transparent calc(100% - 14px), rgba(212, 175, 55, 0.35) calc(100% - 14px), rgba(90, 60, 20, 0.9) 100%),
+    radial-gradient(120% 90% at 50% 0%, rgba(242, 200, 103, 0.08), transparent 60%);
+  border-radius: 14px;
+}
+
+.sr-item {
+  --lift: 0;
+  --lean: 0;
+  --hue: 28;
+  --h: 92%;
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  width: 38px;
+  height: 240px;
+  scroll-snap-align: center;
+  transform-style: preserve-3d;
+  transform:
+    translateY(calc(var(--lift) * -14px))
+    translateZ(calc(var(--lift) * 64px))
+    translateX(calc(var(--lean) * -10px))
+    rotateY(calc(var(--lean) * 22deg));
+  transition: transform 140ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+
+.sr-spine {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  position: relative;
+  width: 100%;
+  height: var(--h);
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sr-spine:focus-visible { outline: 3px solid #f2c867; outline-offset: 3px; border-radius: 3px; }
+
+.sr-face { position: absolute; inset: 0; }
+.sr-face--spine {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.38), rgba(255, 255, 255, 0.14) 40%, rgba(0, 0, 0, 0.3)),
+    linear-gradient(180deg, hsl(var(--hue) 55% 34%), hsl(var(--hue) 60% 16%));
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 140ms ease;
+}
+.sr-item[data-peak='1'] .sr-face--spine { opacity: 0; }
+.sr-spine-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 600 11px/1.1 var(--em-display, 'Space Grotesk', sans-serif);
+  letter-spacing: 0.04em;
+  color: #fff7e0;
+  max-height: 92%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Front cover reveals cleanly centered in front of the lifted spine (zero neighbor z-fighting). */
+.sr-face--cover {
+  width: 152px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%) translateZ(18px) scale(0.86);
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(242, 200, 103, 0.55);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.8);
+  transition: opacity 140ms ease, transform 140ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sr-item[data-peak='1'] .sr-face--cover {
+  opacity: 1;
+  transform: translateX(-50%) translateZ(24px) scale(1);
+}
+.sr-face--cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.sr-panel {
+  margin-top: 14px;
+  display: flex;
+  gap: 18px;
+  padding: 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(40, 30, 14, 0.85), rgba(12, 10, 8, 0.92));
+  border: 1px solid rgba(242, 200, 103, 0.3);
+  color: #f6efe0;
+}
+.sr-panel[hidden] { display: none; }
+.sr-panel img { width: 96px; height: auto; border-radius: 6px; flex: none; }
+.sr-panel-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.sr-panel-body b { font-size: 18px; line-height: 1.25; }
+.sr-price { color: #f2c867; font-variant-numeric: tabular-nums; }
+.sr-buy { display: flex; flex-wrap: wrap; gap: 8px; }
+.sr-close {
+  align-self: flex-start;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: inherit;
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+/* Reduced motion: a flat, crisp cover grid. No tilt, no 3D. */
+.sr-flat .sr-rack {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 12px;
+  perspective: none;
+  overflow: visible;
+  background: none;
+  padding: 8px 0;
+}
+.sr-flat .sr-item { width: auto; height: auto; transform: none; transition: none; }
+.sr-flat .sr-spine { height: auto; margin: 0; transform: none; transition: none; aspect-ratio: 2 / 3; }
+.sr-flat .sr-face--spine { display: none; }
+.sr-flat .sr-face--cover { display: block; position: absolute; inset: 0; left: 0; width: 100%; height: 100%; transform: none; opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-item, .sr-spine { transition: none; }
+}
+@media (max-width: 480px) {
+  .sr-item { width: 32px; height: 210px; }
+  .sr-face--cover { width: 130px; }
+  .sr-panel { flex-direction: column; }
+}

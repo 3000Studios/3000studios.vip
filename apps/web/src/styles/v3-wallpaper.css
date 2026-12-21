@@ -28,6 +28,9 @@
 .v3-wallpaper-fallback[data-v3-scene='about']   { background: linear-gradient(180deg, #040914 0%, #071228 55%, #040914 100%); }
 .v3-wallpaper-fallback[data-v3-scene='contact'] { background: linear-gradient(180deg, #03100e 0%, #06231d 55%, #03100c 100%); }
 .v3-wallpaper-fallback[data-v3-scene='legal']   { background: linear-gradient(180deg, #0a0b0e 0%, #12141a 55%, #090a0d 100%); }
+.v3-wallpaper-fallback[data-v3-scene='books']   { background: radial-gradient(120% 80% at 50% 0%, #3a2814 0%, #1d130a 55%, #0e0905 100%); }
+.v3-wallpaper-fallback[data-v3-scene='aero']    { background: linear-gradient(180deg, #030a14 0%, #0a1d33 62%, #1b0f08 100%); }
+.v3-wallpaper-fallback[data-v3-scene='shop']    { background: linear-gradient(90deg, #0a0b0c 0%, #14161a 49.8%, #3a4048 50%, #232830 100%); }
 
 /* Scrim: surface separation so body text stays >= 4.5:1 over the scene. */
 .v3-wallpaper-scrim { background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.30) 58%, rgba(0,0,0,0.52) 100%); }
@@ -46,6 +49,9 @@ html:root[data-v3-route='blog']    { --em-display: 'Playfair Display', Georgia, 
 html:root[data-v3-route='about']   { --em-display: 'Space Grotesk', 'Segoe UI', sans-serif; }
 html:root[data-v3-route='contact'] { --em-display: 'JetBrains Mono', ui-monospace, Consolas, monospace; }
 html:root[data-v3-route='legal']   { --em-display: 'Cinzel', 'Playfair Display', Georgia, serif; }
+html:root[data-v3-route='books']   { --em-display: 'Playfair Display', Georgia, serif; --em-accent: #ecd096; --em-accent-2: #b07a40; }
+html:root[data-v3-route='aero']    { --em-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif; --em-accent: #ff7a30; --em-accent-2: #5ac8ff; }
+html:root[data-v3-route='shop']    { --em-display: 'Space Grotesk', 'Segoe UI', sans-serif; --em-accent: #c4ced8; --em-accent-2: #f2c867; }
 
 /* Per-route accent pairs for treated routes whose EmpireFX aura tint was
    previously shared with another page (about/contact shared one pair). */

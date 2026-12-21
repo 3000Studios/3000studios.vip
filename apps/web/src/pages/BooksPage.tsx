@@ -5,6 +5,9 @@ import { PublicLayoutV2 } from '../v2/PublicLayoutV2';
 import { LEANPUB_TITLES } from '../data/books';
 import { FULL_SHELVES, FULL_BOOKS, type FullShelfId, type FullBook } from '../data/storeBooks.full';
 import { BOOK_STORE_URL, SUBSTACK_URL } from '../empire/links';
+import { SpineRack } from '../components/SpineRack';
+
+import { BOOKS_LISTED, BOOKS_ON_SALE } from '../data/catalogCounts';
 
 type Filter = FullShelfId | 'all';
 
@@ -38,11 +41,12 @@ function Cover({ book, eager }: { book: FullBook; eager: boolean }) {
 export function BooksPage() {
   const [filter, setFilter] = useState<Filter>('all');
   const [q, setQ] = useState('');
+  const [view, setView] = useState<'rack' | 'grid'>('rack');
 
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return FULL_BOOKS.filter(
-      (b) => (filter === 'all' || b.cat === filter) && (!needle || b.title.toLowerCase().includes(needle)),
+      (b) => (filter === 'all' || b.cat === filter) && (!needle || b.title.toLowerCase().includes(needle) || b.slug.replace(/-/g, ' ').includes(needle)),
     );
   }, [filter, q]);
 
@@ -62,7 +66,7 @@ export function BooksPage() {
             <span className="em-kicker">3000 Studios Press</span>
             <h1 style={{ fontSize: 'clamp(54px, 13vw, 140px)', margin: '10px 0 0' }}>Books</h1>
             <p>
-              {FULL_BOOKS.length} original titles by Jeremy Swain, on sale now at Payhip, XinXii, Gumroad, Books2Read, Ko-fi and itch.io, each with its price on its cover card. Tap any cover to buy.
+              {BOOKS_LISTED} titles listed, {BOOKS_ON_SALE} on sale now at Payhip, XinXii, Gumroad, Books2Read, Ko-fi and itch.io. Run a finger along the rack to lift a spine, open it for the cover and every store link.
             </p>
           </div>
           <a className="em-btn" href={BOOK_STORE_URL} target="_blank" rel="noopener noreferrer">
@@ -79,6 +83,18 @@ export function BooksPage() {
               {s.label} · {counts.get(s.id)}
             </button>
           ))}
+        </div>
+
+        <div className="em-shelfnav" role="group" aria-label="Layout">
+          <button type="button" aria-pressed={view === 'rack'} onClick={() => setView('rack')}>
+            Spine rack
+          </button>
+          <button type="button" aria-pressed={view === 'grid'} onClick={() => setView('grid')}>
+            Cover grid
+          </button>
+          <span aria-live="polite" style={{ alignSelf: 'center', opacity: 0.8 }}>
+            Showing {shown.length} of {BOOKS_ON_SALE} on sale
+          </span>
         </div>
 
         <label className="em-search">
@@ -102,11 +118,15 @@ export function BooksPage() {
                   <p>{s.blurb}</p>
                 </div>
               </div>
-              <div className="em-shelf em-nostagger">
-                {list.map((b, i) => (
-                  <Cover key={b.slug} book={b} eager={shelfIndex === 0 && i < 6} />
-                ))}
-              </div>
+              {view === 'rack' ? (
+                <SpineRack books={list} label={`${s.label} rack`} />
+              ) : (
+                <div className="em-shelf em-nostagger">
+                  {list.map((b, i) => (
+                    <Cover key={b.slug} book={b} eager={shelfIndex === 0 && i < 6} />
+                  ))}
+                </div>
+              )}
             </section>
           );
         })}

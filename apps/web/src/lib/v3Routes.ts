@@ -4,7 +4,7 @@
    geometry — varied, but always answering to that page's subject. Routes not
    listed here keep the existing WaterWallpaper untouched. */
 
-export type V3RouteKey = 'home' | 'music' | 'song' | 'blog' | 'about' | 'contact' | 'legal';
+export type V3RouteKey = 'home' | 'music' | 'song' | 'blog' | 'about' | 'contact' | 'legal' | 'books' | 'aero' | 'shop';
 
 const LEGAL_PATHS = new Set([
   '/privacy',
@@ -23,6 +23,9 @@ export function v3RouteFor(pathname: string): V3RouteKey | null {
   if (pathname === '/blog' || pathname.startsWith('/blog/')) return 'blog';
   if (pathname === '/about') return 'about';
   if (pathname === '/contact') return 'contact';
+  if (pathname === '/books' || pathname.startsWith('/books/')) return 'books';
+  if (pathname === '/aeropocalypse' || pathname === '/apps') return 'aero';
+  if (pathname === '/shop') return 'shop';
   if (LEGAL_PATHS.has(pathname)) return 'legal';
   return null;
 }
