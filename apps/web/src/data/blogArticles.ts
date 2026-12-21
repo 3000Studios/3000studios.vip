@@ -316,7 +316,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     publishedAt: '2026-11-07',
     updatedAt: '2026-11-10',
     readTime: '7 min read',
-    summary: 'How 3000 Studios Press publishes a book: manuscript standards, editing passes, cover and interior production, EPUB validation, direct ebook sales, and print distribution through IngramSpark.',
+    summary: 'How 3000 Studios Press publishes a book: manuscript standards, editing passes, cover and interior production, EPUB validation, and direct multi-store ebook distribution.',
     leadParagraph: '3000 Studios Press is the book imprint of 3000 Studios, and it runs on the same principle as the music side: a real pipeline with quality gates, not a folder of drafts. This article walks a title through the whole route — manuscript, edits, production files, store listings, and print distribution.',
     sections: [
       {
@@ -334,10 +334,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         ],
       },
       {
-        heading: '3. Selling Direct, and Print Through IngramSpark',
+        heading: '3. Selling Direct Across Studio Storefronts',
         body: [
-          'Ebooks are sold direct from the studio store on Payhip at $9.99, in EPUB and PDF, delivered at checkout — the Books page on this site is the front door. Direct sales keep the relationship with the reader simple: one store, one price, both formats, no platform lock-in.',
-          'Print editions are distributed through IngramSpark, which puts Press titles into the catalogs bookstores and libraries actually order from. That split — direct for digital, IngramSpark for print — is deliberate: each channel does the job it is best at, and a reader who wants the physical book can order it through their usual store.',
+          'Ebooks are sold direct from the studio store on Payhip, in EPUB and PDF, delivered at checkout — the Books page on this site is the front door. Direct sales keep the relationship with the reader simple: clear pricing, clean formats, no platform lock-in.',
+          'Catalog editions are also available across XinXii, Gumroad, Books2Read, Ko-fi, and itch.io so readers can buy through whichever storefront they prefer.',
         ],
       },
       {
@@ -347,7 +347,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         ],
       },
     ],
-    tags: ['Publishing', 'Books', '3000 Studios Press', 'IngramSpark'],
+    tags: ['Publishing', 'Books', '3000 Studios Press', 'Direct Store'],
   },
 ];
 

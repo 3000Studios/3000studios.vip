@@ -105,7 +105,7 @@ export function PressSection() {
           Eight books, $9.99 each
         </h2>
         <p className="empire-lede">
-          EPUB and PDF sold direct from the studio store. Print through IngramSpark.
+          EPUB and PDF sold direct from the studio store, plus XinXii, Gumroad, Books2Read, Ko-fi, and itch.io.
         </p>
         <Link className="empire-text-link" to="/books">
           Browse the books <span aria-hidden="true">→</span>
@@ -219,7 +219,7 @@ const FAQS = [
   },
   {
     q: 'How do I get the books?',
-    a: 'Ebooks are $9.99, in EPUB and PDF, sold direct from the studio store. Print is through IngramSpark.',
+    a: 'Ebooks are sold direct in EPUB and PDF from the studio store on Payhip, plus XinXii, Gumroad, Books2Read, Ko-fi, and itch.io.',
   },
   {
     q: 'Can I book the studio?',
