@@ -341,7 +341,11 @@ export function transformHtmlResponse(input: {
   if (!meta) {
     return { status: 404, html: injectHead(input.html, NOT_FOUND_META, path), noindex: true };
   }
-  let html = injectHead(input.html, meta, path);
+  // STALE_EXACT_PATHS 301 to their trailing-slash URL at the edge (see
+  // redirectFor), so the canonical must name that redirect target.
+  // Pointing it at the pre-redirect no-slash URL contradicts the redirect.
+  const canonicalPath = STALE_EXACT_PATHS.has(path) ? `${path}/` : path;
+  let html = injectHead(input.html, meta, canonicalPath);
   const content = bodyContentFor(path, meta);
   if (content && html.includes('<div id="root"></div>')) {
     html = html.replace('<div id="root"></div>', `<div id="root">${content}</div>`);
