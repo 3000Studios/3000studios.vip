@@ -1,3 +1,4 @@
+import { LivingSurface } from '../empire/home/Showcase';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -98,6 +99,7 @@ export function Footer() {
 
   return (
     <footer className="em-footer">
+      <LivingSurface zone="footer" />
       <FooterSea />
       <div className="em-footer-in">
         <p className="em-footer-big" aria-hidden="true">

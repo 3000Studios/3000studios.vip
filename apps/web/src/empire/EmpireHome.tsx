@@ -1,3 +1,4 @@
+import { ShowcaseHero, ShowcaseGrid, ShowcaseJournal } from './home/Showcase';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -328,6 +329,9 @@ export function EmpireHome() {
     <div className="em-home">
       <Header />
       <main id="main">
+        <ShowcaseHero />
+        <ShowcaseGrid />
+        <ShowcaseJournal />
         {/* Hero: the Command Atrium over the Aeropocalypse key art. */}
         <section className="em-hero em-nostagger" aria-labelledby="em-hero-title">
           <div className="em-hero-media" data-em-tilt>
@@ -338,12 +342,12 @@ export function EmpireHome() {
             <div className="em-hero-grid">
               <div>
                 <span className="em-kicker">3000 Studios · Books · Games · Music · Stores · Hire</span>
-                <h1 id="em-hero-title" className="em-dance em-slide-words">
+                <h2 id="em-hero-title" className="em-dance em-slide-words">
                   <Words text="Books. Games. Music." />
                   <span className="sub">
                     <Words text="Built by one studio." />
                   </span>
-                </h1>
+                </h2>
                 <p className="em-hero-lede">
                   One studio, five worlds: a {FULL_BOOKS.length}-title book catalogue, the aerial combat game
                   Aeropocalypse: Online, a released music catalogue and podcast, two storefronts, and a studio you can

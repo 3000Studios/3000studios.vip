@@ -1,3 +1,4 @@
+import { LivingSurface } from '../empire/home/Showcase';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
@@ -249,6 +250,7 @@ export function Header() {
         data-dir={dir}
       >
         <div className="em-header-bar">
+          <LivingSurface zone="header" />
           <LiveBand variant="header" />
           <GlassShatter reduced={reducedMotion} />
           <Logo />

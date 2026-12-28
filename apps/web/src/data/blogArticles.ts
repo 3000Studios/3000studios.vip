@@ -28,15 +28,100 @@ export interface BlogArticle {
  */
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
+    slug: 'designing-a-creative-portfolio-that-is-easy-to-explore',
+    title: 'Designing a Creative Portfolio That Is Easy to Explore',
+    category: 'Web Design',
+    author: '3000 Studios Editorial',
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-27',
+    readTime: '5 min read',
+    summary:
+      'A practical guide to organizing a studio portfolio across games, books, music, and software without burying the work under visual effects.',
+    leadParagraph:
+      'A creative portfolio has two jobs: give visitors a sense of the studio and help them reach something worth their time. When the same studio makes games, books, music, and software, the challenge is organizing that range. A visually striking opening can set the mood, but clear labels, useful descriptions, and predictable destinations do the work of making the portfolio usable.',
+    sections: [
+      {
+        heading: 'Start with a medium, then offer a specific next step',
+        body: [
+          'Visitors arrive with different intentions. Someone looking for a game should not need to scroll through a music catalog to find it. Organize the first layer around recognizable categories such as Games, Books, Sound, Film, and Code. Keep those labels short, and use the project description to explain what makes each item different. A filter is helpful when it narrows a real collection; it is less helpful when the visitor has to understand internal studio terminology before using it.',
+          'Each showcase card should answer three questions: what is this, why might I care, and where will this link take me? A game card can lead to the game overview; a book collection can lead to the catalog; a music card can lead to listening choices. Make the action specific. “Browse the episodes” communicates more than “Learn more” because it describes the destination before someone leaves the page.',
+        ],
+      },
+      {
+        heading: 'Let motion describe the medium',
+        body: [
+          'Motion works best when it reinforces the subject. An orbital scene can suggest flight, a row of moving spines can suggest a library, and a decorative waveform can identify sound. These are visual metaphors, not measurements. A decorative equalizer must not imply that it is analyzing live audio unless it is actually connected to playback. Labels and project descriptions still need to make sense when every animation is paused.',
+          'Use a small number of deliberate movements rather than animating every surface at once. Transform and opacity animations are often easier for a browser to render smoothly than changes to layout dimensions. That is a useful starting point, not a performance guarantee: large layers, filters, and excessive compositing can still cause problems. Test scrolling and interaction on a phone as well as a desktop.',
+        ],
+      },
+      {
+        heading: 'Keep the content readable without the spectacle',
+        body: [
+          'A project title needs a stable, high-contrast surface. Place descriptive text below the art rather than over its brightest moving area. Give links a visible keyboard focus state, use real buttons for filters, and announce a changed result count without moving keyboard focus unexpectedly. Touch users need enough room to activate controls without triggering their neighbors.',
+          'Reduced-motion preferences should stop decorative movement while preserving a considered static composition. The same principle applies to older devices or a failed media request: a portfolio should still have a clear hierarchy, meaningful text, and working navigation. Animation is an enhancement to the work, not a prerequisite for understanding it.',
+        ],
+      },
+      {
+        heading: 'Show the work and explain the decisions',
+        body: [
+          'A showcase gives visitors a fast overview; a journal can give them depth. Useful articles explain a specific process, limitation, or design decision. For example, a publishing guide can explain how to compare editions, while a game-design article can discuss readable attack cues. Keep factual project claims tied to the current project page, and avoid turning target frame rates or planned features into claims of verified performance.',
+          'Review the collection as it changes. Remove broken destinations from prominent placement, distinguish available work from experiments, and check that the card description still matches the linked page. The result is a portfolio that earns attention through its appearance and keeps that attention through clarity. Explore the 3000 Studios showcase, then follow a medium into its dedicated catalog for the details.',
+        ],
+      },
+    ],
+    tags: ['Portfolio', 'Accessibility', 'Web Design', 'Creative Studio'],
+  },
+  {
+    slug: 'choosing-your-next-read-from-an-independent-book-catalog',
+    title: 'How to Choose Your Next Read from an Independent Book Catalog',
+    category: 'Reading & Publishing',
+    author: '3000 Studios Editorial',
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-27',
+    readTime: '4 min read',
+    summary:
+      'Use genre, description, format, and seller details to find a book that fits your interests before buying a digital or print edition.',
+    leadParagraph:
+      'A large book catalog can be exciting and difficult to navigate at the same time. The cover catches your eye, but the right choice usually depends on the experience you want: a fictional world, a puzzle, a reference, or something useful in daily life. A short checklist helps turn a shelf of possibilities into a deliberate reading choice.',
+    sections: [
+      {
+        heading: 'Choose the experience before the title',
+        body: [
+          'Begin with the kind of time you want to spend. A novel invites sustained attention to characters and events. A practical guide may be more useful when you have a particular problem to solve. An activity book works differently again: its value depends on the exercises, intended audience, and whether the format supports how you plan to use it. There is no need to compare all of those categories against one another before deciding what you want today.',
+          'Within fiction, use the description to identify tone and subject rather than relying only on a genre label. Fantasy can emphasize exploration, relationships, political conflict, or an unusual setting. A mystery might be quiet and character-focused or built around a faster sequence of clues. A good description helps you decide whether the premise interests you without revealing the entire resolution.',
+        ],
+      },
+      {
+        heading: 'Check the edition and reading format',
+        body: [
+          'Before purchasing, check whether the listing is for an ebook, a print book, or another downloadable format. An EPUB can adapt text to the screen in a compatible reading app. A PDF generally preserves page layout, which may suit worksheets and illustrated material but can require zooming on a small phone. Confirm the actual format on the seller page; a cover image alone does not establish what the order includes.',
+          'For an activity or coloring book, consider whether you need a physical edition or a file you are permitted to print. For a reference guide, think about search, bookmarks, and how easy the material will be to revisit. Device compatibility, printing permission, and accessibility features can vary by edition, so look for explicit listing information rather than assuming every version behaves the same way.',
+        ],
+      },
+      {
+        heading: 'Use the catalog as a discovery layer',
+        body: [
+          'A studio shelf brings related titles together, but the linked store provides the transaction details. Compare the title, author or imprint, format, current price, and seller before checkout. If two listings appear similar, check whether they are different editions or a repeated listing of the same book. Purchase only when you understand what is being delivered and where to find support.',
+          'The 3000 Studios book shelf and Floating Library offer two ways to explore the collection. Use the conventional catalog when you want clear browsing and product details; use the spatial library when you want a more visual route through the work. In either case, the next step is the individual title and its linked listing, not a decision based on the animation or cover alone.',
+        ],
+      },
+    ],
+    tags: ['Books', 'Reading', 'Ebooks', '3000 Studios Press'],
+  },
+
+  {
     slug: 'how-aeropocalypses-24-bosses-were-designed',
-    title: "How Aeropocalypse's 24 Bosses Were Designed: Threat Classes, Telegraphs and Fair Bullet Patterns",
+    title:
+      "How Aeropocalypse's 24 Bosses Were Designed: Threat Classes, Telegraphs and Fair Bullet Patterns",
     category: 'Game Design & Engineering',
     author: 'Jeremy Swain',
     publishedAt: '2026-09-15',
     updatedAt: '2026-11-24',
     readTime: '8 min read',
-    summary: 'How the 24 bosses of Aeropocalypse: Online were planned: four threat classes, weak points that grow out of each setting, telegraphed attacks, readable bullet patterns and one-thumb touch controls.',
-    leadParagraph: 'Aeropocalypse: Online has 24 bosses spread across 24 levels, and every one of them has to do two jobs at once: look overwhelming on a phone screen, and still be fair to a player steering with one thumb. This is how the roster was planned, how the fights are paced, and the design rules every boss had to pass before it shipped.',
+    summary:
+      'How the 24 bosses of Aeropocalypse: Online were planned: four threat classes, weak points that grow out of each setting, telegraphed attacks, readable bullet patterns and one-thumb touch controls.',
+    leadParagraph:
+      'Aeropocalypse: Online has 24 bosses spread across 24 levels, and every one of them has to do two jobs at once: look overwhelming on a phone screen, and still be fair to a player steering with one thumb. This is how the roster was planned, how the fights are paced, and the design rules every boss had to pass before it shipped.',
     sections: [
       {
         heading: 'Four threat classes set the pace',
@@ -101,8 +186,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     publishedAt: '2026-09-10',
     updatedAt: '2026-11-24',
     readTime: '7 min read',
-    summary: 'How Amped Ear 3000 uses a high-resolution FFT to show what is happening in a mix, why window size matters, and how to use a spectrum analyzer and ear training to fix muddy, harsh or crowded mixes.',
-    leadParagraph: 'A spectrum analyzer shows you what your ears are hearing as a picture of frequencies. Amped Ear 3000 is the 3000 Studios audio analyzer and ear trainer, built around a 4096-point FFT. This article explains what that number means, why it matters for bass-heavy music, and how to use an analyzer alongside your ears to make better mixing decisions.',
+    summary:
+      'How Amped Ear 3000 uses a high-resolution FFT to show what is happening in a mix, why window size matters, and how to use a spectrum analyzer and ear training to fix muddy, harsh or crowded mixes.',
+    leadParagraph:
+      'A spectrum analyzer shows you what your ears are hearing as a picture of frequencies. Amped Ear 3000 is the 3000 Studios audio analyzer and ear trainer, built around a 4096-point FFT. This article explains what that number means, why it matters for bass-heavy music, and how to use an analyzer alongside your ears to make better mixing decisions.',
     sections: [
       {
         heading: 'What an FFT actually does',
@@ -148,7 +235,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: 'Where Amped Ear fits in the studio',
         body: [
-          'At 3000 Studios the analyzer sits at the end of the chain while mixing singles, as a second opinion on the low end and on harsh peaks. You can find Amped Ear 3000 with the rest of the studio\'s tools on the Apps page.',
+          "At 3000 Studios the analyzer sits at the end of the chain while mixing singles, as a second opinion on the low end and on harsh peaks. You can find Amped Ear 3000 with the rest of the studio's tools on the Apps page.",
         ],
       },
     ],
@@ -162,8 +249,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     publishedAt: '2026-09-05',
     updatedAt: '2026-11-24',
     readTime: '8 min read',
-    summary: 'How 3000studios.vip is built: a Vite and React single-page app on Cloudflare Pages, edge functions that serve real content to search engines, D1 and R2 for data and media, and the deployment lesson that kept those functions offline for weeks.',
-    leadParagraph: '3000studios.vip is a music, books, podcast and game site run by one studio, so it has to be fast, cheap to run and easy to change. It runs on Cloudflare Pages: a static app served from the edge, plus a small set of edge functions for the parts that need a server. This is how it fits together, and what we learned when part of it quietly stopped deploying.',
+    summary:
+      'How 3000studios.vip is built: a Vite and React single-page app on Cloudflare Pages, edge functions that serve real content to search engines, D1 and R2 for data and media, and the deployment lesson that kept those functions offline for weeks.',
+    leadParagraph:
+      '3000studios.vip is a music, books, podcast and game site run by one studio, so it has to be fast, cheap to run and easy to change. It runs on Cloudflare Pages: a static app served from the edge, plus a small set of edge functions for the parts that need a server. This is how it fits together, and what we learned when part of it quietly stopped deploying.',
     sections: [
       {
         heading: 'The front end: a static app built with Vite',
@@ -181,14 +270,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: 'Edge functions for what needs a server',
         body: [
-          'A single-page app has one weakness: until the JavaScript runs, every page is the same empty shell. Search engines and link previews often see that shell. To fix it, an edge function runs in front of every page request and injects that page\'s real title, description, structured data and body text into the HTML before it leaves the server.',
+          "A single-page app has one weakness: until the JavaScript runs, every page is the same empty shell. Search engines and link previews often see that shell. To fix it, an edge function runs in front of every page request and injects that page's real title, description, structured data and body text into the HTML before it leaves the server.",
           'The same layer handles the parts of the site that need private logic: the live stream access gate, the on-air flag that turns the live page on, signed playback for the broadcast, the live chat room, song requests and the music proxy that streams tracks from storage.',
         ],
       },
       {
         heading: 'D1 and R2 for data and media',
         body: [
-          'Small pieces of state, such as whether the studio is live and who may watch a private stream, are stored in Cloudflare D1, a SQL database that runs next to the functions. Full-length audio is stored in R2, Cloudflare\'s object storage, and streamed through a function so the site controls exactly which files are reachable.',
+          "Small pieces of state, such as whether the studio is live and who may watch a private stream, are stored in Cloudflare D1, a SQL database that runs next to the functions. Full-length audio is stored in R2, Cloudflare's object storage, and streamed through a function so the site controls exactly which files are reachable.",
         ],
       },
       {
@@ -207,7 +296,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: 'What keeps it fast and cheap',
         body: [
-          'The whole site runs on Cloudflare\'s free tier. Most requests are static files served from cache, the functions are small and short-lived, and media streams from object storage without a separate server. For an independent studio, that means the site can grow with the catalogue without a hosting bill that grows with it.',
+          "The whole site runs on Cloudflare's free tier. Most requests are static files served from cache, the functions are small and short-lived, and media streams from object storage without a separate server. For an independent studio, that means the site can grow with the catalogue without a hosting bill that grows with it.",
         ],
       },
     ],
@@ -221,20 +310,22 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     publishedAt: '2026-08-30',
     updatedAt: '2026-11-24',
     readTime: '7 min read',
-    summary: 'An honest look at how a one-person studio uses AI agents for code, AI tools for music ideas and artwork, and human review at every step that ships.',
-    leadParagraph: '3000 Studios is run by one person, Jeremy Swain, yet it ships a music catalogue, a podcast, a shelf of books, a mobile game and a set of websites. AI is a big part of how that is possible. This is an honest look at where AI helps, where it does not, and the rules that keep the work good.',
+    summary:
+      'An honest look at how a one-person studio uses AI agents for code, AI tools for music ideas and artwork, and human review at every step that ships.',
+    leadParagraph:
+      '3000 Studios is run by one person, Jeremy Swain, yet it ships a music catalogue, a podcast, a shelf of books, a mobile game and a set of websites. AI is a big part of how that is possible. This is an honest look at where AI helps, where it does not, and the rules that keep the work good.',
     sections: [
       {
         heading: 'AI agents for code, with every change reviewed',
         body: [
-          'Most of the studio\'s software work is done with AI coding agents. They write features, fix bugs, update dependencies and run the tests, but they work the same way a human developer would: on a branch, through a pull request, with automated checks that have to pass before anything merges.',
+          "Most of the studio's software work is done with AI coding agents. They write features, fix bugs, update dependencies and run the tests, but they work the same way a human developer would: on a branch, through a pull request, with automated checks that have to pass before anything merges.",
           'That process matters more than the agent. A pull request leaves a record of what changed and why, a preview deploy shows the change running before it goes live, and nothing reaches the public site without a final yes.',
         ],
       },
       {
         heading: 'More than one agent, each with a job',
         body: [
-          'Different agents handle different kinds of work. One runs on the studio\'s own machine and handles builds, media processing and anything that needs local files. Others work in the cloud on code changes and research. A shared set of notes records what each one is doing, so work is not repeated and finished tasks are not reopened by mistake.',
+          "Different agents handle different kinds of work. One runs on the studio's own machine and handles builds, media processing and anything that needs local files. Others work in the cloud on code changes and research. A shared set of notes records what each one is doing, so work is not repeated and finished tasks are not reopened by mistake.",
         ],
       },
       {
@@ -253,7 +344,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: 'Where AI does not help',
         body: [
-          'AI is fast, but it is not careful on its own. It can be confidently wrong, it can repeat the same mistake across many files, and it does not know what the studio actually wants unless someone tells it. A recent example: a change to the website\'s deploy setup quietly stopped the server functions from building, and it took a deliberate check of the live site to find it.',
+          "AI is fast, but it is not careful on its own. It can be confidently wrong, it can repeat the same mistake across many files, and it does not know what the studio actually wants unless someone tells it. A recent example: a change to the website's deploy setup quietly stopped the server functions from building, and it took a deliberate check of the live site to find it.",
           'So the rules are simple. Every change is tested, every claim about what is live is checked against the live site, and anything that speaks for the studio, spends money or cannot be undone needs a human yes.',
         ],
       },
@@ -274,8 +365,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     publishedAt: '2026-11-04',
     updatedAt: '2026-11-08',
     readTime: '7 min read',
-    summary: 'The complete pipeline behind a 3000 Studios weekly single: idea capture, arrangement, vocal production, mix and master, artwork, and worldwide distribution — with the quality gates at each step.',
-    leadParagraph: 'A new 3000 Studios single lands every week, and from the outside it can look effortless: a title appears, a cover appears, and the song is suddenly on every platform. In reality every track passes through the same six-stage pipeline, and any stage can send it back. This is that pipeline, exactly as it runs in the studio.',
+    summary:
+      'The complete pipeline behind a 3000 Studios weekly single: idea capture, arrangement, vocal production, mix and master, artwork, and worldwide distribution — with the quality gates at each step.',
+    leadParagraph:
+      'A new 3000 Studios single lands every week, and from the outside it can look effortless: a title appears, a cover appears, and the song is suddenly on every platform. In reality every track passes through the same six-stage pipeline, and any stage can send it back. This is that pipeline, exactly as it runs in the studio.',
     sections: [
       {
         heading: '1. Idea Capture and the Demo',
@@ -316,8 +409,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     publishedAt: '2026-11-07',
     updatedAt: '2026-11-10',
     readTime: '7 min read',
-    summary: 'How 3000 Studios Press publishes a book: manuscript standards, editing passes, cover and interior production, EPUB validation, and direct multi-store ebook distribution.',
-    leadParagraph: '3000 Studios Press is the book imprint of 3000 Studios, and it runs on the same principle as the music side: a real pipeline with quality gates, not a folder of drafts. This article walks a title through the whole route — manuscript, edits, production files, store listings, and print distribution.',
+    summary:
+      'How 3000 Studios Press publishes a book: manuscript standards, editing passes, cover and interior production, EPUB validation, and direct multi-store ebook distribution.',
+    leadParagraph:
+      '3000 Studios Press is the book imprint of 3000 Studios, and it runs on the same principle as the music side: a real pipeline with quality gates, not a folder of drafts. This article walks a title through the whole route — manuscript, edits, production files, store listings, and print distribution.',
     sections: [
       {
         heading: '1. The Manuscript Standard',
