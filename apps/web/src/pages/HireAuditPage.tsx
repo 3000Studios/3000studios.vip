@@ -4,13 +4,15 @@ import '../styles/hire.css';
 
 /**
  * /hire/audit — the $249 Audit Fix Sprint. This offer is live on
- * 3000studios.space/hire/audit; the two Stripe purchase links below are
- * carried onto the flagship verbatim from that page. Do not edit them
- * without verifying the live .space page first.
+ * 3000studios.space/hire/audit; Step 1 is the $49 Website Revenue Leak Audit on
+ * 3000studios.space/hire/audit; Step 2 (optional) is this $249 sprint.
+ * One price each, same for everyone — no credit tier
+ * (Tim locked 2026-12-30).
  */
 
 const SPRINT_STRIPE_URL = 'https://buy.stripe.com/9B67sLbh3eXk3d60VsbAs16';
-const CREDIT_STRIPE_URL = 'https://buy.stripe.com/14AeVd2Kx8yWfZSdIebAs17';
+const AUDIT_49_URL =
+  'https://3000studios.space/hire/audit/?utm_source=3000studios.vip&utm_medium=referral&utm_campaign=hire-49-audit';
 
 const INCLUDES = [
   {
@@ -80,15 +82,15 @@ export function HireAuditPage() {
         <section className="hire-cta" aria-labelledby="audit-buy-title">
           <h2 id="audit-buy-title">Book the sprint</h2>
           <p>
-            Pay the fixed $249 through Stripe and the audit begins. Prefer to start smaller? The $200 audit credit
-            books the same audit work as a credit toward the sprint.
+            Step 1: start with the $49 Website Revenue Leak Audit. Step 2 (optional): book this $249 Audit Fix
+            Sprint — one price for everyone, separate optional steps.
           </p>
           <div className="hire-buyrow" style={{ marginTop: 0 }}>
             <a className="hire-buy" href={SPRINT_STRIPE_URL} target="_blank" rel="noopener noreferrer">
               Buy the $249 Audit Fix Sprint
             </a>
-            <a className="hire-buy hire-buy--ghost" href={CREDIT_STRIPE_URL} target="_blank" rel="noopener noreferrer">
-              Get the $200 audit credit
+            <a className="hire-buy hire-buy--ghost" href={AUDIT_49_URL}>
+              Start the $49 Revenue Leak Audit
             </a>
           </div>
           <p className="hire-note">

@@ -4,8 +4,9 @@ import '../styles/hire.css';
 
 /**
  * /hire — 3000 Studios services. Four engagement lanes, each proven by a
- * live product on this site. The only posted price is the real one: the
- * $249 Audit Fix Sprint. Every other lane is scoped per project through
+ * live product on this site. Posted prices are the real ones: Step 1 the $49 Website
+ * Revenue Leak Audit, Step 2 (optional) the $249 Audit Fix Sprint.
+ * No credit tier (Tim locked 2026-12-30). Every other lane is scoped per project through
  * the contact / scoping route — no invented prices.
  */
 
@@ -79,10 +80,20 @@ export function HirePage() {
               <h2 id="hire-menu-title" style={{ fontSize: 'clamp(28px, 5vw, 44px)', margin: 0 }}>
                 Service menu
               </h2>
-              <p>One fixed-price sprint with a posted price. Everything else is scoped per project after a short scoping call, so the quote matches the work.</p>
+              <p>Step 1: $49 audit. Step 2 (optional): $249 Fix Sprint. Everything else is scoped per project after a short scoping call, so the quote matches the work.</p>
             </div>
           </div>
           <div className="hire-menu-list">
+            <div className="hire-menu-row">
+              <div>
+                <h3>Website Revenue Leak Audit</h3>
+                <p>Step 1: a practical, evidence-backed review of one public webpage and its main customer action, delivered within 24 hours.</p>
+              </div>
+              <span className="hire-price">$49</span>
+              <a className="em-btn" href="https://3000studios.space/hire/audit/?utm_source=3000studios.vip&utm_medium=referral&utm_campaign=hire-49-audit">
+                Start the $49 audit
+              </a>
+            </div>
             <div className="hire-menu-row">
               <div>
                 <h3>Audit Fix Sprint</h3>
@@ -111,7 +122,7 @@ export function HirePage() {
         <section className="hire-cta" aria-labelledby="hire-cta-title">
           <h2 id="hire-cta-title">Start with the audit, or start with a conversation</h2>
           <p>
-            The $249 Audit Fix Sprint is the fastest way to see how the studio works: a real audit, a written fix
+            Start with the $49 audit, then decide on the optional $249 Audit Fix Sprint: a real audit, a written fix
             list, and the fixes applied to your live site. For anything bigger, book a scoping call and we will
             map the project together.
           </p>
