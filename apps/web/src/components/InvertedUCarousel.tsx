@@ -102,12 +102,12 @@ export function InvertedUCarousel({ songs, isPlaying, onTogglePlay }: InvertedUC
       <div className="vu-arch-head">
         <div>
           <span className="vu-arch-kicker">3000 Studios Rotation</span>
-          <h2>Inverted-U Sound Arch</h2>
+          <h2>Now Spinning</h2>
         </div>
         <div className="vu-arch-controls">
           <span className="vu-arch-status" aria-live="polite">
             <i />
-            {reduced ? 'Manual mode' : hovered ? 'Paused on hover' : 'Auto-scrolling'}
+            {reduced ? 'Browse the music' : hovered ? 'Take a closer look' : 'Discover the music'}
           </span>
           <button
             type="button"
@@ -208,7 +208,7 @@ export function InvertedUCarousel({ songs, isPlaying, onTogglePlay }: InvertedUC
 
       {activeSong && (
         <div className="vu-arch-spotlight">
-          <span>Now at the apex:</span>
+          <span>In the spotlight:</span>
           <Link to={`/song/${activeSong.slug}`}>{activeSong.title} →</Link>
         </div>
       )}

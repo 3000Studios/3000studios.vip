@@ -111,11 +111,11 @@ export function FloatingLibraryPage() {
         <div className="fl-stars2" aria-hidden="true" />
 
         <header className="fl-head">
-          <span className="fl-kicker">3000 Studios Press · Spatial Orbit</span>
+          <span className="fl-kicker">3000 Studios Press · A world of stories</span>
           <h1>The Floating Library</h1>
           <p>
-            {FULL_BOOKS.length} books swirling in orbit through the night sky — the full live catalogue of Jeremy
-            William Swain. Hover any ring to slow down and click any book to inspect its cover and store links. Prefer
+            {FULL_BOOKS.length} books floating through the night sky — the complete collection by Jeremy
+            William Swain. Hover over the books to take a closer look, then choose one to find your next read. Prefer
             shelves? Visit <Link to="/books">Books</Link>.
           </p>
 
@@ -129,7 +129,7 @@ export function FloatingLibraryPage() {
                   setQuery(e.target.value);
                   setOrbitPage(0);
                 }}
-                placeholder="Filter swirling books by title..."
+                placeholder="Search for a book by title..."
               />
             </label>
 
@@ -143,7 +143,7 @@ export function FloatingLibraryPage() {
                 <CaretLeft size={16} weight="bold" />
               </button>
               <span className="fl-orbit-count">
-                Orbit {safePage + 1} / {totalOrbitPages} ({filtered.length} books)
+                Page {safePage + 1} / {totalOrbitPages} ({filtered.length} books)
               </span>
               <button
                 type="button"
@@ -160,7 +160,7 @@ export function FloatingLibraryPage() {
                 aria-pressed={paused}
               >
                 {paused ? <Play size={14} weight="fill" /> : <Pause size={14} weight="fill" />}
-                <span>{paused ? 'Resume Swirl' : 'Pause Swirl'}</span>
+                <span>{paused ? 'Resume' : 'Pause'}</span>
               </button>
             </div>
           </div>
@@ -201,7 +201,7 @@ export function FloatingLibraryPage() {
           <div ref={stageRef} className="fl-vortex">
             <div className="fl-core" aria-hidden="true">
               <span>3000</span>
-              <small>PRESS ORBIT</small>
+              <small>PRESS</small>
             </div>
 
             {rings.map((ring) => (
@@ -248,13 +248,13 @@ export function FloatingLibraryPage() {
             ))}
           </div>
           {orbitBooks.length === 0 && (
-            <p className="fl-empty">No books match that filter. Clear the search to see all {FULL_BOOKS.length} books.</p>
+            <p className="fl-empty">No books match your search. Clear the search to see all {FULL_BOOKS.length} books.</p>
           )}
         </section>
 
         {/* Full Drifting Sky Grid (also selectable) */}
         <section className="fl-sky-section" aria-label="All matching books">
-          <h2 className="fl-subhead">Click any cover to inspect &amp; buy ({filtered.length} titles)</h2>
+          <h2 className="fl-subhead">Choose a book to learn more ({filtered.length} titles)</h2>
           <div className="fl-sky">
             {filtered.slice(0, 60).map((b, i) => (
               <button
@@ -322,7 +322,7 @@ export function FloatingLibraryPage() {
                   </div>
                   <div className="fl-modal-nav">
                     <button type="button" className="fl-ctrl-btn" onClick={() => stepSelected(-1)} aria-label="Previous book">
-                      <CaretLeft size={16} weight="bold" /> Prev Book
+                      <CaretLeft size={16} weight="bold" /> Previous Book
                     </button>
                     <button type="button" className="fl-ctrl-btn" onClick={() => stepSelected(1)} aria-label="Next book">
                       Next Book <CaretRight size={16} weight="bold" />

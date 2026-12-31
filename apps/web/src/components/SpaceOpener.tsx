@@ -63,7 +63,7 @@ export function SpaceOpener({ forceOpen = false, onComplete }: SpaceOpenerProps)
     [],
   );
   const [phaseLabel, setPhaseLabel] = useState(() =>
-    reduced ? '3000 STUDIOS · INTO THE FUTURE' : 'ENTERING 3000 STUDIOS SPACE',
+    reduced ? '3000 STUDIOS · INTO THE FUTURE' : 'WELCOME TO 3000 STUDIOS',
   );
   const [progress, setProgress] = useState(() => (reduced ? 1 : 0));
 
@@ -283,9 +283,9 @@ export function SpaceOpener({ forceOpen = false, onComplete }: SpaceOpenerProps)
       const p = Math.min(1, elapsed / DURATION_MS);
       setProgress(p);
 
-      if (p < 0.24) setPhaseLabel('FIRST-PERSON LAUNCH · 3000 STUDIOS UNIVERSE');
-      else if (p < 0.72) setPhaseLabel('PASSING WHAT 3000 STUDIOS HAS BUILT');
-      else setPhaseLabel('WARPING INTO THE FUTURE');
+      if (p < 0.24) setPhaseLabel('DISCOVER THE 3000 STUDIOS UNIVERSE');
+      else if (p < 0.72) setPhaseLabel('MUSIC, STORIES, GAMES & MORE');
+      else setPhaseLabel('ONWARD INTO THE FUTURE');
 
       // Deep space cosmos background
       const bg = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, Math.max(w, h) * 0.85);

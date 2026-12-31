@@ -162,9 +162,9 @@ export function SongPage() {
               aria-label="Previous release"
             >
               <CaretLeft size={16} weight="bold" />
-              <span>Prev</span>
+              <span>Previous</span>
             </button>
-            <span>Swipe or use arrows · {UNIQUE_RELEASE_COUNT} verified releases</span>
+            <span>Discover more music · {UNIQUE_RELEASE_COUNT} releases</span>
             <button
               type="button"
               className="v2-song-arrow"

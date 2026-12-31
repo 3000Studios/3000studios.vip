@@ -371,7 +371,7 @@ export function EmpireHome() {
           <button type="button" onClick={() => stepSection(-1)} aria-label="Previous homepage section">
             <CaretLeft size={16} weight="bold" />
           </button>
-          <span>Sections</span>
+          <span>Explore</span>
           <button type="button" onClick={() => stepSection(1)} aria-label="Next homepage section">
             <CaretRight size={16} weight="bold" />
           </button>
