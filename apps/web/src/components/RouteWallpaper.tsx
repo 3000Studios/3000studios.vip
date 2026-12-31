@@ -917,7 +917,7 @@ export function RouteWallpaper() {
   return (
     <>
       <div className="v3-wallpaper-fallback" data-v3-scene={route} aria-hidden="true" />
-      <canvas ref={canvasRef} className="v3-wallpaper" data-v3-scene={route} aria-hidden="true" />
+      <canvas ref={canvasRef} className="v3-wallpaper" data-v3-scene={route} data-wallpaper-scene={route === 'song' ? `song:${slug}` : route} aria-hidden="true" />
       <div className="v3-wallpaper-scrim" data-v3-scene={route} aria-hidden="true" />
     </>
   );

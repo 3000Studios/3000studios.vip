@@ -159,6 +159,13 @@ export function EmpireFX() {
     const onDown = (e: PointerEvent) => {
       moveGlow(e);
       const target = e.target as HTMLElement | null;
+      const linkEl = target?.closest?.('a[href]') as HTMLElement | null;
+      if (linkEl && !reduced) {
+        linkEl.classList.remove('is-link-clicked');
+        void linkEl.offsetWidth;
+        linkEl.classList.add('is-link-clicked');
+        window.setTimeout(() => linkEl.classList.remove('is-link-clicked'), 500);
+      }
       const hit = target?.closest?.(INTERACTIVE) as HTMLElement | null;
       if (hit && !hit.closest('[data-em-silent]')) {
         const inNav = !!hit.closest('.em-nav, .em-menu, .em-shelfnav');

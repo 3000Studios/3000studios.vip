@@ -6,7 +6,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Play, Pause, YoutubeLogo } from '@phosphor-icons/react';
+import { ArrowLeft, CaretLeft, CaretRight, Play, Pause, YoutubeLogo } from '@phosphor-icons/react';
 import { useGlobalMusic } from '../components/GlobalMusic';
 import { LazyYouTube } from '../components/LazyYouTube';
 import { rolloutSongs } from '../data/music';
@@ -90,6 +90,17 @@ export function SongPage() {
     if (next) navigate(`/song/${next.slug}`);
   };
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.key === 'ArrowLeft') move(-1);
+      if (e.key === 'ArrowRight') move(1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
   const onPointerDown = (event: ReactPointerEvent<HTMLElement>) => {
     if (event.pointerType === 'mouse') return;
     touchStart.current = event.clientX;
@@ -143,9 +154,46 @@ export function SongPage() {
             <ArrowLeft size={15} weight="bold" />
             Collection
           </button>
-          <span>Swipe left or right · {UNIQUE_RELEASE_COUNT} verified releases</span>
+          <div className="v2-song-nav-controls">
+            <button
+              type="button"
+              className="v2-song-arrow"
+              onClick={() => move(-1)}
+              aria-label="Previous release"
+            >
+              <CaretLeft size={16} weight="bold" />
+              <span>Prev</span>
+            </button>
+            <span>Swipe or use arrows · {UNIQUE_RELEASE_COUNT} verified releases</span>
+            <button
+              type="button"
+              className="v2-song-arrow"
+              onClick={() => move(1)}
+              aria-label="Next release"
+            >
+              <span>Next</span>
+              <CaretRight size={16} weight="bold" />
+            </button>
+          </div>
         </div>
 
+        <div className="v2-song-cinema-wrap">
+          <button
+            type="button"
+            className="v2-song-stage-arrow v2-song-stage-arrow--prev"
+            onClick={() => move(-1)}
+            aria-label="Previous song"
+          >
+            <CaretLeft size={24} weight="bold" />
+          </button>
+          <button
+            type="button"
+            className="v2-song-stage-arrow v2-song-stage-arrow--next"
+            onClick={() => move(1)}
+            aria-label="Next song"
+          >
+            <CaretRight size={24} weight="bold" />
+          </button>
         <section
           className={`v2-song-cinema ${
             officialVideo && videoStarted ? 'is-video' : 'is-art'
@@ -208,6 +256,7 @@ export function SongPage() {
             ›
           </button>
         </section>
+        </div>
 
         <section className="v2-card v2-song-player acss-glass">
           <button

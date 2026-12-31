@@ -1,4 +1,4 @@
-import { LivingSurface } from '../empire/home/Showcase';
+import { GlobalChromeWallpaper } from '../components/GlobalChromeWallpaper';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -14,7 +14,6 @@ import {
   GameController,
   Lifebuoy,
 } from '@phosphor-icons/react';
-import { FooterSea } from '../empire/FooterSea';
 import { AERO_PLAY_URL, AERO_SITE_URL, BOOK_STORE_URL, SUBSTACK_URL, SUPPORT_EMAIL, TEAM_EMAIL } from '../empire/links';
 
 const SHOP_URL = 'https://boughtitonline.com';
@@ -99,8 +98,7 @@ export function Footer() {
 
   return (
     <footer className="em-footer">
-      <LivingSurface zone="footer" />
-      <FooterSea />
+      <GlobalChromeWallpaper zone="footer" />
       <div className="em-footer-in">
         <p className="em-footer-big" aria-hidden="true">
           3000 Studios

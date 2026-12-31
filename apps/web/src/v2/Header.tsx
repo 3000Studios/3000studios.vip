@@ -1,4 +1,4 @@
-import { LivingSurface } from '../empire/home/Showcase';
+import { GlobalChromeWallpaper } from '../components/GlobalChromeWallpaper';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
@@ -22,7 +22,6 @@ import {
   X,
 } from '@phosphor-icons/react';
 import { useGlobalMusic } from '../components/GlobalMusic';
-import { LiveBand } from '../empire/LiveBand';
 import { GlassShatter } from '../empire/GlassShatter';
 import { usePrefersReducedMotion } from '../lib/mediaQuery';
 import { isSfxOn, playHover, playSfx, setSfxOn } from '../empire/sfx';
@@ -250,8 +249,7 @@ export function Header() {
         data-dir={dir}
       >
         <div className="em-header-bar">
-          <LivingSurface zone="header" />
-          <LiveBand variant="header" />
+          <GlobalChromeWallpaper zone="header" />
           <GlassShatter reduced={reducedMotion} />
           <Logo />
           <nav ref={navRef} className="em-nav" aria-label="Main" onMouseLeave={pillHome}>

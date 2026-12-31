@@ -1,0 +1,766 @@
+/* ==========================================================================
+   3000studios.vip Visual Upgrade (Dec 31, 2026)
+   - Global shared live moving wallpaper for Header & Footer
+   - Link hover text effects + click text animation
+   - Flagship homepage showcase polish + desktop clickable left/right arrows
+   - Music Vault Inverted-U auto-scrolling carousel
+   - First-person HD Space Opener HUD & transition
+   ========================================================================== */
+
+/* 1. Shared Global Header & Footer Live Moving Wallpaper */
+.chrome-live-wallpaper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.em-header-bar {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.em-header-bar > *:not(.chrome-live-wallpaper) {
+  position: relative;
+  z-index: 1;
+}
+
+.em-footer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.em-footer > .em-footer-in {
+  position: relative;
+  z-index: 1;
+}
+
+/* 2. Global Link Hover Text Effects & Click Text Animation */
+a[href] {
+  transition:
+    color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    letter-spacing 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a[href]:hover {
+  text-shadow:
+    0 0 14px rgba(242, 200, 103, 0.55),
+    0 0 28px rgba(62, 232, 255, 0.32);
+}
+
+/* Shimmering underline sweep for text links (nav, footer, inline links) */
+.em-nav a,
+.em-footer ul a,
+.em-legal nav a,
+.sx-text-link,
+.em-track-link,
+.vu-arch-title {
+  position: relative;
+}
+
+.em-nav a::after,
+.em-footer ul a::after,
+.em-legal nav a::after,
+.sx-text-link::after,
+.em-track-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f2c867, #3ee8ff, #9b6bff);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.em-nav a:hover::after,
+.em-footer ul a:hover::after,
+.em-legal nav a:hover::after,
+.sx-text-link:hover::after,
+.em-track-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Chromatic text gradient shimmer on inline text link hover */
+.em-footer ul a:hover,
+.em-legal nav a:hover,
+.sx-text-link:hover,
+.em-track-link:hover,
+.vu-arch-title:hover {
+  color: #fff3c9;
+  letter-spacing: 0.02em;
+}
+
+/* Click text animation triggered globally by EmpireFX */
+@keyframes vu-link-click-pop {
+  0% {
+    transform: scale(1);
+    text-shadow: 0 0 0 rgba(242, 200, 103, 0);
+    filter: brightness(1);
+  }
+  30% {
+    transform: scale(0.95) translateY(1px);
+    text-shadow:
+      0 0 18px rgba(62, 232, 255, 0.95),
+      0 0 34px rgba(242, 200, 103, 0.85);
+    filter: brightness(1.32);
+    letter-spacing: 0.04em;
+  }
+  65% {
+    transform: scale(1.03) translateY(-1px);
+    text-shadow:
+      0 0 22px rgba(242, 200, 103, 0.78),
+      0 0 38px rgba(155, 107, 255, 0.55);
+  }
+  100% {
+    transform: scale(1);
+    text-shadow: 0 0 0 rgba(242, 200, 103, 0);
+    filter: brightness(1);
+  }
+}
+
+a[href].is-link-clicked {
+  animation: vu-link-click-pop 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 3. Flagship Homepage Showcase Elevation */
+.sx-hero {
+  background:
+    radial-gradient(ellipse at 76% 43%, rgba(24, 35, 67, 0.62) 0%, transparent 52%),
+    linear-gradient(135deg, rgba(7, 9, 17, 0.74), rgba(13, 16, 32, 0.62) 65%, rgba(16, 12, 35, 0.72));
+  backdrop-filter: blur(2px);
+  border-bottom: 1px solid rgba(242, 200, 103, 0.14);
+}
+
+.sx-card {
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(168, 190, 231, 0.18);
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.36s ease,
+    box-shadow 0.36s ease;
+}
+
+.sx-card:hover {
+  border-color: rgba(242, 200, 103, 0.52);
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.48),
+    0 0 28px rgba(62, 232, 255, 0.16);
+}
+
+.sx-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 200, 103, 0.38);
+  background: rgba(12, 16, 32, 0.72);
+  color: #f6df9d;
+  font: 600 11px/1 var(--em-mono, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.sx-replay-btn:hover {
+  transform: translateY(-2px);
+  border-color: #3ee8ff;
+  background: rgba(20, 26, 48, 0.92);
+  color: #ffffff;
+}
+
+/* 4. Desktop Clickable Left / Right Rail Arrows */
+.vu-rail-shell {
+  position: relative;
+}
+
+.vu-rail-arrow {
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 8;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 200, 103, 0.42);
+  background: rgba(8, 11, 24, 0.84);
+  backdrop-filter: blur(12px);
+  color: #fff6dc;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(242, 200, 103, 0.16);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    background 0.22s ease,
+    opacity 0.22s ease;
+}
+
+.vu-rail-arrow--prev {
+  left: -14px;
+}
+
+.vu-rail-arrow--next {
+  right: -14px;
+}
+
+.vu-rail-arrow:hover:not(:disabled) {
+  transform: translateY(-50%) scale(1.08);
+  border-color: #3ee8ff;
+  background: rgba(16, 24, 48, 0.96);
+  color: #3ee8ff;
+}
+
+.vu-rail-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+@media (min-width: 768px) {
+  .vu-rail-arrow {
+    display: inline-flex;
+  }
+}
+
+/* Desktop Left/Right Section Stepper on Homepage */
+.vu-section-nav {
+  display: none;
+  position: fixed;
+  right: 22px;
+  bottom: 84px;
+  z-index: 38;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 200, 103, 0.35);
+  background: rgba(8, 10, 22, 0.82);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.vu-section-nav button {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f7ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.vu-section-nav button:hover {
+  transform: scale(1.08);
+  border-color: #f2c867;
+  color: #f2c867;
+}
+
+.vu-section-nav span {
+  font: 600 10px/1 var(--em-mono, monospace);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c8d6f0;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .vu-section-nav {
+    display: inline-flex;
+  }
+}
+
+/* SongPage Desktop Left / Right Track Arrows */
+.v2-song-nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.v2-song-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 200, 103, 0.36);
+  background: rgba(8, 12, 24, 0.8);
+  backdrop-filter: blur(10px);
+  color: #f4f7ff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.v2-song-arrow:hover {
+  transform: translateY(-1px);
+  border-color: #3ee8ff;
+  color: #3ee8ff;
+}
+
+.v2-song-cinema-wrap {
+  position: relative;
+  width: min(1220px, 100%);
+  margin: 0 auto;
+}
+
+.v2-song-stage-arrow {
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 200, 103, 0.45);
+  background: rgba(8, 11, 24, 0.86);
+  backdrop-filter: blur(12px);
+  color: #fff3c9;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  transition: transform 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.v2-song-stage-arrow--prev {
+  left: 6px;
+}
+
+.v2-song-stage-arrow--next {
+  right: 6px;
+}
+
+.v2-song-stage-arrow:hover {
+  transform: translateY(-50%) scale(1.08);
+  border-color: #3ee8ff;
+  color: #3ee8ff;
+}
+
+@media (min-width: 900px) {
+  .v2-song-stage-arrow {
+    display: inline-flex;
+  }
+}
+
+/* 5. Music Vault Inverted-U Auto-Scrolling Carousel */
+.vu-arch-section {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto 36px;
+  padding: 20px clamp(16px, 4vw, 36px) 28px;
+  overflow: hidden;
+}
+
+.vu-arch-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.vu-arch-kicker {
+  display: block;
+  font: 600 11px/1.4 var(--em-mono, monospace);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f2c867;
+  margin-bottom: 4px;
+}
+
+.vu-arch-head h2 {
+  margin: 0;
+  font-size: clamp(24px, 3.6vw, 38px);
+  letter-spacing: -0.03em;
+  color: #f6f8ff;
+}
+
+.vu-arch-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vu-arch-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(155, 107, 255, 0.35);
+  background: rgba(12, 10, 26, 0.72);
+  font: 600 11px/1 var(--em-mono, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d6ccff;
+}
+
+.vu-arch-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #3df2a8;
+  box-shadow: 0 0 10px #3df2a8;
+}
+
+.vu-arch-section.is-paused .vu-arch-status i {
+  background: #f2c867;
+  box-shadow: 0 0 10px #f2c867;
+}
+
+.vu-arch-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 200, 103, 0.42);
+  background: rgba(10, 12, 28, 0.85);
+  color: #fff3c9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.vu-arch-btn:hover {
+  transform: scale(1.08);
+  border-color: #3ee8ff;
+  color: #3ee8ff;
+}
+
+.vu-arch-stage {
+  position: relative;
+  height: clamp(320px, 44vw, 430px);
+  width: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(155, 107, 255, 0.22);
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(155, 107, 255, 0.22), transparent 62%),
+    radial-gradient(ellipse at 50% 100%, rgba(62, 232, 255, 0.1), transparent 60%),
+    rgba(7, 8, 18, 0.52);
+  backdrop-filter: blur(8px);
+}
+
+.vu-arch-guide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.vu-arch-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.vu-arch-card {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  width: clamp(132px, 16vw, 192px);
+  border-radius: 16px;
+  padding: 10px;
+  background: rgba(12, 14, 28, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vu-arch-card.is-apex {
+  border-color: rgba(242, 200, 103, 0.72);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.65),
+    0 0 32px rgba(242, 200, 103, 0.25);
+}
+
+.vu-arch-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #090b16;
+  cursor: pointer;
+}
+
+.vu-arch-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vu-arch-play {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: rgba(8, 10, 22, 0.85);
+  border: 1px solid rgba(242, 200, 103, 0.65);
+  color: #f2c867;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vu-arch-meta {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vu-arch-title {
+  color: #f4f7ff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vu-arch-meta span {
+  font-size: 11px;
+  color: #9ba8c4;
+}
+
+.vu-arch-spotlight {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #b7c4df;
+}
+
+.vu-arch-spotlight a {
+  color: #f2c867;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* 6. First-Person HD Space Opener Overlay */
+.vu-opener {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #020308;
+  overflow: hidden;
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vu-opener.is-exiting {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.vu-opener-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vu-opener-hud {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: clamp(16px, 3vw, 32px);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.vu-opener-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.vu-opener-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 200, 103, 0.38);
+  background: rgba(6, 9, 20, 0.72);
+  backdrop-filter: blur(10px);
+  color: #f6df9d;
+  font: 600 11px/1 var(--em-mono, monospace);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.vu-opener-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.vu-opener-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(8, 12, 26, 0.78);
+  backdrop-filter: blur(10px);
+  color: #f4f7ff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.vu-opener-btn:hover {
+  transform: translateY(-1px);
+  border-color: #3ee8ff;
+  background: rgba(16, 24, 48, 0.95);
+}
+
+.vu-opener-btn--skip {
+  border-color: rgba(242, 200, 103, 0.55);
+  color: #fff3c9;
+}
+
+.vu-opener-center {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.vu-opener-kicker {
+  margin: 0;
+  font: 600 12px/1 var(--em-mono, monospace);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #6ff4ff;
+  text-shadow: 0 0 18px rgba(62, 232, 255, 0.65);
+}
+
+.vu-opener-headline {
+  margin: 0;
+  font-size: clamp(30px, 6vw, 72px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  text-shadow:
+    0 6px 32px rgba(0, 0, 0, 0.85),
+    0 0 36px rgba(155, 107, 255, 0.45);
+}
+
+.vu-opener-sound-cta {
+  pointer-events: auto;
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 200, 103, 0.8);
+  background: linear-gradient(120deg, rgba(242, 200, 103, 0.95), rgba(111, 244, 255, 0.92));
+  color: #080b16;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 12px 36px rgba(242, 200, 103, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vu-opener-sound-cta:hover {
+  transform: scale(1.04);
+  box-shadow: 0 16px 44px rgba(62, 232, 255, 0.45);
+}
+
+.vu-opener-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.vu-opener-track {
+  font: 600 11px/1 var(--em-mono, monospace);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d6e2ff;
+  text-align: center;
+}
+
+.vu-opener-bar {
+  height: 3px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.vu-opener-bar span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #f2c867, #3ee8ff, #9b6bff);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a[href].is-link-clicked {
+    animation: none;
+  }
+  .vu-opener {
+    transition: opacity 0.2s ease;
+  }
+  .vu-opener.is-exiting {
+    transform: none;
+  }
+}

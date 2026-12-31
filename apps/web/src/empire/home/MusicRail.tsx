@@ -2,12 +2,14 @@ import { Link } from 'react-router-dom';
 import { Pause, Play } from '@phosphor-icons/react';
 import { useGlobalMusic } from '../../components/GlobalMusic';
 import type { CatalogSong } from '../../data/music';
+import { RailArrows } from '../../components/RailArrows';
 
 /** Release rail: real catalogue songs with previews via the GlobalMusic player. */
 export function MusicRail({ songs }: { songs: CatalogSong[] }) {
   const music = useGlobalMusic();
   return (
-    <div className="em-rail" style={{ '--col': 'min(58vw, 210px)' } as React.CSSProperties}>
+    <RailArrows label="music releases">
+      <div className="em-rail" style={{ '--col': 'min(58vw, 210px)' } as React.CSSProperties}>
       {songs.map((song) => {
         const isActive =
           music.activeSong?.slug === song.slug || music.activeTitle.toLowerCase() === song.title.toLowerCase();
@@ -31,6 +33,7 @@ export function MusicRail({ songs }: { songs: CatalogSong[] }) {
           </article>
         );
       })}
-    </div>
+      </div>
+    </RailArrows>
   );
 }

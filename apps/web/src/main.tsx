@@ -16,6 +16,7 @@ import { EmpireFX } from './empire/EmpireFX';
 import './empire/empire.css';
 import { RouteWallpaper } from './components/RouteWallpaper';
 import './styles/v3-wallpaper.css';
+import './styles/visual-upgrade.css';
 
 /* Route-level code splitting (fast-track 2026-10-29, audit Phase 2):
    every secondary page is lazy-loaded. Only the home page and the layout

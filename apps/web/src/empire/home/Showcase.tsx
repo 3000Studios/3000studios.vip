@@ -140,7 +140,7 @@ export function LivingSurface({ zone }: { zone: 'header' | 'footer' }) {
   );
 }
 
-export function ShowcaseHero() {
+export function ShowcaseHero({ onReplayIntro }: { onReplayIntro?: () => void } = {}) {
   const ref = useVisibleMotion<HTMLElement>();
   return (
     <section ref={ref} className="sx-hero" aria-labelledby="sx-title">
@@ -186,7 +186,13 @@ export function ShowcaseHero() {
       <div className="sx-hero-foot">
         <span>Creative work. Real destinations.</span>
         <a href="#showcase">Scroll to discover ↓</a>
-        <span>3000studios.vip</span>
+        {onReplayIntro ? (
+          <button type="button" className="sx-replay-btn" onClick={onReplayIntro}>
+            ▶ Replay Space Intro
+          </button>
+        ) : (
+          <span>3000studios.vip</span>
+        )}
       </div>
     </section>
   );

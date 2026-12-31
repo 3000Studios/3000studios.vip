@@ -1,5 +1,5 @@
 import { ShowcaseHero, ShowcaseGrid, ShowcaseJournal } from './home/Showcase';
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   GameController,
@@ -19,6 +19,8 @@ import {
   Newspaper,
   Briefcase,
   Storefront,
+  CaretLeft,
+  CaretRight,
 } from '@phosphor-icons/react';
 import { Header } from '../v2/Header';
 import { Footer } from '../v2/Footer';
@@ -44,6 +46,12 @@ import { EqualizerHorizon } from './home/EqualizerHorizon';
 import { SpotlightRotator, type SpotlightItem } from './home/SpotlightRotator';
 import { MusicRail } from './home/MusicRail';
 import { SpineRack } from '../components/SpineRack';
+import { RailArrows } from '../components/RailArrows';
+import { shouldShowSpaceOpener } from '../components/SpaceOpener';
+
+const SpaceOpener = lazy(() =>
+  import('../components/SpaceOpener').then((m) => ({ default: m.SpaceOpener })),
+);
 
 /* Featured video: 'Always Feel Like' (oEmbed-verified official video). The
    first catalog entry pairs a title with a Shorts id, so it is skipped. */
@@ -233,21 +241,23 @@ function VideoStage() {
           </button>
         )}
       </div>
-      <div className="em-rail" style={{ '--col': 'min(72vw, 280px)' } as React.CSSProperties}>
-        {VIDEOS.map((v) => (
-          <button key={v.videoId} type="button" className="em-thumb" onClick={() => pick(v)} aria-label={`Play ${v.title}`}>
-            <span className="em-thumb-img">
-              <img src={youtubeArtworkUrl(v.videoId)} alt="" loading="lazy" decoding="async" />
-              <span className="play">
-                <Play size={20} weight="fill" />
+      <RailArrows label="music videos">
+        <div className="em-rail" style={{ '--col': 'min(72vw, 280px)' } as React.CSSProperties}>
+          {VIDEOS.map((v) => (
+            <button key={v.videoId} type="button" className="em-thumb" onClick={() => pick(v)} aria-label={`Play ${v.title}`}>
+              <span className="em-thumb-img">
+                <img src={youtubeArtworkUrl(v.videoId)} alt="" loading="lazy" decoding="async" />
+                <span className="play">
+                  <Play size={20} weight="fill" />
+                </span>
+                <span className="tag">{v.duration}</span>
               </span>
-              <span className="tag">{v.duration}</span>
-            </span>
-            <b>{v.title}</b>
-            <small>{v.release}</small>
-          </button>
-        ))}
-      </div>
+              <b>{v.title}</b>
+              <small>{v.release}</small>
+            </button>
+          ))}
+        </div>
+      </RailArrows>
     </>
   );
 }
@@ -313,6 +323,25 @@ function buildSpotlight(): SpotlightItem[] {
 }
 
 export function EmpireHome() {
+  const [showOpener, setShowOpener] = useState<boolean>(() => shouldShowSpaceOpener());
+  const [openerKey, setOpenerKey] = useState(0);
+
+  const replayOpener = useCallback(() => {
+    setOpenerKey((k) => k + 1);
+    setShowOpener(true);
+  }, []);
+
+  const stepSection = useCallback((dir: -1 | 1) => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('.em-page main > section'));
+    if (sections.length === 0) return;
+    const mid = window.scrollY + window.innerHeight * 0.35;
+    let current = 0;
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i].offsetTop <= mid) current = i;
+    }
+    const next = Math.max(0, Math.min(sections.length - 1, current + dir));
+    sections[next]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
   usePageMeta({
     title: 'Books, Games, Music & More',
     description: `3000 Studios: ${FULL_BOOKS.length} original books, Aeropocalypse: Online on Google Play, a full music catalogue and podcast, two stores, and studio services for hire.`,
@@ -329,7 +358,25 @@ export function EmpireHome() {
     <div className="em-home">
       <Header />
       <main id="main">
-        <ShowcaseHero />
+        {showOpener && (
+          <Suspense fallback={null}>
+            <SpaceOpener
+              key={openerKey}
+              forceOpen={openerKey > 0}
+              onComplete={() => setShowOpener(false)}
+            />
+          </Suspense>
+        )}
+        <nav className="vu-section-nav" aria-label="Navigate homepage sections">
+          <button type="button" onClick={() => stepSection(-1)} aria-label="Previous homepage section">
+            <CaretLeft size={16} weight="bold" />
+          </button>
+          <span>Sections</span>
+          <button type="button" onClick={() => stepSection(1)} aria-label="Next homepage section">
+            <CaretRight size={16} weight="bold" />
+          </button>
+        </nav>
+        <ShowcaseHero onReplayIntro={replayOpener} />
         <ShowcaseGrid />
         <ShowcaseJournal />
         {/* Hero: the Command Atrium over the Aeropocalypse key art. */}
@@ -397,17 +444,21 @@ export function EmpireHome() {
             </div>
             <SpineRack />
             <h3 className="em-world-sub">Start Here</h3>
-            <div className="em-rail" style={{ '--col': 'min(52vw, 170px)' } as React.CSSProperties}>
-              {START_HERE.map((b) => (
-                <FullBookCard key={b.slug} book={b} />
-              ))}
-            </div>
+            <RailArrows label="start here books">
+              <div className="em-rail" style={{ '--col': 'min(52vw, 170px)' } as React.CSSProperties}>
+                {START_HERE.map((b) => (
+                  <FullBookCard key={b.slug} book={b} />
+                ))}
+              </div>
+            </RailArrows>
             <h3 className="em-world-sub">From the full catalogue</h3>
-            <div className="em-rail" style={{ '--col': 'min(52vw, 170px)' } as React.CSSProperties}>
-              {FULL_RAIL.map((b) => (
-                <FullBookCard key={b.slug} book={b} />
-              ))}
-            </div>
+            <RailArrows label="full book catalogue">
+              <div className="em-rail" style={{ '--col': 'min(52vw, 170px)' } as React.CSSProperties}>
+                {FULL_RAIL.map((b) => (
+                  <FullBookCard key={b.slug} book={b} />
+                ))}
+              </div>
+            </RailArrows>
           </div>
           <Marquee books={ROW_A} dur={150} />
           <Marquee books={ROW_B} dur={170} reverse />
@@ -593,21 +644,23 @@ export function EmpireHome() {
                 </a>
               </div>
             </div>
-            <div className="em-rail" style={{ '--col': 'min(66vw, 250px)' } as React.CSSProperties}>
-              {EPISODES.map((ep) => (
-                <a key={ep.youtubeId} className="em-thumb" href={podcastWatchUrl(ep)} target="_blank" rel="noopener noreferrer">
-                  <span className="em-thumb-img">
-                    <img src={youtubeArtworkUrl(ep.youtubeId)} alt="" loading="lazy" decoding="async" />
-                    <span className="play">
-                      <Play size={20} weight="fill" />
+            <RailArrows label="podcast episodes">
+              <div className="em-rail" style={{ '--col': 'min(66vw, 250px)' } as React.CSSProperties}>
+                {EPISODES.map((ep) => (
+                  <a key={ep.youtubeId} className="em-thumb" href={podcastWatchUrl(ep)} target="_blank" rel="noopener noreferrer">
+                    <span className="em-thumb-img">
+                      <img src={youtubeArtworkUrl(ep.youtubeId)} alt="" loading="lazy" decoding="async" />
+                      <span className="play">
+                        <Play size={20} weight="fill" />
+                      </span>
+                      <span className="tag">EP {String(ep.n).padStart(2, '0')}</span>
                     </span>
-                    <span className="tag">EP {String(ep.n).padStart(2, '0')}</span>
-                  </span>
-                  <b>{ep.title}</b>
-                  {ep.spotifyUrl && <small>Also on Spotify</small>}
-                </a>
-              ))}
-            </div>
+                    <b>{ep.title}</b>
+                    {ep.spotifyUrl && <small>Also on Spotify</small>}
+                  </a>
+                ))}
+              </div>
+            </RailArrows>
           </div>
         </section>
 
@@ -628,7 +681,8 @@ export function EmpireHome() {
                 <span className="em-kicker">boughtitonline.com</span>
                 <b>Curated finds &amp; gifts for everyone</b>
                 <p>Everyday picks, gifts and studio sound packs. Use code WELCOME10 at checkout.</p>
-                <div className="em-door-rail">
+                <RailArrows label="Bought It Online picks">
+                  <div className="em-door-rail">
                   {BOUGHT_FEATURED.map((p) => (
                     <a key={p.id} href={p.productUrl} target="_blank" rel="noopener noreferrer" aria-label={`Buy ${p.title}, ${shopPrice(p.price)}`}>
                       <span className="img">
@@ -640,7 +694,8 @@ export function EmpireHome() {
                       </span>
                     </a>
                   ))}
-                </div>
+                  </div>
+                </RailArrows>
                 <a className="em-btn" href="https://boughtitonline.com" target="_blank" rel="noopener noreferrer">
                   Visit boughtitonline.com <ArrowUpRight size={16} weight="bold" />
                 </a>
@@ -649,7 +704,8 @@ export function EmpireHome() {
                 <span className="em-kicker">3000studios.shop</span>
                 <b>Official 3000 Studios books, music, games &amp; merch</b>
                 <p>The studio&apos;s own storefront — official merch and releases, straight from 3000 Studios.</p>
-                <div className="em-door-rail">
+                <RailArrows label="3000studios.shop merch">
+                  <div className="em-door-rail">
                   {MERCH.map((m) => (
                     <a key={m.id} href={m.stripe} target="_blank" rel="noopener noreferrer" aria-label={`Buy ${m.title}, ${price(m.priceCents)}`}>
                       <span className="img">
@@ -661,7 +717,8 @@ export function EmpireHome() {
                       </span>
                     </a>
                   ))}
-                </div>
+                  </div>
+                </RailArrows>
                 <a className="em-btn" href="https://3000studios.shop" target="_blank" rel="noopener noreferrer">
                   Visit 3000studios.shop <ArrowUpRight size={16} weight="bold" />
                 </a>

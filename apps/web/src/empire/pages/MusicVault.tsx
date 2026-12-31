@@ -5,10 +5,10 @@ import { EmpirePage, PageHero, Head, Ext, Go } from '../kit';
 import { SPOTIFY_ARTIST, APPLE_ARTIST, YOUTUBE_CHANNEL } from '../swatch';
 import { publishedSongs, type PublishedSong } from '../../data/publishedSongs';
 import { useGlobalMusic } from '../../components/GlobalMusic';
+import { InvertedUCarousel } from '../../components/InvertedUCarousel';
 
 const SONGS: PublishedSong[] = Array.from(new Map(publishedSongs.map((s) => [s.slug, s])).values());
-const FEATURED = SONGS.filter((s) => s.cover).slice(0, 10);
-const FALLBACK_COVER = '/media/official-3000-studios-profile.webp';
+const FEATURED = SONGS.filter((s) => s.cover).slice(0, 14);
 
 function playSong(song: PublishedSong) {
   const src = song.preview || song.src;
@@ -54,22 +54,7 @@ export function MusicVault() {
       </PageHero>
 
       {FEATURED.length > 0 && (
-        <section className="ep-sec" style={{ paddingTop: 0 }}>
-          <div className="em-wrap ep-rail">
-            {FEATURED.map((s) => (
-              <div key={s.slug} className="ep-cover">
-                <button type="button" className="sq" onClick={() => press(s)} aria-label={`${isOn(s) ? 'Pause' : 'Play'} ${s.title} preview`} style={{ padding: 0, cursor: 'pointer' }}>
-                  <img src={s.cover || FALLBACK_COVER} alt="" loading="lazy" decoding="async" />
-                  <span className="pl">{isOn(s) ? <Pause size={18} weight="fill" /> : <Play size={18} weight="fill" />}</span>
-                </button>
-                <Link className="meta" to={`/song/${s.slug}`} style={{ textDecoration: 'none' }}>
-                  <b>{s.title}</b>
-                  <span>Single</span>
-                </Link>
-              </div>
-            ))}
-          </div>
-        </section>
+        <InvertedUCarousel songs={FEATURED} isPlaying={isOn} onTogglePlay={press} />
       )}
 
       <section className="ep-sec">
