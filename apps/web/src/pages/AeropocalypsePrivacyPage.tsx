@@ -48,7 +48,7 @@ export function AeropocalypsePrivacyPage() {
           </Reveal>
           <Reveal delay={0.08}>
             <h1 className="v2-display">
-              AEROPOCALYPSE: ONLINE{' '}
+              AEROPOCALYPSE ONLINE{' '}
               <span className="v2-grad-text">Privacy Policy</span>
             </h1>
           </Reveal>
@@ -71,7 +71,7 @@ export function AeropocalypsePrivacyPage() {
                   margin: '0 0 24px',
                 }}
               >
-                This Privacy Policy explains how AEROPOCALYPSE: ONLINE
+                This Privacy Policy explains how AEROPOCALYPSE ONLINE
                 (&ldquo;the Game,&rdquo; &ldquo;we&rdquo;) collects, uses, and
                 protects your information.
               </p>

@@ -92,7 +92,7 @@ export function AeropocalypsePage() {
                 <>
                   <img loading="lazy" decoding="async"
                     src={THEATER_POSTER}
-                    alt="AEROPOCALYPSE: ONLINE — the hero jet bursts through the warp ring"
+                    alt="AEROPOCALYPSE ONLINE — the hero jet bursts through the warp ring"
                   />
                   <div className="aero-premiere">
                     <span className="aero-premiere-kicker">The Premiere</span>
@@ -140,7 +140,7 @@ export function AeropocalypsePage() {
             <img loading="lazy" decoding="async"
               className="aero-launch-icon"
               src={GAME_ICON}
-              alt="AEROPOCALYPSE: ONLINE game icon"
+              alt="AEROPOCALYPSE ONLINE game icon"
               width={168}
               height={168}
             />
@@ -151,7 +151,7 @@ export function AeropocalypsePage() {
               </span>
               <h2 className="aero-h2">On Google Play</h2>
               <p className="aero-lede" style={{ margin: '0 0 20px' }}>
-                AEROPOCALYPSE: ONLINE is free to play on Google Play, with
+                AEROPOCALYPSE ONLINE is free to play on Google Play, with
                 optional in-app purchases. Install it from the listing, and
                 find more of the game at aeropocalypse.online.
               </p>
@@ -491,7 +491,7 @@ export function AeropocalypsePage() {
             <span className="aero-kicker">🛒 Aeropocalypse Supply Drop</span>
             <h2 className="aero-h2">Wear the Sky</h2>
             <p className="aero-lede" style={{ margin: '0 auto 22px', textAlign: 'center' }}>
-              Official AEROPOCALYPSE: ONLINE merch is loading into the armory — tees, hoodies,
+              Official AEROPOCALYPSE ONLINE merch is loading into the armory — tees, hoodies,
               and pilot gear forged in the neon-noir foundry. First drops land in the 3000 Studios
               store.
             </p>

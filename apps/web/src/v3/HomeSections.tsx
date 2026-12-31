@@ -215,7 +215,7 @@ const FAQS = [
   },
   {
     q: 'Is Aeropocalypse free to play?',
-    a: 'Aeropocalypse: Online is free on Google Play. It is in closed testing, and the launch list opens first to testers.',
+    a: 'Aeropocalypse Online is free on Google Play. It is in closed testing, and the launch list opens first to testers.',
   },
   {
     q: 'How do I get the books?',

@@ -276,14 +276,14 @@ const router = createBrowserRouter([
       },
       {
         // Canonical game privacy URL under the game's current name
-        // (AEROPOCALYPSE: ONLINE, renamed 2026-11-04). The two legacy
+        // (AEROPOCALYPSE ONLINE, renamed 2026-11-04). The two legacy
         // paths below stay live because the Play Console listing and
         // older links still point at them.
         path: '/aeropocalypse/privacy',
         element: (
           <Titled
-            title="AEROPOCALYPSE: ONLINE Privacy Policy"
-            description="Privacy Policy for AEROPOCALYPSE: ONLINE by 3000 Studios."
+            title="AEROPOCALYPSE ONLINE Privacy Policy"
+            description="Privacy Policy for AEROPOCALYPSE ONLINE by 3000 Studios."
           >
             <RouteLoader><AeropocalypsePrivacyPage /></RouteLoader>
           </Titled>
@@ -293,8 +293,8 @@ const router = createBrowserRouter([
         path: '/thunder-dome/privacy',
         element: (
           <Titled
-            title="AEROPOCALYPSE: ONLINE Privacy Policy"
-            description="Privacy Policy for AEROPOCALYPSE: ONLINE by 3000 Studios."
+            title="AEROPOCALYPSE ONLINE Privacy Policy"
+            description="Privacy Policy for AEROPOCALYPSE ONLINE by 3000 Studios."
           >
             <RouteLoader><AeropocalypsePrivacyPage /></RouteLoader>
           </Titled>
@@ -306,8 +306,8 @@ const router = createBrowserRouter([
         path: '/thunderdome-privacy',
         element: (
           <Titled
-            title="AEROPOCALYPSE: ONLINE Privacy Policy"
-            description="Privacy Policy for AEROPOCALYPSE: ONLINE by 3000 Studios."
+            title="AEROPOCALYPSE ONLINE Privacy Policy"
+            description="Privacy Policy for AEROPOCALYPSE ONLINE by 3000 Studios."
           >
             <RouteLoader><AeropocalypsePrivacyPage /></RouteLoader>
           </Titled>
@@ -317,14 +317,14 @@ const router = createBrowserRouter([
         path: '/aeropocalypse',
         element: (
           <Titled
-            title="AEROPOCALYPSE: ONLINE — Cinematic Theater"
-            description="The official home of AEROPOCALYPSE: ONLINE by 3000 Studios — 25 stages, 24 bosses and 25 original songs. Free to play on Google Play, with party co-op and 1v1 duels."
+            title="AEROPOCALYPSE ONLINE — Cinematic Theater"
+            description="The official home of AEROPOCALYPSE ONLINE by 3000 Studios — 25 stages, 24 bosses and 25 original songs. Free to play on Google Play, with party co-op and 1v1 duels."
           >
             <RouteLoader><AeropocalypsePage /></RouteLoader>
           </Titled>
         ),
       },
-      // The game was renamed Thunder Dome -> AEROPOCALYPSE: ONLINE
+      // The game was renamed Thunder Dome -> AEROPOCALYPSE ONLINE
       // (Boss order, 2026-11-04). The old /thunder-dome path is NOT a
       // router entry: it 301s at the edge via src/data/redirects.json
       // (the meta generator turns it into a middleware redirect).

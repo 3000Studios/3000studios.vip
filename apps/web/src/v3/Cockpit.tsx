@@ -30,7 +30,7 @@ export function CockpitDossier({ live }: { live: boolean }) {
           <span className="ck-status">
             {live ? '● Stage live now' : '○ Stage offline — vault open'}
           </span>
-          <span>Aeropocalypse: Online</span>
+          <span>Aeropocalypse Online</span>
         </div>
         <h2>
           One cockpit. <em>Every mission.</em>
@@ -38,7 +38,7 @@ export function CockpitDossier({ live }: { live: boolean }) {
         <p>
           Music plays as 1-minute previews on this site — full tracks live on
           Apple Music, Spotify, and every major platform. Videos play free via
-          YouTube. Explore Aeropocalypse: Online for gameplay and release updates.
+          YouTube. Explore Aeropocalypse Online for gameplay and release updates.
         </p>
         <div className="ck-gauges" role="list" aria-label="Catalog status">
           {gauges.map((g) => (
@@ -80,8 +80,8 @@ const MISSION_STEPS = [
   {
     n: '03',
     hue: 265,
-    title: 'Aeropocalypse: Online',
-    body: '25 stages, 25 bosses. AEROPOCALYPSE: ONLINE is in closed testing on Google Play — public launch is coming soon. Watch the trailer and study the boss dossier now.',
+    title: 'Aeropocalypse Online',
+    body: '25 stages, 25 bosses. AEROPOCALYPSE ONLINE is in closed testing on Google Play — public launch is coming soon. Watch the trailer and study the boss dossier now.',
     state: 'Coming soon',
     to: '/aeropocalypse',
     cta: 'Explore the game',

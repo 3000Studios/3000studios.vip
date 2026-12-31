@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import './aeroTrailer.css';
 
-/* Official 45-second Aeropocalypse: Online trailer, v3 (portrait 9:16,
+/* Official 45-second Aeropocalypse Online trailer, v3 (portrait 9:16,
    1080x1920 at 60 fps, rendered natively from the 1.4.0 engine: all 25
    stages, the asteroid field, the warp tunnel and five bosses). Built by
    thunderdome/distribution/play_preview/v3 and kept under the Cloudflare
@@ -21,7 +21,7 @@ type Props = {
 export function AeroTrailer({
   kicker = 'Official trailer',
   title = 'Watch it fight',
-  lede = 'All 25 stages and the bosses in forty-five seconds of real Aeropocalypse: Online combat, cut to the game’s own theme. Sound on.',
+  lede = 'All 25 stages and the bosses in forty-five seconds of real Aeropocalypse Online combat, cut to the game’s own theme. Sound on.',
   children,
 }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -56,11 +56,11 @@ export function AeroTrailer({
             playsInline
             width={1080}
             height={1920}
-            aria-label="Aeropocalypse: Online official trailer"
+            aria-label="Aeropocalypse Online official trailer"
             onEnded={() => setStarted(false)}
           />
           {!started && (
-            <button type="button" className="aero-trailer-play" onClick={start} aria-label="Play the Aeropocalypse: Online trailer">
+            <button type="button" className="aero-trailer-play" onClick={start} aria-label="Play the Aeropocalypse Online trailer">
               <span className="aero-trailer-tri" aria-hidden="true" />
               <span className="aero-trailer-play-label">Play trailer · 0:45</span>
             </button>

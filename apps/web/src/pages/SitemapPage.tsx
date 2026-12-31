@@ -22,8 +22,8 @@ const PAGE_GROUPS: { heading: string; pages: { to: string; label: string; extern
     heading: 'Watch & Play',
     pages: [
       { to: '/video', label: 'Video Vault — music videos + Aeropocalypse cinematics' },
-      { to: '/aeropocalypse', label: 'Aeropocalypse: Online (formerly Thunderdome) — free on Google Play' },
-      { to: AERO_PLAY_URL, label: 'Get Aeropocalypse: Online on Google Play', external: true },
+      { to: '/aeropocalypse', label: 'Aeropocalypse Online — free on Google Play' },
+      { to: AERO_PLAY_URL, label: 'Get Aeropocalypse Online on Google Play', external: true },
     ],
   },
   {

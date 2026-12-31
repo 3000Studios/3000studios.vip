@@ -119,9 +119,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     updatedAt: '2026-11-24',
     readTime: '8 min read',
     summary:
-      'How the 24 bosses of Aeropocalypse: Online were planned: four threat classes, weak points that grow out of each setting, telegraphed attacks, readable bullet patterns and one-thumb touch controls.',
+      'How the 24 bosses of Aeropocalypse Online were planned: four threat classes, weak points that grow out of each setting, telegraphed attacks, readable bullet patterns and one-thumb touch controls.',
     leadParagraph:
-      'Aeropocalypse: Online has 24 bosses spread across 24 levels, and every one of them has to do two jobs at once: look overwhelming on a phone screen, and still be fair to a player steering with one thumb. This is how the roster was planned, how the fights are paced, and the design rules every boss had to pass before it shipped.',
+      'Aeropocalypse Online has 24 bosses spread across 24 levels, and every one of them has to do two jobs at once: look overwhelming on a phone screen, and still be fair to a player steering with one thumb. This is how the roster was planned, how the fights are paced, and the design rules every boss had to pass before it shipped.',
     sections: [
       {
         heading: 'Four threat classes set the pace',
@@ -170,7 +170,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: 'Play the fights yourself',
         body: [
-          'Aeropocalypse: Online is free on Google Play. The game page on this site lists every boss with its environment, weak point and signature attack, so you can scout a fight before you take it on.',
+          'Aeropocalypse Online is free on Google Play. The game page on this site lists every boss with its environment, weak point and signature attack, so you can scout a fight before you take it on.',
         ],
       },
     ],

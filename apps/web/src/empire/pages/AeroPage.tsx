@@ -82,7 +82,7 @@ export function AeroPage() {
             href={AERO_TRACKED_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Download Aeropocalypse: Online on Google Play"
+            aria-label="Download Aeropocalypse Online on Google Play"
             data-em-tilt
           >
             <span className="bar" aria-hidden="true">
@@ -91,7 +91,7 @@ export function AeroPage() {
             <span className="top">
               <img className="icon" src="/media/aeropocalypse/icon.png" alt="" width={72} height={72} decoding="async" />
               <span className="meta">
-                <strong>Aeropocalypse: Online</strong>
+                <strong>Aeropocalypse Online</strong>
                 <span className="dev">3000 Studios</span>
                 <span className="tags">Action · Arcade shooter · Free</span>
               </span>

@@ -24,9 +24,9 @@ const LANES = [
   },
   {
     title: 'Game / 3D / Interactive Media',
-    copy: 'Playable, polished interactive work — full-physics 3D games with real art, sound and touch-first controls, shipped to real stores. AEROPOCALYPSE: ONLINE, the studio arcade flight game with 25 stages and 24 bosses, is live on Google Play.',
+    copy: 'Playable, polished interactive work — full-physics 3D games with real art, sound and touch-first controls, shipped to real stores. AEROPOCALYPSE ONLINE, the studio arcade flight game with 25 stages and 24 bosses, is live on Google Play.',
     proofTo: '/aeropocalypse',
-    proofLabel: 'See the proof: AEROPOCALYPSE: ONLINE',
+    proofLabel: 'See the proof: AEROPOCALYPSE ONLINE',
   },
   {
     title: 'Music, Voice & Brand Production',

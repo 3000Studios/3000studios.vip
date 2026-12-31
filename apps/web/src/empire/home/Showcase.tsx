@@ -5,7 +5,7 @@ import './showcase.css';
 
 const WORK = [
   {
-    name: 'Aeropocalypse: Online',
+    name: 'Aeropocalypse Online',
     type: 'Games',
     scene: 'flight',
     mark: '01',

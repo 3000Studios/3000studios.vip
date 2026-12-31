@@ -148,7 +148,7 @@ const HAND = {
   '/': {
     title: '3000 Studios VIP — Games, Books, Music & Creative Technology',
     description:
-      '3000 Studios from Acworth, Georgia: AEROPOCALYPSE: ONLINE, free on Google Play, plus original music, books, the Follow and Subscribe podcast, and merch.',
+      '3000 Studios from Acworth, Georgia: AEROPOCALYPSE ONLINE, free on Google Play, plus original music, books, the Follow and Subscribe podcast, and merch.',
   },
   '/about': {
     title: brand('About'),
@@ -190,7 +190,7 @@ const HAND = {
   '/links': {
     title: '3000 Studios — All Links',
     description:
-      'Every official 3000 Studios link in one place: Spotify, YouTube, Amazon Music, TikTok, Instagram, Facebook, the store, Aeropocalypse: Online on Google Play, and more.',
+      'Every official 3000 Studios link in one place: Spotify, YouTube, Amazon Music, TikTok, Instagram, Facebook, the store, Aeropocalypse Online on Google Play, and more.',
   },
   '/returns': {
     title: brand('Returns & Refunds'),
@@ -433,14 +433,14 @@ const routeContent = {};
 
 routeContent['/'] = wrapMain(
   `<h1>3000 Studios VIP — Games, Books, Music &amp; Creative Technology</h1>
-<p>3000 Studios is an independent music and media studio in Acworth, Georgia, run by Jeremy Swain — original music, cinematic video, the Follow and Subscribe podcast, books from 3000 Studios Press, and the game AEROPOCALYPSE: ONLINE. New singles weekly, on all platforms.</p>
+<p>3000 Studios is an independent music and media studio in Acworth, Georgia, run by Jeremy Swain — original music, cinematic video, the Follow and Subscribe podcast, books from 3000 Studios Press, and the game AEROPOCALYPSE ONLINE. New singles weekly, on all platforms.</p>
 <h2>Music Vault</h2>
 <p>${songs.length} published songs. Every track previews free for one minute on this site; full songs stream on Apple Music, Spotify, and every major platform. <a href="/music">Browse the Music Vault</a>.</p>
 <h2>Follow and Subscribe — The 3000 Studios Podcast</h2>
 <p>${podEpisodes.length} episodes with hosts Follow and Subscribe: the day's biggest story, tech talk, a featured 3000 Studios song, and a surprise caller in every episode. <a href="/podcast">Watch and listen to every episode</a>.</p>
 <h2>Books — 3000 Studios Press</h2>
 <p>${storeBooks.length} books by Jeremy Swain: fantasy, mystery, holiday cookbooks, creator playbooks, references, and exam prep. $9.99 each from the studio store, delivered as an instant download. <a href="/books">Browse the books</a>.</p>
-<h2>AEROPOCALYPSE: ONLINE</h2>
+<h2>AEROPOCALYPSE ONLINE</h2>
 <p>An arcade flight combat game with 25 stages and ${bosses.length} bosses, free to play on Google Play. <a href="${playUrl}">Get it on Google Play</a> · <a href="https://aeropocalypse.online">aeropocalypse.online</a> · <a href="/aeropocalypse">The game page</a>.</p>
 <h2>Explore the creative showcase</h2>
 <p>Explore <a href="/apps">studio apps</a>, <a href="/projects">engineering projects</a>, and the <a href="/floating-library">Floating Library</a>. Looking for a collaborator? Browse <a href="/hire">studio services</a> or <a href="/contact">contact the studio</a>.</p>
@@ -542,8 +542,8 @@ routeContent['/blog'] = wrapMain(
 );
 
 routeContent['/aeropocalypse'] = wrapMain(
-  `<h1>AEROPOCALYPSE: ONLINE</h1>
-<p>AEROPOCALYPSE: ONLINE by 3000 Studios is an arcade flight combat game with 25 stages, ${bosses.length} bosses, and 25 original songs, with party co-op and 1v1 duels. It is free to play on Google Play: <a href="${playUrl}">get it on Google Play</a>. More at <a href="https://aeropocalypse.online">aeropocalypse.online</a>. Meet the full boss roster below.</p>
+  `<h1>AEROPOCALYPSE ONLINE</h1>
+<p>AEROPOCALYPSE ONLINE by 3000 Studios is an arcade flight combat game with 25 stages, ${bosses.length} bosses, and 25 original songs, with party co-op and 1v1 duels. It is free to play on Google Play: <a href="${playUrl}">get it on Google Play</a>. More at <a href="https://aeropocalypse.online">aeropocalypse.online</a>. Meet the full boss roster below.</p>
 <h2>The boss roster</h2>` +
     bosses
       .map(
@@ -631,7 +631,7 @@ ${songs
   .join('\n')}
 </ul>
 <h2>Aeropocalypse cinematics</h2>
-<p>The opening, mid-game, and finale cinematics from AEROPOCALYPSE: ONLINE, the studio's ${bosses.length}-boss arcade flight combat game, screen in the vault alongside the music videos. Meet the full boss roster on the <a href="/aeropocalypse">Aeropocalypse page</a>.</p>
+<p>The opening, mid-game, and finale cinematics from AEROPOCALYPSE ONLINE, the studio's ${bosses.length}-boss arcade flight combat game, screen in the vault alongside the music videos. Meet the full boss roster on the <a href="/aeropocalypse">Aeropocalypse page</a>.</p>
 <h2>Live broadcasts</h2>
 <p>Studio sessions, release drops, and game streams broadcast from the <a href="/live">Live stage</a> and are archived to the same YouTube channel.</p>
 <h2>Watching on a phone</h2>
@@ -814,7 +814,7 @@ const llmsTxt = `# 3000 Studios VIP
 > 3000 Studios is an independent, AI-driven music and media studio based in
 > Acworth, Georgia, run by Jeremy Swain. The studio releases original music
 > (new singles weekly, streaming on every platform), produces cinematic music
-> videos, broadcasts live shows, and develops AEROPOCALYPSE: ONLINE, an
+> videos, broadcasts live shows, and develops AEROPOCALYPSE ONLINE, an
 > arcade flight combat game. Every song previews free for one minute
 > on the site; full songs stream on Apple Music, Spotify, and Amazon.
 
@@ -827,7 +827,7 @@ const llmsTxt = `# 3000 Studios VIP
 - [Podcast](${ORIGIN}/podcast): The 3000 Studios Podcast — every episode.
 - [Books](${ORIGIN}/books): Books by Jeremy Swain from 3000 Studios Press — 296 listed titles (264 on sale now) across Payhip, XinXii, Gumroad, Books2Read, Ko-fi, and itch.io.
 - [Beat Packs](${ORIGIN}/beats): License 3000 Studios instrumentals and bundles.
-- [AEROPOCALYPSE: ONLINE](${ORIGIN}/aeropocalypse): AEROPOCALYPSE: ONLINE — the arcade flight combat game with 25 stages and ${bosses.length} bosses.
+- [AEROPOCALYPSE ONLINE](${ORIGIN}/aeropocalypse): AEROPOCALYPSE ONLINE — the arcade flight combat game with 25 stages and ${bosses.length} bosses.
 - [Shop](${ORIGIN}/shop): Merch, singles, and studio services.
 - [Blog](${ORIGIN}/blog): News, stories, and studio notes.
 - [Community Requests](${ORIGIN}/requests): Request a song, video, or cover.

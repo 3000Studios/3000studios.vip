@@ -3,7 +3,7 @@
 > 3000 Studios is an independent, AI-driven music and media studio based in
 > Acworth, Georgia, run by Jeremy Swain. The studio releases original music
 > (new singles weekly, streaming on every platform), produces cinematic music
-> videos, broadcasts live shows, and develops AEROPOCALYPSE: ONLINE, an
+> videos, broadcasts live shows, and develops AEROPOCALYPSE ONLINE, an
 > arcade flight combat game. Every song previews free for one minute
 > on the site; full songs stream on Apple Music, Spotify, and Amazon.
 
@@ -16,7 +16,7 @@
 - [Podcast](https://3000studios.vip/podcast): The 3000 Studios Podcast — every episode.
 - [Books](https://3000studios.vip/books): Books by Jeremy Swain from 3000 Studios Press — 296 listed titles (264 on sale now) across Payhip, XinXii, Gumroad, Books2Read, Ko-fi, and itch.io.
 - [Beat Packs](https://3000studios.vip/beats): License 3000 Studios instrumentals and bundles.
-- [AEROPOCALYPSE: ONLINE](https://3000studios.vip/aeropocalypse): AEROPOCALYPSE: ONLINE — the arcade flight combat game with 25 stages and 24 bosses.
+- [AEROPOCALYPSE ONLINE](https://3000studios.vip/aeropocalypse): AEROPOCALYPSE ONLINE — the arcade flight combat game with 25 stages and 24 bosses.
 - [Shop](https://3000studios.vip/shop): Merch, singles, and studio services.
 - [Blog](https://3000studios.vip/blog): News, stories, and studio notes.
 - [Community Requests](https://3000studios.vip/requests): Request a song, video, or cover.

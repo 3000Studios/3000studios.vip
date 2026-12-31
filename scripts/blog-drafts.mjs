@@ -158,12 +158,12 @@ function bossArticle(bosses) {
   }
   const article = {
     slug: 'aeropocalypse-online-boss-guide-weaknesses-and-attacks',
-    title: `Aeropocalypse: Online Boss Guide: All ${bosses.length} Bosses, Weaknesses and Signature Attacks`,
+    title: `Aeropocalypse Online Boss Guide: All ${bosses.length} Bosses, Weaknesses and Signature Attacks`,
     category: 'Game Guides',
     author: AUTHOR,
     readTime: '',
-    summary: `A complete boss guide for Aeropocalypse: Online: every one of the ${bosses.length} bosses with its battleground, weak point and signature attack.`,
-    leadParagraph: `Aeropocalypse: Online is the aerial combat shooter from 3000 Studios, on Android through Google Play. Every stage ends in a boss, and every boss has a weak point. This guide lists all ${bosses.length}, grouped by threat level, so you know where to aim before the fight starts.`,
+    summary: `A complete boss guide for Aeropocalypse Online: every one of the ${bosses.length} bosses with its battleground, weak point and signature attack.`,
+    leadParagraph: `Aeropocalypse Online is the aerial combat shooter from 3000 Studios, on Android through Google Play. Every stage ends in a boss, and every boss has a weak point. This guide lists all ${bosses.length}, grouped by threat level, so you know where to aim before the fight starts.`,
     sections: [
       ...[...byThreat.entries()].map(([threat, list]) => ({
         heading: `${threat} threat bosses`,
@@ -177,7 +177,7 @@ function bossArticle(bosses) {
       {
         heading: 'How to play',
         body: [
-          `Find Aeropocalypse: Online on Google Play, and see more of the game at aeropocalypse.online and on the game page at ${SITE}/aeropocalypse.`,
+          `Find Aeropocalypse Online on Google Play, and see more of the game at aeropocalypse.online and on the game page at ${SITE}/aeropocalypse.`,
         ],
       },
     ],
@@ -191,12 +191,12 @@ function shipArticle(ships) {
   const best = (k) => ships.reduce((a, b) => (b[k] > a[k] ? b : a));
   const article = {
     slug: 'aeropocalypse-online-jets-guide-every-ship-compared',
-    title: `Aeropocalypse: Online Jets Guide: All ${ships.length} Ships Compared`,
+    title: `Aeropocalypse Online Jets Guide: All ${ships.length} Ships Compared`,
     category: 'Game Guides',
     author: AUTHOR,
     readTime: '',
-    summary: `Every jet in Aeropocalypse: Online compared on speed, armor and firepower, with each ship's special ability and how to unlock it.`,
-    leadParagraph: `Choosing a jet changes how Aeropocalypse: Online plays. There are ${ships.length} ships, each with its own role, special ability and balance of speed, armor and firepower. Here is every one, side by side.`,
+    summary: `Every jet in Aeropocalypse Online compared on speed, armor and firepower, with each ship's special ability and how to unlock it.`,
+    leadParagraph: `Choosing a jet changes how Aeropocalypse Online plays. There are ${ships.length} ships, each with its own role, special ability and balance of speed, armor and firepower. Here is every one, side by side.`,
     sections: [
       {
         heading: 'Quick picks',
@@ -213,7 +213,7 @@ function shipArticle(ships) {
       },
       {
         heading: 'Where to play',
-        body: [`Aeropocalypse: Online is on Google Play. More at aeropocalypse.online and ${SITE}/aeropocalypse.`],
+        body: [`Aeropocalypse Online is on Google Play. More at aeropocalypse.online and ${SITE}/aeropocalypse.`],
       },
     ],
     tags: ['Aeropocalypse', 'Jets', 'Android Games', 'Shooter', '3000 Studios'],

@@ -21,7 +21,7 @@ const DIVISIONS: [string, string, string][] = [
   ['Music', `${SONG_COUNT} songs on every platform`, '/music'],
   ['Podcast', `Follow and Subscribe, ${PODCAST_EPISODES.length} episodes`, '/podcast'],
   ['Press', `${STORE_BOOKS.length} books in the studio store`, '/books'],
-  ['Games', `Aeropocalypse: Online, ${AERO_BOSSES.length} bosses, on Google Play`, '/aeropocalypse'],
+  ['Games', `Aeropocalypse Online, ${AERO_BOSSES.length} bosses, on Google Play`, '/aeropocalypse'],
   ['Software', `${STUDIO_APPS.length} apps in the lab`, '/apps'],
   ['Live', 'Live Command broadcast deck', '/live'],
 ];

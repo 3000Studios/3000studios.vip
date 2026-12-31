@@ -15,7 +15,7 @@ export interface StudioProject {
 export const STUDIO_PROJECTS: StudioProject[] = [
   {
     id: 'aeropocalypse-combat-system',
-    title: 'AEROPOCALYPSE: ONLINE: High-Performance Canvas Combat Architecture',
+    title: 'AEROPOCALYPSE ONLINE: High-Performance Canvas Combat Architecture',
     category: 'Game Engine Engineering',
     status: 'Shipped & Live',
     summary: 'A 60fps arcade flight fighter engineered entirely in TypeScript and Canvas 2D/WebGL without heavy game engine bloat.',

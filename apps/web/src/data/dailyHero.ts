@@ -11,7 +11,7 @@ export type DailyHero =
 
 const TRAILER: DailyHero = {
   kind: 'mp4',
-  title: 'Aeropocalypse: Online trailer',
+  title: 'Aeropocalypse Online trailer',
   src: '/media/aeropocalypse/trailer-v3b.mp4',
   poster: '/media/aeropocalypse/trailer-v3b-poster.jpg',
 };

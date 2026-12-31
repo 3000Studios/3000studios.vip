@@ -1,5 +1,5 @@
 /**
- * AEROPOCALYPSE: ONLINE — gameplay stills for the theater page gallery.
+ * AEROPOCALYPSE ONLINE — gameplay stills for the theater page gallery.
  *
  * DROP-IN PROCESS for new capture stills (from the capture session's
  * ~/workspace/thunderdome/captures-v2-2026-11-14/stills/ output):

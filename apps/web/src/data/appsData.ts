@@ -39,7 +39,7 @@ export const STUDIO_APPS: StudioApp[] = [
   },
   {
     id: 'aeropocalypse-engine',
-    name: 'AEROPOCALYPSE: ONLINE',
+    name: 'AEROPOCALYPSE ONLINE',
     category: 'Game',
     platform: 'Cross-Platform WebGL & Mobile',
     status: 'Production Live',

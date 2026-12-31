@@ -83,7 +83,7 @@ const BOUGHT_FEATURED = SHOP_PRODUCTS.filter((p) => p.image).slice(0, 4);
 
 const FIND = [
   { to: '/books', label: 'Books', sub: `${FULL_BOOKS.length} titles`, icon: BookOpen, c: '#F59E0B' },
-  { to: '/aeropocalypse', label: 'Games', sub: 'Aeropocalypse: Online', icon: GameController, c: '#22D3EE' },
+  { to: '/aeropocalypse', label: 'Games', sub: 'Aeropocalypse Online', icon: GameController, c: '#22D3EE' },
   { to: '/music', label: 'Music', sub: 'Songs and albums', icon: MusicNote, c: '#A855F7' },
   { to: '/shop', label: 'Stores', sub: 'Two storefronts', icon: Storefront, c: '#34D399' },
   { to: '/hire', label: 'Hire', sub: 'Work with the studio', icon: Briefcase, c: '#008CFF' },
@@ -109,7 +109,7 @@ const HIRE_LANES = [
   },
   {
     title: 'Game, 3D & Interactive Media',
-    line: 'Playable, published games — starting with Aeropocalypse: Online.',
+    line: 'Playable, published games — starting with Aeropocalypse Online.',
     proof: '/aeropocalypse',
     proofLabel: 'Play the proof',
   },
@@ -275,9 +275,9 @@ function buildSpotlight(): SpotlightItem[] {
   items.push({
     key: 'game-aeropocalypse',
     kind: 'Featured game',
-    title: 'Aeropocalypse: Online',
+    title: 'Aeropocalypse Online',
     image: '/media/aeropocalypse/poster.jpg',
-    imageAlt: 'Aeropocalypse: Online key art',
+    imageAlt: 'Aeropocalypse Online key art',
     action: (
       <a href={AERO_PLAY_URL} target="_blank" rel="noopener noreferrer">
         Play on Google Play →
@@ -315,7 +315,7 @@ function buildSpotlight(): SpotlightItem[] {
 export function EmpireHome() {
   usePageMeta({
     title: 'Books, Games, Music & More',
-    description: `3000 Studios: ${FULL_BOOKS.length} original books, Aeropocalypse: Online on Google Play, a full music catalogue and podcast, two stores, and studio services for hire.`,
+    description: `3000 Studios: ${FULL_BOOKS.length} original books, Aeropocalypse Online on Google Play, a full music catalogue and podcast, two stores, and studio services for hire.`,
   });
 
   useEffect(() => {
@@ -350,7 +350,7 @@ export function EmpireHome() {
                 </h2>
                 <p className="em-hero-lede">
                   One studio, five worlds: a {FULL_BOOKS.length}-title book catalogue, the aerial combat game
-                  Aeropocalypse: Online, a released music catalogue and podcast, two storefronts, and a studio you can
+                  Aeropocalypse Online, a released music catalogue and podcast, two storefronts, and a studio you can
                   hire. Everything below is real and ready to buy, play or hear.
                 </p>
                 <div className="em-hero-cta">
@@ -451,7 +451,7 @@ export function EmpireHome() {
             <div className="em-sec-head">
               <div>
                 <span className="em-kicker">World 02 · Games · Now on Google Play</span>
-                <h2 id="em-game-title">Aeropocalypse: Online</h2>
+                <h2 id="em-game-title">Aeropocalypse Online</h2>
                 <p>
                   An aerial combat shooter built at 3000 Studios. Twenty-five stages, {AERO_BOSSES.length} bosses and a
                   sky that fights back. Find it on Google Play, then take the fight to aeropocalypse.online.

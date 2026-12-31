@@ -25,7 +25,7 @@ export type RouteMetaEntry = {
 export const STATIC_ROUTES: Record<string, RouteMetaEntry> = {
   "/": {
     "title": "3000 Studios VIP — Games, Books, Music & Creative Technology",
-    "description": "3000 Studios from Acworth, Georgia: AEROPOCALYPSE: ONLINE, free on Google Play, plus original music, books, the Follow and Subscribe podcast, and merch."
+    "description": "3000 Studios from Acworth, Georgia: AEROPOCALYPSE ONLINE, free on Google Play, plus original music, books, the Follow and Subscribe podcast, and merch."
   },
   "/about": {
     "title": "About — 3000 Studios VIP",
@@ -57,7 +57,7 @@ export const STATIC_ROUTES: Record<string, RouteMetaEntry> = {
   },
   "/links": {
     "title": "3000 Studios — All Links",
-    "description": "Every official 3000 Studios link in one place: Spotify, YouTube, Amazon Music, TikTok, Instagram, Facebook, the store, Aeropocalypse: Online on Google Play, and more."
+    "description": "Every official 3000 Studios link in one place: Spotify, YouTube, Amazon Music, TikTok, Instagram, Facebook, the store, Aeropocalypse Online on Google Play, and more."
   },
   "/returns": {
     "title": "Returns & Refunds — 3000 Studios VIP",
@@ -100,23 +100,23 @@ export const STATIC_ROUTES: Record<string, RouteMetaEntry> = {
     "description": "License 3000 Studios beat packs — instrumentals and bundles with instant delivery."
   },
   "/aeropocalypse/privacy": {
-    "title": "AEROPOCALYPSE: ONLINE Privacy Policy — 3000 Studios VIP",
-    "description": "Privacy Policy for AEROPOCALYPSE: ONLINE by 3000 Studios.",
+    "title": "AEROPOCALYPSE ONLINE Privacy Policy — 3000 Studios VIP",
+    "description": "Privacy Policy for AEROPOCALYPSE ONLINE by 3000 Studios.",
     "noads": true
   },
   "/thunder-dome/privacy": {
-    "title": "AEROPOCALYPSE: ONLINE Privacy Policy — 3000 Studios VIP",
-    "description": "Privacy Policy for AEROPOCALYPSE: ONLINE by 3000 Studios.",
+    "title": "AEROPOCALYPSE ONLINE Privacy Policy — 3000 Studios VIP",
+    "description": "Privacy Policy for AEROPOCALYPSE ONLINE by 3000 Studios.",
     "noads": true
   },
   "/thunderdome-privacy": {
-    "title": "AEROPOCALYPSE: ONLINE Privacy Policy — 3000 Studios VIP",
-    "description": "Privacy Policy for AEROPOCALYPSE: ONLINE by 3000 Studios.",
+    "title": "AEROPOCALYPSE ONLINE Privacy Policy — 3000 Studios VIP",
+    "description": "Privacy Policy for AEROPOCALYPSE ONLINE by 3000 Studios.",
     "noads": true
   },
   "/aeropocalypse": {
-    "title": "AEROPOCALYPSE: ONLINE — Cinematic Theater — 3000 Studios VIP",
-    "description": "The official home of AEROPOCALYPSE: ONLINE by 3000 Studios — 25 stages, 24 bosses and 25 original songs. Free to play on Google Play, with party co-op and 1v1 duels."
+    "title": "AEROPOCALYPSE ONLINE — Cinematic Theater — 3000 Studios VIP",
+    "description": "The official home of AEROPOCALYPSE ONLINE by 3000 Studios — 25 stages, 24 bosses and 25 original songs. Free to play on Google Play, with party co-op and 1v1 duels."
   },
   "/apps": {
     "title": "Apps — 3000 Studios VIP",
@@ -943,7 +943,7 @@ export const BLOG_ROUTES: Record<string, RouteMetaEntry> = {
   },
   "how-aeropocalypses-24-bosses-were-designed": {
     "title": "How Aeropocalypse's 24 Bosses Were Designed: Threat Classes, Telegraphs and Fair Bullet Patterns — 3000 Studios VIP",
-    "description": "How the 24 bosses of Aeropocalypse: Online were planned: four threat classes, weak points that grow out of each setting, telegraphed attacks, readable bullet patterns and one-thumb touch controls.",
+    "description": "How the 24 bosses of Aeropocalypse Online were planned: four threat classes, weak points that grow out of each setting, telegraphed attacks, readable bullet patterns and one-thumb touch controls.",
     "type": "article"
   },
   "inside-amped-ear-3000-spectral-audio": {

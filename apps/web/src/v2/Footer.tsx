@@ -32,7 +32,7 @@ const SOCIALS = [
 ];
 
 const EXPLORE = [
-  { to: '/aeropocalypse', label: 'Aeropocalypse: Online' },
+  { to: '/aeropocalypse', label: 'Aeropocalypse Online' },
   { to: '/books', label: 'Books' },
   { to: '/music', label: 'Music' },
   { to: '/video', label: 'Videos' },
@@ -117,7 +117,7 @@ export function Footer() {
               <span>{SUPPORT_EMAIL}</span>
             </span>
           </a>
-          <a className="em-card" href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Aeropocalypse: Online')}`}>
+          <a className="em-card" href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Aeropocalypse Online')}`}>
             <span className="ic">
               <GameController size={24} weight="duotone" />
             </span>
