@@ -24,7 +24,7 @@ export type RouteMetaEntry = {
 
 export const STATIC_ROUTES: Record<string, RouteMetaEntry> = {
   "/": {
-    "title": "3000 Studios VIP — Aeropocalypse: Online, Music, Books & Podcast",
+    "title": "3000 Studios VIP — Games, Books, Music & Creative Technology",
     "description": "3000 Studios from Acworth, Georgia: AEROPOCALYPSE: ONLINE, free on Google Play, plus original music, books, the Follow and Subscribe podcast, and merch."
   },
   "/about": {
@@ -931,6 +931,16 @@ export const SONG_ROUTES: Record<string, RouteMetaEntry> = {
 };
 
 export const BLOG_ROUTES: Record<string, RouteMetaEntry> = {
+  "designing-a-creative-portfolio-that-is-easy-to-explore": {
+    "title": "Designing a Creative Portfolio That Is Easy to Explore — 3000 Studios VIP",
+    "description": "A practical guide to organizing a studio portfolio across games, books, music, and software without burying the work under visual effects.",
+    "type": "article"
+  },
+  "choosing-your-next-read-from-an-independent-book-catalog": {
+    "title": "How to Choose Your Next Read from an Independent Book Catalog — 3000 Studios VIP",
+    "description": "Use genre, description, format, and seller details to find a book that fits your interests before buying a digital or print edition.",
+    "type": "article"
+  },
   "how-aeropocalypses-24-bosses-were-designed": {
     "title": "How Aeropocalypse's 24 Bosses Were Designed: Threat Classes, Telegraphs and Fair Bullet Patterns — 3000 Studios VIP",
     "description": "How the 24 bosses of Aeropocalypse: Online were planned: four threat classes, weak points that grow out of each setting, telegraphed attacks, readable bullet patterns and one-thumb touch controls.",
