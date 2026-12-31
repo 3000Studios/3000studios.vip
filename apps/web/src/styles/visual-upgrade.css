@@ -700,3 +700,69 @@ a[href].is-link-clicked {
 }
 
 .vu-opener-sound-cta {
+  pointer-events: auto;
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 200, 103, 0.8);
+  background: linear-gradient(120deg, rgba(242, 200, 103, 0.95), rgba(111, 244, 255, 0.92));
+  color: #080b16;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 12px 36px rgba(242, 200, 103, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vu-opener-sound-cta:hover {
+  transform: scale(1.04);
+  box-shadow: 0 16px 44px rgba(62, 232, 255, 0.45);
+}
+
+.vu-opener-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.vu-opener-track {
+  font: 600 11px/1 var(--em-mono, monospace);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d6e2ff;
+  text-align: center;
+}
+
+.vu-opener-bar {
+  height: 3px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.vu-opener-bar span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #f2c867, #3ee8ff, #9b6bff);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a[href].is-link-clicked {
+    animation: none;
+  }
+  .vu-opener {
+    transition: opacity 0.2s ease;
+  }
+  .vu-opener.is-exiting {
+    transform: none;
+  }
+}
