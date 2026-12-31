@@ -92,7 +92,7 @@ export function SpaceOpener({ forceOpen = false, onComplete }: SpaceOpenerProps)
       },
       {
         label: books[0]?.title.toUpperCase() || '3000 STUDIOS PRESS',
-        sub: '296 BOOKS PUBLISHED',
+        sub: '310 BOOKS PUBLISHED',
         src: books[0] ? coverUrl(books[0]) : '/media/official-3000-studios-profile.webp',
         side: -1,
         yBias: 0.12,

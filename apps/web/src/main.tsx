@@ -203,7 +203,7 @@ const router = createBrowserRouter([
         element: (
           <Titled
             title="Books"
-            description="All 296 books by Jeremy Swain from 3000 Studios Press: fantasy, mystery, cookbooks, exam prep, creator playbooks and more, on sale at Payhip, XinXii, Gumroad and more."
+            description="All 310 books by Jeremy Swain from 3000 Studios Press: fantasy, mystery, cookbooks, exam prep, creator playbooks and more, on sale at Payhip, XinXii, Gumroad and more."
           >
             <RouteLoader><BooksPage /></RouteLoader>
           </Titled>
@@ -236,7 +236,7 @@ const router = createBrowserRouter([
         element: (
           <Titled
             title="Floating Library"
-            description="Drift through all 296 books from 3000 Studios Press floating in a night-sky library. Tap any cover to buy the book."
+            description="Drift through all 310 books from 3000 Studios Press floating in a night-sky library. Tap any cover to buy the book."
           >
             <RouteLoader><FloatingLibraryPage /></RouteLoader>
           </Titled>

@@ -517,7 +517,7 @@ export function EmpireHome() {
                 <b>{AERO_BOSSES.length}</b>Bosses
               </span>
               <span>
-                <b>{STORE_BOOKS.length}</b>Books
+                <b>{FULL_BOOKS.length}</b>Books
               </span>
               <span>
                 <b>{PODCAST_EPISODES.length}</b>Episodes

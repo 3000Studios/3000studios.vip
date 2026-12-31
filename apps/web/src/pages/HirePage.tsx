@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { PublicLayoutV2 } from '../v2/PublicLayoutV2';
 import '../styles/hire.css';
+import { FULL_BOOKS } from '../data/storeBooks.full';
 
 /**
  * /hire — 3000 Studios services. Four engagement lanes, each proven by a
@@ -15,7 +16,7 @@ const LANES = [
     title: 'Custom Web & E-Commerce Systems',
     copy: 'Fast, mobile-first websites and storefronts built to sell: product catalogues, checkout flows, and content systems that stay quick under real traffic. This flagship site — its book catalogue, stores and live pages — is designed, built and run by the studio.',
     proofTo: '/books',
-    proofLabel: 'See the proof: the 264-title Books catalogue',
+    proofLabel: `See the proof: the ${FULL_BOOKS.length}-title Books catalogue`,
   },
   {
     title: 'AI & Automation Pipelines',

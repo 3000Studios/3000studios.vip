@@ -18,6 +18,7 @@ export interface PodcastEpisode {
   n: number;
   title: string;
   description: string;
+  /** Empty when the episode has no verified YouTube upload; cards then link Spotify only. */
   youtubeId: string;
   spotifyUrl?: string;
 }
@@ -241,5 +242,181 @@ export const PODCAST_EPISODES: PodcastEpisode[] = [
       'Broadcasting after dark, under a sky full of stars. Featuring the song “After Hours Heaven” and a surprise call from Moondust Molly from Marfa.',
     youtubeId: 'Por8oQ_Xbd0',
     spotifyUrl: 'https://open.spotify.com/episode/3oBgz0xIIjeCVxG50YhDnZ',
+  },
+  {
+    n: 27,
+    title: 'Monday in the Conservatory',
+    description:
+      'Episode 27 of Follow and Subscribe, the 3000 Studios Podcast: Monday in the Conservatory.',
+    youtubeId: '',
+    spotifyUrl: 'https://open.spotify.com/episode/4TssBTzlG7i6mufMrjTjsC',
+  },
+  {
+    n: 28,
+    title: 'Skyline at Noon',
+    description:
+      'Episode 28 of Follow and Subscribe, the 3000 Studios Podcast: Skyline at Noon.',
+    youtubeId: '',
+    spotifyUrl: 'https://open.spotify.com/episode/5FuFy0NmBeCUKlf0PSCyC3',
+  },
+  {
+    n: 29,
+    title: 'Golden Hour in the Vineyard',
+    description:
+      'Episode 29 of Follow and Subscribe, the 3000 Studios Podcast: Golden Hour in the Vineyard.',
+    youtubeId: '',
+    spotifyUrl: 'https://open.spotify.com/episode/0MU9K5p19NYGBmXaKBb9Pf',
+  },
+  {
+    n: 30,
+    title: 'Midnight in the Bookstore',
+    description:
+      'Episode 30 of Follow and Subscribe, the 3000 Studios Podcast: Midnight in the Bookstore.',
+    youtubeId: '',
+    spotifyUrl: 'https://open.spotify.com/episode/5aKffoEGkZJCgTxsJ9cYBt',
+  },
+  {
+    n: 47,
+    title: 'Sunday at the Windmill Meadow',
+    description:
+      'Episode 47 of Follow and Subscribe, the 3000 Studios Podcast: Sunday at the Windmill Meadow.',
+    youtubeId: '',
+    spotifyUrl: 'https://open.spotify.com/episode/5b3CfILGMnUKyc5wg7cq9Y',
+  },
+  {
+    n: 48,
+    title: 'Noon in the Glasshouse',
+    description:
+      'Episode 48 of Follow and Subscribe, the 3000 Studios Podcast: Noon in the Glasshouse.',
+    youtubeId: '',
+    spotifyUrl: 'https://open.spotify.com/episode/0FCHfuFpCDgaxk576BG6Ez',
+  },
+  {
+    n: 49,
+    title: 'Golden Hour at the Drive-In',
+    description:
+      'Episode 49 of Follow and Subscribe, the 3000 Studios Podcast: Golden Hour at the Drive-In.',
+    youtubeId: '',
+    spotifyUrl: 'https://open.spotify.com/episode/3uN2F3Hf0gh2rMu4CuVT72',
+  },
+  {
+    n: 50,
+    title: 'Night at the Ice Lounge',
+    description:
+      'Episode 50 of Follow and Subscribe, the 3000 Studios Podcast: Night at the Ice Lounge.',
+    youtubeId: '',
+    spotifyUrl: 'https://open.spotify.com/episode/6Li9Y21rbW7vEQmDRdORiE',
+  },
+  {
+    n: 51,
+    title: 'Monday at the Lighthouse',
+    description:
+      'Episode 51 of Follow and Subscribe, the 3000 Studios Podcast: Monday at the Lighthouse.',
+    youtubeId: 'A3Pu-uzPNOU',
+    spotifyUrl: 'https://open.spotify.com/episode/2EDydBGu7ZvKPWq71LeIez',
+  },
+  {
+    n: 52,
+    title: 'Noon at the Train Station',
+    description:
+      'Episode 52 of Follow and Subscribe, the 3000 Studios Podcast: Noon at the Train Station.',
+    youtubeId: 'Kl6x-ZfqWkE',
+    spotifyUrl: 'https://open.spotify.com/episode/2xGUBr3nvBMDokjZXhyAdL',
+  },
+  {
+    n: 53,
+    title: 'Golden Hour at the Vineyard',
+    description:
+      'Episode 53 of Follow and Subscribe, the 3000 Studios Podcast: Golden Hour at the Vineyard.',
+    youtubeId: 'AQDVy7LD7yY',
+    spotifyUrl: 'https://open.spotify.com/episode/0EQLQ5GkQxF4I0ZPAfuN34',
+  },
+  {
+    n: 54,
+    title: 'Night at the Firehouse Loft',
+    description:
+      'Episode 54 of Follow and Subscribe, the 3000 Studios Podcast: Night at the Firehouse Loft.',
+    youtubeId: 'SHaWTFp3AcI',
+    spotifyUrl: 'https://open.spotify.com/episode/0gV9mHvYyoia9qd6RtA34U',
+  },
+  {
+    n: 55,
+    title: 'Tuesday at the Harbor',
+    description:
+      'Episode 55 of Follow and Subscribe, the 3000 Studios Podcast: Tuesday at the Harbor.',
+    youtubeId: 'sDAmwdxXTOA',
+    spotifyUrl: 'https://open.spotify.com/episode/0svY1XgprqAiBV7K81pvLX',
+  },
+  {
+    n: 56,
+    title: 'Noon in the Clock Tower',
+    description:
+      'Episode 56 of Follow and Subscribe, the 3000 Studios Podcast: Noon in the Clock Tower.',
+    youtubeId: 'ha5S4Q3TXFk',
+    spotifyUrl: 'https://open.spotify.com/episode/15QrXP9dReaFd0kWOPhsI7',
+  },
+  {
+    n: 57,
+    title: 'Golden Hour in the Orangery',
+    description:
+      'Episode 57 of Follow and Subscribe, the 3000 Studios Podcast: Golden Hour in the Orangery.',
+    youtubeId: 'Sc7njQl3Rdc',
+    spotifyUrl: 'https://open.spotify.com/episode/2ajxpBjnxh73kbDNuURTQQ',
+  },
+  {
+    n: 58,
+    title: 'Night at the Radio Studio',
+    description:
+      'Episode 58 of Follow and Subscribe, the 3000 Studios Podcast: Night at the Radio Studio.',
+    youtubeId: 'St73ZEPYU0k',
+    spotifyUrl: 'https://open.spotify.com/episode/18aYaFRSBD7fIDFKjInPsr',
+  },
+  {
+    n: 79,
+    title: 'Friday at the Treehouse',
+    description:
+      'Episode 79 of Follow and Subscribe, the 3000 Studios Podcast: Friday at the Treehouse.',
+    youtubeId: '',
+    spotifyUrl: 'https://open.spotify.com/episode/3lQa9ei3XJwlbut4pMnriH',
+  },
+  {
+    n: 80,
+    title: 'Sunday at the Starlight Diner',
+    description:
+      'Episode 80 of Follow and Subscribe, the 3000 Studios Podcast: Sunday at the Starlight Diner.',
+    youtubeId: '',
+    spotifyUrl: 'https://open.spotify.com/episode/3hb3Q7oUSwMYAze6OXmU1Q',
+  },
+  {
+    n: 81,
+    title: 'Sunday on the Sky Deck',
+    description:
+      'Episode 81 of Follow and Subscribe, the 3000 Studios Podcast: Sunday on the Sky Deck.',
+    youtubeId: '',
+    spotifyUrl: 'https://open.spotify.com/episode/7I9gItL8nGVLMMkVj649ZR',
+  },
+  {
+    n: 82,
+    title: 'Sunday at the Winter Market',
+    description:
+      'Episode 82 of Follow and Subscribe, the 3000 Studios Podcast: Sunday at the Winter Market.',
+    youtubeId: '',
+    spotifyUrl: 'https://open.spotify.com/episode/18jlGXDOqR6pdRhTSUH5vV',
+  },
+  {
+    n: 83,
+    title: 'Sunday in the Cloud Café',
+    description:
+      'Episode 83 of Follow and Subscribe, the 3000 Studios Podcast: Sunday in the Cloud Café.',
+    youtubeId: '',
+    spotifyUrl: 'https://open.spotify.com/episode/7f04YhvQAU5QG6I0TOsv3S',
+  },
+  {
+    n: 84,
+    title: 'Tuesday at the Sunrise Observatory',
+    description:
+      'Episode 84 of Follow and Subscribe, the 3000 Studios Podcast: Tuesday at the Sunrise Observatory.',
+    youtubeId: '',
+    spotifyUrl: 'https://open.spotify.com/episode/1Y8swKYkd64Ms0481zDy6k',
   },
 ];

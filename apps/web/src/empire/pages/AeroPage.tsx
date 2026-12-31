@@ -35,6 +35,15 @@ function BossCard({ boss, i, total }: { boss: AeroBoss; i: number; total: number
   );
 }
 
+/**
+ * Aeropocalypse Santa event banner: shown through the end of Jan 1, 2027
+ * (America/New_York) and hidden automatically from Jan 2, 2027 onward.
+ */
+const SANTA_EVENT_ENDS_AT = Date.parse('2027-01-02T00:00:00-05:00');
+function santaEventActive(now: number = Date.now()): boolean {
+  return now < SANTA_EVENT_ENDS_AT;
+}
+
 export function AeroPage() {
   const [cls, setCls] = useState<Cls>('ALL');
   const bosses = useMemo(
@@ -64,11 +73,12 @@ export function AeroPage() {
                 <Globe size={18} weight="duotone" /> aeropocalypse.online
               </a>
             </div>
+            {santaEventActive() && (
             <div
-              className="ep-glass"
-              style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', padding: '12px 16px' }}
-            >
-              <span className="ep-chip is-on">Santa event</span>
+                className="ep-glass"
+                style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', padding: '12px 16px' }}
+              >
+                <span className="ep-chip is-on">Santa event</span>
               <span style={{ fontSize: 14 }}>
                 Santa has joined the fight — Santa&rsquo;s sleigh is available in-game through <strong>Jan 1</strong>.
               </span>
@@ -76,6 +86,7 @@ export function AeroPage() {
                 <GooglePlayLogo size={16} weight="fill" /> Play now
               </a>
             </div>
+            )}
           </div>
           <a
             className="ep-playcard"

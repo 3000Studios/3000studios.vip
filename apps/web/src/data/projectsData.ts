@@ -1,3 +1,4 @@
+import { VAULT_SONG_COUNT } from './vaultSongs';
 export interface StudioProject {
   id: string;
   title: string;
@@ -52,11 +53,11 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     title: '3000Studios.vip: Cloudflare Edge-First Architecture',
     category: 'Full-Stack Web Architecture',
     status: 'Production Live',
-    summary: 'Edge-rendered digital entertainment platform integrating 47-song streaming, WebRTC live broadcasts, and multi-tier VIP commerce.',
+    summary: 'Edge-rendered digital entertainment platform integrating streaming for the full released song catalogue, WebRTC live broadcasts, and multi-tier VIP commerce.',
     story: 'Built from the ground up for sub-second global performance on Cloudflare Pages and Workers, this platform leverages zero-runtime CSS tokens, WebRTC WHIP/WHEP sub-second video pipes, and native Stripe & Cash App checkout integrations.',
     techStack: ['React', 'TypeScript', 'Vite', 'Cloudflare Pages', 'Cloudflare Stream'],
     metrics: [
-      { label: 'Catalog Size', value: '47 Master Releases' },
+      { label: 'Catalog Size', value: `${VAULT_SONG_COUNT} Released Songs` },
       { label: 'Edge Latency', value: '< 25ms Global' },
       { label: 'Lighthouse Target', value: '100% Mobile Ready' },
     ],

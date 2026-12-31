@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '../v2/Reveal';
+import { PODCAST_EPISODES } from '../data/podcastEpisodes';
 import { latestVaultReleases, VAULT_SONG_COUNT, type PublishedSong } from '../data/vaultSongs';
 
 /**
@@ -89,7 +90,7 @@ export function EpisodeSection() {
           every time: stars after dark.
         </p>
         <Link className="empire-text-link" to="/podcast">
-          All 26 episodes <span aria-hidden="true">→</span>
+          All {PODCAST_EPISODES.length} episodes <span aria-hidden="true">→</span>
         </Link>
       </Reveal>
     </section>

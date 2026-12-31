@@ -1,13 +1,13 @@
 import { YoutubeLogo, InstagramLogo, TiktokLogo, SpotifyLogo, AppleLogo } from '@phosphor-icons/react';
 import { EmpirePage, PageHero, Stat, Go } from '../kit';
 import { SPOTIFY_ARTIST, APPLE_ARTIST, YOUTUBE_CHANNEL } from '../swatch';
-import { publishedSongs } from '../../data/publishedSongs';
+import { VAULT_SONG_COUNT } from '../../data/vaultSongs';
 import { PODCAST_EPISODES } from '../../data/podcastEpisodes';
-import { STORE_BOOKS } from '../../data/storeBooks';
+import { FULL_BOOKS } from '../../data/storeBooks.full';
 import { AERO_BOSSES } from '../../data/aeropocalypse';
 import { STUDIO_APPS } from '../../data/appsData';
 
-const SONG_COUNT = new Set(publishedSongs.map((s) => s.slug)).size;
+const SONG_COUNT = VAULT_SONG_COUNT;
 
 const SOCIALS = [
   { name: 'YouTube', url: YOUTUBE_CHANNEL, Icon: YoutubeLogo },
@@ -20,7 +20,7 @@ const SOCIALS = [
 const DIVISIONS: [string, string, string][] = [
   ['Music', `${SONG_COUNT} songs on every platform`, '/music'],
   ['Podcast', `Follow and Subscribe, ${PODCAST_EPISODES.length} episodes`, '/podcast'],
-  ['Press', `${STORE_BOOKS.length} books in the studio store`, '/books'],
+  ['Press', `${FULL_BOOKS.length} books in the catalogue`, '/books'],
   ['Games', `Aeropocalypse: Online, ${AERO_BOSSES.length} bosses, on Google Play`, '/aeropocalypse'],
   ['Software', `${STUDIO_APPS.length} apps in the lab`, '/apps'],
   ['Live', 'Live Command broadcast deck', '/live'],
@@ -44,7 +44,7 @@ export function AboutEmpire() {
         <div className="ep-stats">
           <Stat value={SONG_COUNT} label="Released tracks" />
           <Stat value={PODCAST_EPISODES.length} label="Podcast episodes" tone="violet" />
-          <Stat value={STORE_BOOKS.length} label="Books in store" tone="cyan" />
+          <Stat value={FULL_BOOKS.length} label="Books in catalogue" tone="cyan" />
           <Stat value={AERO_BOSSES.length} label="Game bosses" tone="ember" />
         </div>
       </PageHero>

@@ -81,7 +81,7 @@ export const STATIC_ROUTES: Record<string, RouteMetaEntry> = {
   },
   "/books": {
     "title": "Books — 3000 Studios VIP",
-    "description": "All 296 books by Jeremy Swain from 3000 Studios Press: fantasy, mystery, cookbooks, exam prep, creator playbooks and more, on sale at Payhip, XinXii, Gumroad and more."
+    "description": "All 310 books by Jeremy Swain from 3000 Studios Press: fantasy, mystery, cookbooks, exam prep, creator playbooks and more, on sale at Payhip, XinXii, Gumroad and more."
   },
   "/hire": {
     "title": "Hire 3000 Studios — 3000 Studios VIP",
@@ -93,7 +93,7 @@ export const STATIC_ROUTES: Record<string, RouteMetaEntry> = {
   },
   "/floating-library": {
     "title": "Floating Library — 3000 Studios VIP",
-    "description": "Drift through all 296 books from 3000 Studios Press floating in a night-sky library. Tap any cover to buy the book."
+    "description": "Drift through all 310 books from 3000 Studios Press floating in a night-sky library. Tap any cover to buy the book."
   },
   "/beats": {
     "title": "Beat Packs — 3000 Studios VIP",
@@ -222,6 +222,20 @@ export const SONG_ROUTES: Record<string, RouteMetaEntry> = {
       "apple": "https://music.apple.com/us/album/3000-studios-podcast-theme-song/6804466095?i=6804466096&uo=4",
       "youtubeId": "BMY7We_Ua8U",
       "duration": "2:45"
+    }
+  },
+  "after-hours-heaven": {
+    "title": "After Hours Heaven — 3000 Studios VIP",
+    "description": "Listen to \"After Hours Heaven\" by 3000 Studios — official music, video, and streaming links.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/55/b3/96/55b396db-b64c-843d-eaa0-18bde3a6c392/artwork.jpg/600x600bb.jpg",
+    "type": "music.song",
+    "song": {
+      "title": "After Hours Heaven",
+      "slug": "after-hours-heaven",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/55/b3/96/55b396db-b64c-843d-eaa0-18bde3a6c392/artwork.jpg/600x600bb.jpg",
+      "apple": "https://music.apple.com/us/album/after-hours-heaven/6814676313?i=6814676314&uo=4",
+      "youtubeId": "",
+      "duration": ""
     }
   },
   "after-midnight-blues": {
@@ -392,6 +406,22 @@ export const SONG_ROUTES: Record<string, RouteMetaEntry> = {
       "duration": "2:35"
     }
   },
+  "cement-crown": {
+    "title": "Cement Crown — 3000 Studios VIP",
+    "description": "Listen to \"Cement Crown\" by 3000 Studios — official music, video, and streaming links.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d3/44/92/d34492e3-751a-58f4-2695-a2425d0fd8c9/artwork.jpg/600x600bb.jpg",
+    "type": "music.song",
+    "song": {
+      "title": "Cement Crown",
+      "slug": "cement-crown",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d3/44/92/d34492e3-751a-58f4-2695-a2425d0fd8c9/artwork.jpg/600x600bb.jpg",
+      "apple": "https://music.apple.com/us/album/cement-crown/6814296891?i=6814296892&uo=4",
+      "youtubeId": "",
+      "duration": ""
+    },
+    "noindex": true,
+    "noads": true
+  },
   "click-clack-3000-studios-original": {
     "title": "CLick CLack -3000 Studios Original — 3000 Studios VIP",
     "description": "Listen to \"CLick CLack -3000 Studios Original\" by 3000 Studios — official music, video, and streaming links.",
@@ -404,6 +434,20 @@ export const SONG_ROUTES: Record<string, RouteMetaEntry> = {
       "apple": "https://music.apple.com/us/album/click-clack-3000-studios-original/6802888455?i=6802888464&uo=4",
       "youtubeId": "xyzglS303JM",
       "duration": "5:22"
+    }
+  },
+  "cloaked": {
+    "title": "Cloaked — 3000 Studios VIP",
+    "description": "Listen to \"Cloaked\" by 3000 Studios — official music, video, and streaming links.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b8/07/e9/b807e9e6-7426-be02-ca4e-dd7b097e3618/artwork.jpg/600x600bb.jpg",
+    "type": "music.song",
+    "song": {
+      "title": "Cloaked",
+      "slug": "cloaked",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b8/07/e9/b807e9e6-7426-be02-ca4e-dd7b097e3618/artwork.jpg/600x600bb.jpg",
+      "apple": "https://music.apple.com/us/album/cloaked/6814328580?i=6814328581&uo=4",
+      "youtubeId": "",
+      "duration": ""
     }
   },
   "code-red": {
@@ -534,6 +578,36 @@ export const SONG_ROUTES: Record<string, RouteMetaEntry> = {
       "duration": "3:21"
     }
   },
+  "dressed-like-a-rumor": {
+    "title": "Dressed Like a Rumor — 3000 Studios VIP",
+    "description": "Listen to \"Dressed Like a Rumor\" by 3000 Studios — official music, video, and streaming links.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/72/a7/14/72a7147f-3f7f-48f4-bc78-8b07bd682101/artwork.jpg/600x600bb.jpg",
+    "type": "music.song",
+    "song": {
+      "title": "Dressed Like a Rumor",
+      "slug": "dressed-like-a-rumor",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/72/a7/14/72a7147f-3f7f-48f4-bc78-8b07bd682101/artwork.jpg/600x600bb.jpg",
+      "apple": "https://music.apple.com/us/album/dressed-like-a-rumor/6815023450?i=6815023451&uo=4",
+      "youtubeId": "",
+      "duration": ""
+    }
+  },
+  "electric-skies": {
+    "title": "Electric Skies — 3000 Studios VIP",
+    "description": "Listen to \"Electric Skies\" by 3000 Studios — official music, video, and streaming links.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/83/4b/1e/834b1e1c-a33a-566e-814a-110210423af3/artwork.jpg/600x600bb.jpg",
+    "type": "music.song",
+    "song": {
+      "title": "Electric Skies",
+      "slug": "electric-skies",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/83/4b/1e/834b1e1c-a33a-566e-814a-110210423af3/artwork.jpg/600x600bb.jpg",
+      "apple": "https://music.apple.com/us/album/electric-skies/6814001731?i=6814001732&uo=4",
+      "youtubeId": "",
+      "duration": ""
+    },
+    "noindex": true,
+    "noads": true
+  },
   "entertain-us": {
     "title": "Entertain Us — 3000 Studios VIP",
     "description": "Listen to \"Entertain Us\" by 3000 Studios — official music, video, and streaming links.",
@@ -620,6 +694,20 @@ export const SONG_ROUTES: Record<string, RouteMetaEntry> = {
       "duration": ""
     }
   },
+  "go-get-the-shovel": {
+    "title": "Go Get the Shovel — 3000 Studios VIP",
+    "description": "Listen to \"Go Get the Shovel\" by 3000 Studios — official music, video, and streaming links.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3d/b6/66/3db666bd-69e9-2fac-8444-e449fe037ea9/artwork.jpg/600x600bb.jpg",
+    "type": "music.song",
+    "song": {
+      "title": "Go Get the Shovel",
+      "slug": "go-get-the-shovel",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3d/b6/66/3db666bd-69e9-2fac-8444-e449fe037ea9/artwork.jpg/600x600bb.jpg",
+      "apple": "https://music.apple.com/us/album/go-get-the-shovel/6826417225?i=6826417226&uo=4",
+      "youtubeId": "",
+      "duration": ""
+    }
+  },
   "go-the-other-way-player": {
     "title": "Go the Other Way, Player — 3000 Studios VIP",
     "description": "Listen to \"Go the Other Way, Player\" by 3000 Studios — official music, video, and streaming links.",
@@ -633,6 +721,50 @@ export const SONG_ROUTES: Record<string, RouteMetaEntry> = {
       "youtubeId": "KhxagD7WqFE",
       "duration": "3:13"
     }
+  },
+  "got-alot-going-on": {
+    "title": "Got Alot Going On — 3000 Studios VIP",
+    "description": "Listen to \"Got Alot Going On\" by 3000 Studios — official music, video, and streaming links.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ed/a7/68/eda768f0-d171-6c00-02c4-6a2512ae6034/artwork.jpg/600x600bb.jpg",
+    "type": "music.song",
+    "song": {
+      "title": "Got Alot Going On",
+      "slug": "got-alot-going-on",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ed/a7/68/eda768f0-d171-6c00-02c4-6a2512ae6034/artwork.jpg/600x600bb.jpg",
+      "apple": "https://music.apple.com/us/album/got-alot-going-on/6826050014?i=6826050015&uo=4",
+      "youtubeId": "",
+      "duration": ""
+    }
+  },
+  "i-could-be-famous-in-this-liighting": {
+    "title": "I Could Be Famous in This Liighting — 3000 Studios VIP",
+    "description": "Listen to \"I Could Be Famous in This Liighting\" by 3000 Studios — official music, video, and streaming links.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/02/63/2b/02632b08-d34e-d9e6-bf00-308c3b621f9f/artwork.jpg/600x600bb.jpg",
+    "type": "music.song",
+    "song": {
+      "title": "I Could Be Famous in This Liighting",
+      "slug": "i-could-be-famous-in-this-liighting",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/02/63/2b/02632b08-d34e-d9e6-bf00-308c3b621f9f/artwork.jpg/600x600bb.jpg",
+      "apple": "https://music.apple.com/us/album/i-could-be-famous-in-this-liighting/6821573542?i=6821573543&uo=4",
+      "youtubeId": "",
+      "duration": ""
+    }
+  },
+  "if-you-dont-play": {
+    "title": "If You Don't Play — 3000 Studios VIP",
+    "description": "Listen to \"If You Don't Play\" by 3000 Studios — official music, video, and streaming links.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ac/58/96/ac5896ca-e9d3-feab-ba94-16750e0bfec5/artwork.jpg/600x600bb.jpg",
+    "type": "music.song",
+    "song": {
+      "title": "If You Don't Play",
+      "slug": "if-you-dont-play",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ac/58/96/ac5896ca-e9d3-feab-ba94-16750e0bfec5/artwork.jpg/600x600bb.jpg",
+      "apple": "https://music.apple.com/us/album/if-you-don-t-play/6815197617?i=6815197618&uo=4",
+      "youtubeId": "",
+      "duration": ""
+    },
+    "noindex": true,
+    "noads": true
   },
   "im-feelin-it": {
     "title": "I'm Feelin' It — 3000 Studios VIP",
@@ -674,6 +806,34 @@ export const SONG_ROUTES: Record<string, RouteMetaEntry> = {
       "apple": "https://music.apple.com/us/album/microwave-cowboy/6802888455?i=6802888538&uo=4",
       "youtubeId": "xNwabwsBQ4c",
       "duration": "2:31"
+    }
+  },
+  "midnight-haunt-drum-and-bass": {
+    "title": "Midnight Haunt Drum and Bass — 3000 Studios VIP",
+    "description": "Listen to \"Midnight Haunt Drum and Bass\" by 3000 Studios — official music, video, and streaming links.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2a/ee/a5/2aeea500-a98a-ddbd-f0cb-1ecc69171c8a/artwork.jpg/600x600bb.jpg",
+    "type": "music.song",
+    "song": {
+      "title": "Midnight Haunt Drum and Bass",
+      "slug": "midnight-haunt-drum-and-bass",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2a/ee/a5/2aeea500-a98a-ddbd-f0cb-1ecc69171c8a/artwork.jpg/600x600bb.jpg",
+      "apple": "https://music.apple.com/us/album/midnight-haunt-drum-and-bass/6814002742?i=6814002743&uo=4",
+      "youtubeId": "",
+      "duration": ""
+    }
+  },
+  "miidnight-haunt": {
+    "title": "Miidnight Haunt — 3000 Studios VIP",
+    "description": "Listen to \"Miidnight Haunt\" by 3000 Studios — official music, video, and streaming links.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6d/04/46/6d04462d-3ead-28d4-a87c-9736110f4411/artwork.jpg/600x600bb.jpg",
+    "type": "music.song",
+    "song": {
+      "title": "Miidnight Haunt",
+      "slug": "miidnight-haunt",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6d/04/46/6d04462d-3ead-28d4-a87c-9736110f4411/artwork.jpg/600x600bb.jpg",
+      "apple": "https://music.apple.com/us/album/miidnight-haunt/6811630082?i=6811630083&uo=4",
+      "youtubeId": "",
+      "duration": ""
     }
   },
   "more-mass": {
@@ -774,6 +934,20 @@ export const SONG_ROUTES: Record<string, RouteMetaEntry> = {
       "duration": "3:30"
     }
   },
+  "rising-to-the-potential-sometimes-feels-consequential": {
+    "title": "Rising To The Potential Sometimes Feels Consequential — 3000 Studios VIP",
+    "description": "Listen to \"Rising To The Potential Sometimes Feels Consequential\" by 3000 Studios — official music, video, and streaming links.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8f/18/98/8f189823-f6ea-e33c-11e4-941d93c0364e/artwork.jpg/600x600bb.jpg",
+    "type": "music.song",
+    "song": {
+      "title": "Rising To The Potential Sometimes Feels Consequential",
+      "slug": "rising-to-the-potential-sometimes-feels-consequential",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8f/18/98/8f189823-f6ea-e33c-11e4-941d93c0364e/artwork.jpg/600x600bb.jpg",
+      "apple": "https://music.apple.com/us/album/rising-to-the-potential-sometimes-feels-consequential/6816729777?i=6816729778&uo=4",
+      "youtubeId": "",
+      "duration": ""
+    }
+  },
   "room-goes-cold": {
     "title": "ROOM goes COLD — 3000 Studios VIP",
     "description": "Listen to \"ROOM goes COLD\" by 3000 Studios — official music, video, and streaming links.",
@@ -872,6 +1046,20 @@ export const SONG_ROUTES: Record<string, RouteMetaEntry> = {
       "duration": "2:29"
     }
   },
+  "the-hangar-forge": {
+    "title": "The Hangar Forge — 3000 Studios VIP",
+    "description": "Listen to \"The Hangar Forge\" by 3000 Studios — official music, video, and streaming links.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d0/83/49/d0834933-11de-9f56-a80c-5f490f9984e1/artwork.jpg/600x600bb.jpg",
+    "type": "music.song",
+    "song": {
+      "title": "The Hangar Forge",
+      "slug": "the-hangar-forge",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d0/83/49/d0834933-11de-9f56-a80c-5f490f9984e1/artwork.jpg/600x600bb.jpg",
+      "apple": "https://music.apple.com/us/album/the-hangar-forge/6829560848?i=6829560849&uo=4",
+      "youtubeId": "",
+      "duration": ""
+    }
+  },
   "the-mailman-is-a-spy": {
     "title": "The Mailman Is A Spy — 3000 Studios VIP",
     "description": "Listen to \"The Mailman Is A Spy\" by 3000 Studios — official music, video, and streaming links.",
@@ -884,6 +1072,20 @@ export const SONG_ROUTES: Record<string, RouteMetaEntry> = {
       "apple": "https://music.apple.com/us/album/the-mailman-is-a-spy/6802888455?i=6802888547&uo=4",
       "youtubeId": "QU6nWoXrTEI",
       "duration": "1:57"
+    }
+  },
+  "the-mirror-you-cracked": {
+    "title": "The Mirror You Cracked — 3000 Studios VIP",
+    "description": "Listen to \"The Mirror You Cracked\" by 3000 Studios — official music, video, and streaming links.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d8/46/0d/d8460df2-1c5d-bedd-7147-db2e760effc8/artwork.jpg/600x600bb.jpg",
+    "type": "music.song",
+    "song": {
+      "title": "The Mirror You Cracked",
+      "slug": "the-mirror-you-cracked",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d8/46/0d/d8460df2-1c5d-bedd-7147-db2e760effc8/artwork.jpg/600x600bb.jpg",
+      "apple": "https://music.apple.com/us/album/the-mirror-you-cracked/6850890146?i=6850890268&uo=4",
+      "youtubeId": "L7g_V_KE0qo",
+      "duration": ""
     }
   },
   "the-peepers": {
@@ -900,6 +1102,20 @@ export const SONG_ROUTES: Record<string, RouteMetaEntry> = {
       "duration": "3:29"
     }
   },
+  "the-ride-does-not-ask": {
+    "title": "The Ride Does Not Ask — 3000 Studios VIP",
+    "description": "Listen to \"The Ride Does Not Ask\" by 3000 Studios — official music, video, and streaming links.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0d/fc/a0/0dfca0ab-4591-38db-e561-d6ab8d50224f/artwork.jpg/600x600bb.jpg",
+    "type": "music.song",
+    "song": {
+      "title": "The Ride Does Not Ask",
+      "slug": "the-ride-does-not-ask",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0d/fc/a0/0dfca0ab-4591-38db-e561-d6ab8d50224f/artwork.jpg/600x600bb.jpg",
+      "apple": "https://music.apple.com/us/album/the-ride-does-not-ask/6815038057?i=6815038058&uo=4",
+      "youtubeId": "",
+      "duration": ""
+    }
+  },
   "tropical-bass-land": {
     "title": "Tropical Bass Land — 3000 Studios VIP",
     "description": "Listen to \"Tropical Bass Land\" by 3000 Studios — official music, video, and streaming links.",
@@ -914,6 +1130,22 @@ export const SONG_ROUTES: Record<string, RouteMetaEntry> = {
       "duration": "1:49"
     }
   },
+  "watch-me-move": {
+    "title": "Watch Me Move — 3000 Studios VIP",
+    "description": "Listen to \"Watch Me Move\" by 3000 Studios — official music, video, and streaming links.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/44/cf/74/44cf74dd-8dd5-b7cd-f1c4-e77925f28a1f/artwork.jpg/600x600bb.jpg",
+    "type": "music.song",
+    "song": {
+      "title": "Watch Me Move",
+      "slug": "watch-me-move",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/44/cf/74/44cf74dd-8dd5-b7cd-f1c4-e77925f28a1f/artwork.jpg/600x600bb.jpg",
+      "apple": "https://music.apple.com/us/album/watch-me-move/6816684328?i=6816684329&uo=4",
+      "youtubeId": "",
+      "duration": ""
+    },
+    "noindex": true,
+    "noads": true
+  },
   "why-do-i-not-like-my-songs": {
     "title": "Why Do I Not Like My Songs — 3000 Studios VIP",
     "description": "Listen to \"Why Do I Not Like My Songs\" by 3000 Studios — official music, video, and streaming links.",
@@ -927,6 +1159,22 @@ export const SONG_ROUTES: Record<string, RouteMetaEntry> = {
       "youtubeId": "vu40z0qQtWE",
       "duration": "2:22"
     }
+  },
+  "you-dont-want-this-smoke": {
+    "title": "You Don't Want This Smoke — 3000 Studios VIP",
+    "description": "Listen to \"You Don't Want This Smoke\" by 3000 Studios — official music, video, and streaming links.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5c/85/c5/5c85c5b7-06d7-ea74-2b38-e3e2334d9abc/artwork.jpg/600x600bb.jpg",
+    "type": "music.song",
+    "song": {
+      "title": "You Don't Want This Smoke",
+      "slug": "you-dont-want-this-smoke",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5c/85/c5/5c85c5b7-06d7-ea74-2b38-e3e2334d9abc/artwork.jpg/600x600bb.jpg",
+      "apple": "https://music.apple.com/us/album/you-don-t-want-this-smoke/6816255347?i=6816255348&uo=4",
+      "youtubeId": "",
+      "duration": ""
+    },
+    "noindex": true,
+    "noads": true
   }
 };
 

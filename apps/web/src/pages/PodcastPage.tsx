@@ -246,6 +246,7 @@ export function PodcastPage() {
                       />
                     </div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', marginTop: 14 }}>
+                      {ep.youtubeId && (
                       <a
                         className="nn-btn nn-btn-cyan"
                         href={podcastWatchUrl(ep)}
@@ -256,6 +257,7 @@ export function PodcastPage() {
                         <YoutubeLogo size={15} weight="fill" style={{ marginRight: 8, verticalAlign: -2 }} />
                         Watch on YouTube
                       </a>
+                      )}
                       {ep.spotifyUrl && (
                         <a
                           className="nn-btn nn-btn-ghost"

@@ -361,7 +361,7 @@ const wrapMain = (inner) => `<main>\n${inner}\n${POLICY_NAV}\n</main>`;
 const podTs = read(join(WEB, 'src/data/podcastEpisodes.ts'));
 const podEpisodes = [];
 for (const m of podTs.matchAll(
-  /\{\s*n: (\d+),\s*title: '((?:[^'\\]|\\.)*)',\s*description:\s*'((?:[^'\\]|\\.)*)',\s*youtubeId: '([^']+)',(?:\s*spotifyUrl: '([^']+)',)?/g,
+  /\{\s*n: (\d+),\s*title: '((?:[^'\\]|\\.)*)',\s*description:\s*'((?:[^'\\]|\\.)*)',\s*youtubeId: '([^']*)',(?:\s*spotifyUrl: '([^']+)',)?/g,
 )) {
   podEpisodes.push({
     n: Number(m[1]),
@@ -381,6 +381,18 @@ const shelves = [...storeTs.matchAll(/\{ id: '([a-z]+)', label: '((?:[^'\\]|\\.)
   label: m[2].replace(/\\'/g, "'"),
   blurb: m[3].replace(/\\'/g, "'"),
 }));
+/* Full 3000 Studios Press catalogue — the list /books and /floating-library render. */
+const fullTs = read(join(WEB, 'src/data/storeBooks.full.ts'));
+const fullBooks = [...fullTs.matchAll(/^\s*(\{"title":.*\}),?\s*$/gm)].map((m) => JSON.parse(m[1]));
+const fullShelves = [...fullTs.matchAll(/\{ id: '([a-z]+)', label: "((?:[^"\\]|\\.)*)"|\{ id: '([a-z]+)', label: '((?:[^'\\]|\\.)*)'/g)].map((m) => ({
+  id: m[1] || m[3],
+  label: (m[2] ?? m[4] ?? '').replace(/\\'/g, "'"),
+}));
+if (!fullBooks.length || !fullShelves.length) {
+  throw new Error('generate-site-meta: could not read the full book catalogue');
+}
+const bookStoreLink = (b) => (b.stores && b.stores[0] ? b.stores[0].url : '/books');
+
 const linksTs = read(join(WEB, 'src/empire/links.ts'));
 const playUrl = (linksTs.match(/AERO_PLAY_URL = '([^']+)'/) || [])[1];
 if (!storeBooks.length || !shelves.length || !playUrl) {
@@ -439,7 +451,7 @@ routeContent['/'] = wrapMain(
 <h2>Follow and Subscribe — The 3000 Studios Podcast</h2>
 <p>${podEpisodes.length} episodes with hosts Follow and Subscribe: the day's biggest story, tech talk, a featured 3000 Studios song, and a surprise caller in every episode. <a href="/podcast">Watch and listen to every episode</a>.</p>
 <h2>Books — 3000 Studios Press</h2>
-<p>${storeBooks.length} books by Jeremy Swain: fantasy, mystery, holiday cookbooks, creator playbooks, references, and exam prep. $9.99 each from the studio store, delivered as an instant download. <a href="/books">Browse the books</a>.</p>
+<p>${fullBooks.length} books by Jeremy Swain: fantasy, mystery, holiday cookbooks, creator playbooks, references, and exam prep, sold direct on Payhip, XinXii, Gumroad, Books2Read, Ko-fi and itch.io. <a href="/books">Browse the books</a>.</p>
 <h2>AEROPOCALYPSE: ONLINE</h2>
 <p>An arcade flight combat game with 25 stages and ${bosses.length} bosses, free to play on Google Play. <a href="${playUrl}">Get it on Google Play</a> · <a href="https://aeropocalypse.online">aeropocalypse.online</a> · <a href="/aeropocalypse">The game page</a>.</p>
 <h2>Explore the creative showcase</h2>
@@ -468,24 +480,23 @@ routeContent['/podcast'] = wrapMain(
 
 routeContent['/books'] = wrapMain(
   `<h1>Books — 3000 Studios Press</h1>
-<p>${storeBooks.length} original titles by Jeremy Swain, published under the 3000 Studios Press imprint. $9.99 each, sold direct from the studio store on Payhip and delivered as an instant download at checkout: <a href="https://payhip.com/3000Studios">payhip.com/3000Studios</a>.</p>` +
-    shelves
-      .filter((sh) => storeBooks.some((b) => b.cat === sh.id))
+<p>${fullBooks.length} original titles by Jeremy Swain, published under the 3000 Studios Press imprint, sold direct on Payhip, XinXii, Gumroad, Books2Read, Ko-fi and itch.io as instant downloads: <a href="https://payhip.com/3000Studios">payhip.com/3000Studios</a>.</p>` +
+    fullShelves
+      .filter((sh) => fullBooks.some((b) => b.cat === sh.id))
       .map(
         (sh) => `
 <section>
 <h2>${escHtml(sh.label)}</h2>
-<p>${escHtml(sh.blurb)}</p>
-<ul>${storeBooks
+<ul>${fullBooks
           .filter((b) => b.cat === sh.id)
-          .map((b) => `<li><a href="${escHtml(b.url)}">${escHtml(b.title)}</a> · $9.99</li>`)
+          .map((b) => `<li><a href="${escHtml(bookStoreLink(b))}">${escHtml(b.title)}</a> · ${escHtml(b.price)}</li>`)
           .join('')}</ul>
 </section>`,
       )
       .join('') +
     `
 <h2>More ways to read</h2>
-<p>Grow the Channel, Compounding Content, and The Twelve Cookies of Christmas are also published on Leanpub. The wider 3000 Studios Press catalog — 296 listed titles (264 on sale now) across fiction, mystery, cookbooks, and creator guides — is sold direct across Payhip, XinXii, Gumroad, Books2Read, Ko-fi, and itch.io.</p>`,
+<p>Grow the Channel, Compounding Content, and The Twelve Cookies of Christmas are also published on Leanpub. The 3000 Studios Press catalog — ${fullBooks.length} titles across fiction, mystery, cookbooks, and creator guides — is sold direct across Payhip, XinXii, Gumroad, Books2Read, Ko-fi, and itch.io.</p>`,
 );
 
 routeContent['/about'] = wrapMain(
@@ -495,7 +506,7 @@ routeContent['/about'] = wrapMain(
 <p>3000 Studios is an independent music production label and creator media brand founded by Jeremy Swain. Every release begins in the studio: original songwriting, cutting-edge AI production assistance, and meticulous human arrangement, vocal production, mixing, and mastering.</p>
 <p>The catalog is distributed globally across Spotify, Apple Music, YouTube, and all major platforms via DistroKid. Songs play as 1-minute previews right here, full tracks live on the streaming platforms, and the official videos play free via YouTube.</p>
 <p>Beyond music: Aeropocalypse, a ${bosses.length}-boss arcade combat game; a growing apps lab; books from 3000 Studios Press; the Follow and Subscribe podcast; and a live broadcast stage. One studio, every medium.</p>
-<p>The catalog today: ${songs.length} released tracks, ${podEpisodes.length} podcast episodes, ${storeBooks.length} books in the studio store, and ${articles.length} published blog articles.</p>`,
+<p>The catalog today: ${songs.length} released tracks, ${podEpisodes.length} podcast episodes, ${fullBooks.length} books in the 3000 Studios Press catalogue, and ${articles.length} published blog articles.</p>`,
 );
 
 routeContent['/contact'] = wrapMain(
@@ -825,7 +836,7 @@ const llmsTxt = `# 3000 Studios VIP
 - [Video Vault](${ORIGIN}/video): Official music videos and Aeropocalypse cinematics.
 - [Live Stage](${ORIGIN}/live): Watch 3000 Studios live broadcasts.
 - [Podcast](${ORIGIN}/podcast): The 3000 Studios Podcast — every episode.
-- [Books](${ORIGIN}/books): Books by Jeremy Swain from 3000 Studios Press — 296 listed titles (264 on sale now) across Payhip, XinXii, Gumroad, Books2Read, Ko-fi, and itch.io.
+- [Books](${ORIGIN}/books): Books by Jeremy Swain from 3000 Studios Press — ${fullBooks.length} titles across Payhip, XinXii, Gumroad, Books2Read, Ko-fi, and itch.io.
 - [Beat Packs](${ORIGIN}/beats): License 3000 Studios instrumentals and bundles.
 - [AEROPOCALYPSE: ONLINE](${ORIGIN}/aeropocalypse): AEROPOCALYPSE: ONLINE — the arcade flight combat game with 25 stages and ${bosses.length} bosses.
 - [Shop](${ORIGIN}/shop): Merch, singles, and studio services.

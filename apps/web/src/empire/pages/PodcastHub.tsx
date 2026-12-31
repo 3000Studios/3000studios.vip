@@ -75,9 +75,11 @@ export function PodcastHub() {
                     ))}
                   </div>
                   <div className="ep-ctas">
-                    <button type="button" className="em-btn" onClick={() => setWatching(true)}>
-                      <Play size={16} weight="fill" /> Play episode {LATEST.n}
-                    </button>
+                    {LATEST.youtubeId && (
+                      <button type="button" className="em-btn" onClick={() => setWatching(true)}>
+                        <Play size={16} weight="fill" /> Play episode {LATEST.n}
+                      </button>
+                    )}
                     {LATEST.spotifyUrl && <Ext href={LATEST.spotifyUrl}>Listen on Spotify</Ext>}
                   </div>
                 </>
@@ -96,9 +98,11 @@ export function PodcastHub() {
                     <span className="ds">{ep.description}</span>
                   </span>
                   <span className="act">
-                    <a href={podcastWatchUrl(ep)} target="_blank" rel="noopener noreferrer">
-                      Watch
-                    </a>
+                    {ep.youtubeId && (
+                      <a href={podcastWatchUrl(ep)} target="_blank" rel="noopener noreferrer">
+                        Watch
+                      </a>
+                    )}
                     <a href={ep.spotifyUrl || PODCAST_SHOW.spotifyShow} target="_blank" rel="noopener noreferrer">
                       Listen
                     </a>

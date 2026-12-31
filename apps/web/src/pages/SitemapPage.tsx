@@ -1,4 +1,7 @@
 import { Link } from 'react-router-dom';
+import { PODCAST_EPISODES } from '../data/podcastEpisodes';
+import { BEAT_ITEMS } from '../data/beats';
+import { VAULT_SONG_COUNT } from '../data/vaultSongs';
 import { PublicLayoutV2 } from '../v2/PublicLayoutV2';
 import { Reveal } from '../v2/Reveal';
 import { AERO_PLAY_URL } from '../empire/links';
@@ -12,10 +15,10 @@ const PAGE_GROUPS: { heading: string; pages: { to: string; label: string; extern
   {
     heading: 'Listen',
     pages: [
-      { to: '/music', label: 'Music Vault — 52 DistroKid releases, 1:00 previews' },
-      { to: '/podcast', label: 'Podcast — 26 episodes' },
+      { to: '/music', label: `Music Vault — ${VAULT_SONG_COUNT} released songs, 1:00 previews` },
+      { to: '/podcast', label: `Podcast — ${PODCAST_EPISODES.length} episodes` },
       { to: '/live', label: 'Live Command — broadcast deck' },
-      { to: '/beats', label: 'Beat Packs — 14 singles + bundle' },
+      { to: '/beats', label: `Beat Packs — ${BEAT_ITEMS.length} instrumentals + bundle` },
     ],
   },
   {
