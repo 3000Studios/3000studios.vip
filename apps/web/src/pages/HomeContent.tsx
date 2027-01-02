@@ -14,7 +14,7 @@ import '../styles/landing.css';
 import '../styles/effects.css';
 import '../styles/dj-system.css';
 
-const INTRO_VIDEO = '/media/cinema/loops/home.mp4';
+const INTRO_VIDEO = '/media/cinema/loops/home.mp4?v=20270102';
 const networkSites = [
   { name: '3000 Studios VIP', url: 'https://3000studios.vip', tag: 'Main Launch' },
   { name: 'Music Catalog', url: '/music', tag: 'Tracks' },
