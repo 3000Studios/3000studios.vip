@@ -129,7 +129,7 @@ export function BookTornado({ books, title, lead }: { books: FullBook[]; title?:
     };
   }, [bands, small]);
 
-  const height = (bands.length - 1) * (small ? 62 : 74) + (small ? 150 : 190);
+  const height = (bands.length - 1) * (small ? 62 : 74) + (small ? 210 : 250);
 
   return (
     <section className="cx-tornado" aria-label={title ?? 'Book tornado'}>
