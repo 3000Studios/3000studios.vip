@@ -38,7 +38,7 @@ export function AboutEmpire() {
             different
           </>
         }
-        lead="Independent music production, cinematic video, games and creator media, from Acworth, Georgia to every screen on earth."
+        lead="Independent music production, cinematic video, games and creator media, to every screen on earth."
         orb="rgba(242,200,103,.42)"
       >
         <div className="ep-stats">
@@ -51,8 +51,8 @@ export function AboutEmpire() {
       <section className="ep-sec" style={{ paddingTop: 0 }}>
         <div className="em-wrap ep-grid ep-g2" style={{ alignItems: 'start' }}>
           <div className="ep-glass ep-gilt ep-card" style={{ padding: 30 }}>
-            <span className="em-kicker">The founder</span>
-            <h3 style={{ fontSize: 40 }}>Jeremy Swain</h3>
+            <span className="em-kicker">The studio</span>
+            <h3 style={{ fontSize: 40 }}>3000 Studios</h3>
             <p>
               Founded 3000 Studios as an independent label and creator media brand. Every release begins in the studio:
               original songwriting, AI production assistance, then human arrangement, vocals, mixing and mastering.

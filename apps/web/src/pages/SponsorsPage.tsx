@@ -2,7 +2,7 @@ import { PublicLayoutV2, LiveLine } from '../v2/PublicLayoutV2';
 import { Reveal, RevealGroup, RevealItem } from '../v2/Reveal';
 import '../styles/commerce.css';
 
-const OWNER_EMAIL = 'mr.jwswain@gmail.com';
+const OWNER_EMAIL = 'team@3000studios.vip';
 
 /**
  * /sponsors — Partner with the studio, mockup section 13.

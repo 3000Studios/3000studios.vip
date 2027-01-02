@@ -339,7 +339,7 @@ export function FloatingLibraryPage() {
         )}
 
         <footer className="fl-foot">
-          <p>© 3000 Studios. Books by Jeremy William Swain, published by Jeremy Swain under the 3000 Studios Press imprint.</p>
+          <p>© 3000 Studios. Books by Jeremy Swain, published under the 3000 Studios Press imprint.</p>
         </footer>
       </div>
     </PublicLayoutV2>

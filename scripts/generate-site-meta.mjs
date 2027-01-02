@@ -148,17 +148,17 @@ const HAND = {
   '/': {
     title: '3000 Studios VIP — Games, Books, Music & Creative Technology',
     description:
-      '3000 Studios from Acworth, Georgia: AEROPOCALYPSE: ONLINE, free on Google Play, plus original music, books, the Follow and Subscribe podcast, and merch.',
+      '3000 Studios: AEROPOCALYPSE: ONLINE, free on Google Play, plus original music, books, the Follow and Subscribe podcast, and merch.',
   },
   '/about': {
     title: brand('About'),
     description:
-      '3000 Studios is an independent, AI-driven music and media studio in Acworth, Georgia — original music, cinematic video, games, and live broadcasts.',
+      '3000 Studios is an independent, AI-driven music and media studio — original music, cinematic video, games, and live broadcasts.',
   },
   '/contact': {
     title: brand('Contact'),
     description:
-      'Book 3000 Studios — sync licenses, music features, live stream bookings, brand sponsorships, and press. Reach Jeremy Swain directly.',
+      'Book 3000 Studios — sync licenses, music features, live stream bookings, brand sponsorships, and press. Reach the studio directly.',
   },
   '/terms': {
     title: brand('Terms Of Use'),
@@ -445,7 +445,7 @@ const routeContent = {};
 
 routeContent['/'] = wrapMain(
   `<h1>3000 Studios VIP — Games, Books, Music &amp; Creative Technology</h1>
-<p>3000 Studios is an independent music and media studio in Acworth, Georgia, run by Jeremy Swain — original music, cinematic video, the Follow and Subscribe podcast, books from 3000 Studios Press, and the game AEROPOCALYPSE: ONLINE. New singles weekly, on all platforms.</p>
+<p>3000 Studios is an independent music and media studio — original music, cinematic video, the Follow and Subscribe podcast, books from 3000 Studios Press, and the game AEROPOCALYPSE: ONLINE. New singles weekly, on all platforms.</p>
 <h2>Music Vault</h2>
 <p>${songs.length} published songs. Every track previews free for one minute on this site; full songs stream on Apple Music, Spotify, and every major platform. <a href="/music">Browse the Music Vault</a>.</p>
 <h2>Follow and Subscribe — The 3000 Studios Podcast</h2>
@@ -462,7 +462,7 @@ routeContent['/'] = wrapMain(
 
 routeContent['/podcast'] = wrapMain(
   `<h1>Follow and Subscribe — The 3000 Studios Podcast</h1>
-<p>Follow and Subscribe is the 3000 Studios podcast, hosted by Follow and Subscribe. Every episode opens with the day and the weather in Acworth, Georgia, takes on the biggest story going, talks tech, features a 3000 Studios song, and takes a surprise call — then signs off the same way every time: stay mentally happy, and mentally healthy. Watch free on YouTube or listen on Spotify.</p>
+<p>Follow and Subscribe is the 3000 Studios podcast, hosted by Follow and Subscribe. Every episode opens with the day and the weather, takes on the biggest story going, talks tech, features a 3000 Studios song, and takes a surprise call — then signs off the same way every time: stay mentally happy, and mentally healthy. Watch free on YouTube or listen on Spotify.</p>
 <p>Show pages: <a href="https://www.youtube.com/@3000Studio">YouTube — @3000Studio</a> · <a href="https://open.spotify.com/show/033SHVotmOb7vSOUOOcmFI">Spotify — 3000 Studios Podcast</a> · <a href="https://3000studios.substack.com">Substack — 3000 Studios</a></p>` +
     podEpisodes
       .map(
@@ -501,9 +501,9 @@ routeContent['/books'] = wrapMain(
 
 routeContent['/about'] = wrapMain(
   `<h1>About 3000 Studios</h1>
-<p>Independent AI-driven music production, cinematic video, games, and creator media — from Acworth, Georgia to every screen on earth.</p>
+<p>Independent AI-driven music production, cinematic video, games, and creator media — to every screen on earth.</p>
 <h2>Built Different</h2>
-<p>3000 Studios is an independent music production label and creator media brand founded by Jeremy Swain. Every release begins in the studio: original songwriting, cutting-edge AI production assistance, and meticulous human arrangement, vocal production, mixing, and mastering.</p>
+<p>3000 Studios is an independent music production label and creator media brand founded by 3000 Studios. Every release begins in the studio: original songwriting, cutting-edge AI production assistance, and meticulous human arrangement, vocal production, mixing, and mastering.</p>
 <p>The catalog is distributed globally across Spotify, Apple Music, YouTube, and all major platforms via DistroKid. Songs play as 1-minute previews right here, full tracks live on the streaming platforms, and the official videos play free via YouTube.</p>
 <p>Beyond music: Aeropocalypse, a ${bosses.length}-boss arcade combat game; a growing apps lab; books from 3000 Studios Press; the Follow and Subscribe podcast; and a live broadcast stage. One studio, every medium.</p>
 <p>The catalog today: ${songs.length} released tracks, ${podEpisodes.length} podcast episodes, ${fullBooks.length} books in the 3000 Studios Press catalogue, and ${articles.length} published blog articles.</p>`,
@@ -511,10 +511,10 @@ routeContent['/about'] = wrapMain(
 
 routeContent['/contact'] = wrapMain(
   `<h1>Book the Studio — Contact 3000 Studios</h1>
-<p>Sync licenses, music features, live stream bookings, brand sponsorships, and press — reach Jeremy Swain directly.</p>
-<p>3000 Studios is an independent music and media label run by Jeremy Swain out of Acworth, Georgia. Every message from the contact page lands in the studio inbox — pick the route that fits and include your timeline so the reply can be specific.</p>
+<p>Sync licenses, music features, live stream bookings, brand sponsorships, and press — reach the studio directly.</p>
+<p>3000 Studios is an independent music and media label. Every message from the contact page lands in the studio inbox — pick the route that fits and include your timeline so the reply can be specific.</p>
 <h2>Booking, sync &amp; press</h2>
-<p>Email <a href="mailto:mr.jwswain@gmail.com">mr.jwswain@gmail.com</a> directly, or use the contact form on this page. For team and VIP list matters, write to <a href="mailto:Team@3000studios.vip">Team@3000studios.vip</a>. For help with a purchase, a VIP Pass or the Aeropocalypse game, write to <a href="mailto:support@3000studios.vip">support@3000studios.vip</a>.</p>
+<p>Email <a href="mailto:team@3000studios.vip">team@3000studios.vip</a> directly, or use the contact form on this page. For team and VIP list matters, write to <a href="mailto:Team@3000studios.vip">Team@3000studios.vip</a>. For help with a purchase, a VIP Pass or the Aeropocalypse game, write to <a href="mailto:support@3000studios.vip">support@3000studios.vip</a>.</p>
 <h2>What to include in a request</h2>
 <p>The fastest replies go to messages that answer the obvious questions up front. For a <strong>sync license</strong>, name the song, the project (film, ad, game, podcast or social video), where it will be shown, how long the cue runs and your release date. For a <strong>feature or collaboration</strong>, link your own work and say whether you want a verse, a hook, production or a remix. For a <strong>live booking</strong>, give the date, the time zone, the format (studio session, listening party or game stream) and whether the stream is public. For <strong>press</strong>, name the outlet, the angle and your deadline.</p>
 <h2>Licensing at a glance</h2>
@@ -651,7 +651,7 @@ ${songs
 
 routeContent['/apps'] = wrapMain(
   `<h1>Apps — 3000 Studios VIP</h1>
-<p>Apps and interactive projects from 3000 Studios: production audio tools, the Aeropocalypse game engine, and the studio's own web platform — designed, built, and maintained in-house in Acworth, Georgia.</p>` +
+<p>Apps and interactive projects from 3000 Studios: production audio tools, the Aeropocalypse game engine, and the studio's own web platform — designed, built, and maintained in-house.</p>` +
     studioApps
       .map(
         (a) => `
@@ -719,7 +719,7 @@ routeContent['/community'] = wrapMain(
 
 routeContent['/live'] = wrapMain(
   `<h1>Live Command — 3000 Studios VIP</h1>
-<p>Watch 3000 Studios live — broadcast deck, schedule, and chat. The live stage carries studio sessions, new-single drop parties, Aeropocalypse gameplay, and podcast recordings, streamed directly from the studio in Acworth, Georgia.</p>
+<p>Watch 3000 Studios live — broadcast deck, schedule, and chat. The live stage carries studio sessions, new-single drop parties, Aeropocalypse gameplay, and podcast recordings, streamed directly from the studio.</p>
 <h2>Weekly schedule</h2>
 <ul>
 ${liveSchedule.map((s) => `<li><strong>${escHtml(s.title)}</strong> — ${escHtml(s.when)}. ${escHtml(s.note)}</li>`).join('\n')}
@@ -822,8 +822,7 @@ const sitemapXml =
 
 const llmsTxt = `# 3000 Studios VIP
 
-> 3000 Studios is an independent, AI-driven music and media studio based in
-> Acworth, Georgia, run by Jeremy Swain. The studio releases original music
+> 3000 Studios is an independent, AI-driven music and media studio. The studio releases original music
 > (new singles weekly, streaming on every platform), produces cinematic music
 > videos, broadcasts live shows, and develops AEROPOCALYPSE: ONLINE, an
 > arcade flight combat game. Every song previews free for one minute
@@ -853,7 +852,7 @@ const llmsTxt = `# 3000 Studios VIP
 
 ## Contact
 
-- Email: mr.jwswain@gmail.com
+- Email: team@3000studios.vip
 - YouTube: https://www.youtube.com/@3000Studio
 - Spotify: https://open.spotify.com/artist/6VVHgvCMlHO6Ah7dkAIlik
 `;

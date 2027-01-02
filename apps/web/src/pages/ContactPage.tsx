@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { EnvelopeSimple } from '@phosphor-icons/react';
 import { PublicLayoutV2 } from '../v2/PublicLayoutV2';
 
-const OWNER_EMAIL = 'mr.jwswain@gmail.com';
+const OWNER_EMAIL = 'team@3000studios.vip';
 
 export function ContactPage() {
   const [name, setName] = useState('');
@@ -55,7 +55,7 @@ export function ContactPage() {
           </h1>
           <p>
             Sync licenses, music features, live stream bookings, brand
-            sponsorships, and press — reach Jeremy Swain directly.
+            sponsorships, and press — reach the studio directly.
           </p>
         </section>
 
@@ -141,8 +141,7 @@ export function ContactPage() {
               MORE WAYS TO REACH THE STUDIO
             </h2>
             <p style={{ color: 'var(--nn-muted)', margin: 0, lineHeight: 1.6 }}>
-              3000 Studios is an independent music and media label run by Jeremy Swain out of
-              Acworth, Georgia. Every message from this page lands in the studio inbox — pick the
+              3000 Studios is an independent music and media label. Every message from this page lands in the studio inbox — pick the
               route that fits and include your timeline so the reply can be specific.
             </p>
             <div className="nn-glass" style={{ padding: '18px 22px' }}>

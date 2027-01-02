@@ -313,7 +313,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     summary:
       'An honest look at how a one-person studio uses AI agents for code, AI tools for music ideas and artwork, and human review at every step that ships.',
     leadParagraph:
-      '3000 Studios is run by one person, Jeremy Swain, yet it ships a music catalogue, a podcast, a shelf of books, a mobile game and a set of websites. AI is a big part of how that is possible. This is an honest look at where AI helps, where it does not, and the rules that keep the work good.',
+      '3000 Studios is run by one person, yet it ships a music catalogue, a podcast, a shelf of books, a mobile game and a set of websites. AI is a big part of how that is possible. This is an honest look at where AI helps, where it does not, and the rules that keep the work good.',
     sections: [
       {
         heading: 'AI agents for code, with every change reviewed',

@@ -1,7 +1,7 @@
 import { PublicLayoutV2, LiveLine } from '../v2/PublicLayoutV2';
 import { Reveal } from '../v2/Reveal';
 
-const OWNER_EMAIL = 'mr.jwswain@gmail.com';
+const OWNER_EMAIL = 'team@3000studios.vip';
 
 /**
  * CANONICAL PRIVACY TEXT — this page and public/privacy.html carry the
@@ -11,7 +11,7 @@ const OWNER_EMAIL = 'mr.jwswain@gmail.com';
 const sections: { heading: string; body: string }[] = [
   {
     heading: 'Who We Are',
-    body: '3000studios.vip is the official site of 3000 Studios, an independent music and media label operated by Jeremy Swain. Contact: mr.jwswain@gmail.com.',
+    body: '3000studios.vip is the official site of 3000 Studios, an independent music and media label. Contact: team@3000studios.vip.',
   },
   {
     heading: 'Information We Collect',
@@ -43,7 +43,7 @@ const sections: { heading: string; body: string }[] = [
   },
   {
     heading: 'Your Rights',
-    body: 'Depending on where you live, you may have the right to access, correct, or delete personal information we hold about you. Email mr.jwswain@gmail.com to exercise these rights. You can disconnect TikTok access any time in your TikTok app settings. California / GDPR-style requests go to the same email.',
+    body: 'Depending on where you live, you may have the right to access, correct, or delete personal information we hold about you. Email team@3000studios.vip to exercise these rights. You can disconnect TikTok access any time in your TikTok app settings. California / GDPR-style requests go to the same email.',
   },
   {
     heading: 'Children',
@@ -71,7 +71,6 @@ export function PrivacyPolicyPage() {
           <Reveal delay={0.16}>
             <p className="v2-lede" style={{ marginTop: 12, fontSize: 14 }}>
               Effective date: November 7, 2026 · Operator: 3000 Studios
-              (Jeremy Swain)
             </p>
           </Reveal>
 
