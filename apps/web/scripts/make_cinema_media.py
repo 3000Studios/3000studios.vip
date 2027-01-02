@@ -69,9 +69,16 @@ CLEAN_SONGS = [
     "outkast-3000-studios-style", "waynes-world-laid-back-weezy-mix",
 ]
 SONGS = [MEDIA / "covers" / f"{s}.jpg" for s in CLEAN_SONGS if (MEDIA / "covers" / f"{s}.jpg").exists()]
-LOGO = MEDIA / "official-3000-studios-profile.png"
-PODCAST_ART = MEDIA / "3000 sTUDIOS PODCAST.jpg"
+# Face-free brand art only (owner, 2027-01-02: no shot of his face anywhere in
+# the opener). The emblem is the 3K Studios chrome mark, the podcast card is
+# the gold-and-emerald podcast crest.
+LOGO = MEDIA / "brand" / "3000-studios-emblem.png"
+PODCAST_ART = MEDIA / "brand" / "podcast-emblem.jpg"
 AERO_TRAILER = MEDIA / "aeropocalypse" / "trailer-v3b.mp4"
+AERO_SRC = WEB / "media-src" / "aeropocalypse"
+AERO_CINEMATIC = AERO_SRC / "cinematic-3000.mp4"   # 3000 STUDIOS warp + game logo
+AERO_SPLASH = AERO_SRC / "opener-splash.mp4"       # game emblem burst
+AERO_BOSSES = AERO_SRC / "trailer-web.mp4"         # boss battles, fire stage
 THEME = MEDIA / "previews" / "3000-studios-podcast-theme-song-preview.mp4"
 SHOP = {k: MEDIA / "shop" / f"hero-{k}.mp4" for k in ("apparel", "music", "services")}
 
@@ -88,12 +95,7 @@ def load_cover(p: Path, w: int) -> Image.Image:
 
 
 def round_logo(size: int) -> Image.Image:
-    im = Image.open(LOGO).convert("RGB").resize((size, size), Image.LANCZOS)
-    mask = Image.new("L", (size, size), 0)
-    ImageDraw.Draw(mask).ellipse((2, 2, size - 2, size - 2), fill=255)
-    out = im.convert("RGBA")
-    out.putalpha(mask)
-    return out
+    return Image.open(LOGO).convert("RGBA").resize((size, size), Image.LANCZOS)
 
 
 # ---------------------------------------------------------------- text
@@ -411,31 +413,42 @@ def scene_podcast(W: int, H: int, with_title: bool = True):
     portrait = H > W
     art = Image.open(PODCAST_ART).convert("RGB")
     vig = vignette(W, H)
-    title = text_layer(W, H, [("THE 3000 STUDIOS PODCAST", int(W * (0.055 if not portrait else 0.075)), "Black", None),
+    scale = max(W / art.width, H / art.height) * 1.15
+    bg = art.resize((int(art.width * scale), int(art.height * scale)), Image.BILINEAR).filter(ImageFilter.GaussianBlur(28))
+    bg = Image.eval(bg, lambda v: int(v * 0.42))
+    card0 = int(min(W * 0.78, H * 0.56) if portrait else H * (0.56 if with_title else 0.72))
+    cy = int(H * (0.36 if with_title else 0.46))
+    title = text_layer(W, H, [("THE 3000 STUDIOS PODCAST", int(W * (0.055 if not portrait else 0.062)), "Black", None),
                               ("FOLLOW AND SUBSCRIBE  ·  EVERY EPISODE", int(W * (0.018 if not portrait else 0.03)), "Bold", (240, 240, 255))],
-                       0.72, glow=CYAN) if with_title else None
+                       0.70 if not portrait else 0.66, glow=CYAN) if with_title else None
 
     def fn(t: float, k: float) -> Image.Image:
-        z = 1.0 + 0.12 * k
-        scale = max(W / art.width, H / art.height) * z
-        a = art.resize((int(art.width * scale), int(art.height * scale)), Image.BILINEAR)
-        ox = (a.width - W) / 2 + math.sin(t * 0.5) * 20
-        oy = (a.height - H) / 2
-        im = a.crop((int(ox), int(oy), int(ox) + W, int(oy) + H)).convert("RGBA")
+        ox = (bg.width - W) / 2 + math.sin(t * 0.5) * 24
+        oy = (bg.height - H) / 2 + math.cos(t * 0.4) * 14
+        im = bg.crop((int(ox), int(oy), int(ox) + W, int(oy) + H)).convert("RGBA")
+        cs = int(card0 * (0.9 + 0.1 * ease_out(t / 1.4) + 0.04 * k))
+        card = art.resize((cs, cs), Image.LANCZOS).convert("RGBA")
+        m = Image.new("L", (cs, cs), 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, cs, cs), radius=cs // 14, fill=255)
+        card.putalpha(m.point(lambda v: int(v * ease(t / 0.7))))
+        glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        gd = ImageDraw.Draw(glow)
+        x0, y0 = W // 2 - cs // 2, cy - cs // 2
+        gd.rounded_rectangle((x0 - 8, y0 - 8, x0 + cs + 8, y0 + cs + 8), radius=cs // 12, outline=(80, 255, 160, 200), width=6)
+        im = Image.alpha_composite(im, glow.filter(ImageFilter.GaussianBlur(16)))
+        im.alpha_composite(card, (x0, y0))
         wave = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(wave)
-        mid = H * (0.9 if with_title else 0.82)
+        mid = H * (0.9 if with_title else 0.88)
         pts = []
         for x in range(0, W + 8, 8):
             y = mid + math.sin(x * 0.03 + t * 7) * 18 * abs(math.sin(x * 0.006 + t * 1.4)) + math.sin(x * 0.11 - t * 9) * 5
             pts.append((x, y))
-        d.line(pts, fill=CYAN + (230,), width=3)
+        d.line(pts, fill=(80, 255, 160, 230), width=3)
         im = Image.alpha_composite(im, wave.filter(ImageFilter.GaussianBlur(6)))
         im = Image.alpha_composite(im, wave)
         if title is not None:
-            dim = Image.new("RGBA", (W, H), (0, 0, 0, 70))
-            im = Image.alpha_composite(im, dim)
-            al = ease((t - 0.3) / 0.8)
+            al = ease((t - 0.4) / 0.8)
             lt = title.copy()
             lt.putalpha(title.getchannel("A").point(lambda v: int(v * al)))
             im = Image.alpha_composite(im, lt)
@@ -488,14 +501,17 @@ def scene_code(W: int, H: int, accent=CYAN, label: str = "apps"):
 
 
 # ---------------------------------------------------------------- video segments
-def aero_segment(path: Path, W: int, H: int, start: float, dur: float, title: bool, fill: bool = False) -> None:
+def aero_segment(path: Path, W: int, H: int, start: float, dur: float, title: bool, fill: bool = False,
+                 src: Path | None = None, center: bool = False) -> None:
     portrait = H > W
+    src = src or AERO_TRAILER
     if portrait or fill:
         vf = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1[v]"
     else:
+        xpos = "(W-w)/2" if center else "(W-w)*0.62"
         vf = (f"[0:v]split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=24:4,eq=brightness=-0.18[bg];"
-              f"[b]scale=-2:{H}[fg];[bg][fg]overlay=(W-w)*0.62:0,fps={FPS},setsar=1[v]")
-    inputs = ["-ss", str(start), "-t", str(dur), "-i", str(AERO_TRAILER)]
+              f"[b]scale=-2:{H}[fg];[bg][fg]overlay={xpos}:0,fps={FPS},setsar=1[v]")
+    inputs = ["-ss", str(start), "-t", str(dur), "-i", str(src)]
     if title:
         lay = text_layer(W, H, [("AEROPOCALYPSE:", int(W * (0.06 if not portrait else 0.1)), "Black", None),
                                 ("ONLINE", int(W * (0.06 if not portrait else 0.1)), "Black", None),
@@ -519,7 +535,12 @@ def shop_segment(path: Path, W: int, H: int, dur_each: float) -> None:
     parts = []
     for i, k in enumerate(("apparel", "music", "services")):
         ins += ["-t", str(dur_each), "-i", str(SHOP[k])]
-        parts.append(f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1,format=yuv420p[s{i}]")
+        if H > W:
+            # phones: keep the whole wide shot (its titles sit edge to edge) over a blurred fill
+            parts.append(f"[{i}:v]split[a{i}][b{i}];[a{i}]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=20:3,eq=brightness=-0.2[bg{i}];"
+                         f"[b{i}]scale={W}:-2[fg{i}];[bg{i}][fg{i}]overlay=0:(H-h)/2,fps={FPS},setsar=1,format=yuv420p[s{i}]")
+        else:
+            parts.append(f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1,format=yuv420p[s{i}]")
     xf = 0.5
     graph = ";".join(parts) + f";[s0][s1]xfade=transition=slideleft:duration={xf}:offset={dur_each - xf}[x1];" \
         f"[x1][s2]xfade=transition=slideleft:duration={xf}:offset={2 * dur_each - 2 * xf}[v]"
@@ -543,17 +564,23 @@ def build_film(W: int, H: int, out: Path, tmp: Path, crf: int) -> None:
         render(p, W, H, dur, fn)
         return p
 
-    s1 = gen("01-emblem", 6.0, scene_emblem(W, H))
+    # Face-free cut (owner, 2027-01-02): game cinematics and gameplay lead,
+    # then books, music, podcast crest, shop, and the 3K emblem finale.
+    s0 = tmp / f"{tag}-00-cinematic.mp4"
+    aero_segment(s0, W, H, 0.0, 5.0, False, src=AERO_CINEMATIC, center=True)
+    s1 = gen("01-emblem", 5.0, scene_emblem(W, H))
+    s2a = tmp / f"{tag}-02a-splash.mp4"
+    aero_segment(s2a, W, H, 0.2, 3.8, False, src=AERO_SPLASH, center=True)
     s2 = tmp / f"{tag}-02-aero.mp4"
-    aero_segment(s2, W, H, 6.0, 12.0, True)
-    s3 = gen("03-books", 10.6, scene_books(W, H))
-    s4 = gen("04-music", 10.0, scene_music(W, H))
-    s5 = gen("05-podcast", 7.0, scene_podcast(W, H))
+    aero_segment(s2, W, H, 6.0, 11.5, True, src=AERO_BOSSES)
+    s3 = gen("03-books", 9.0, scene_books(W, H))
+    s4 = gen("04-music", 9.0, scene_music(W, H))
+    s5 = gen("05-podcast", 5.0, scene_podcast(W, H))
     s6 = tmp / f"{tag}-06-shop.mp4"
-    shop_segment(s6, W, H, 3.35)
-    s7 = gen("07-finale", 9.0, scene_emblem(W, H, final=True))
-    clips = [s1, s2, s3, s4, s5, s6, s7]
-    trans = ["fadeblack", "circleopen", "slideup", "radial", "smoothleft", "fadewhite"]
+    shop_segment(s6, W, H, 3.2)
+    s7 = gen("07-finale", 8.5, scene_emblem(W, H, final=True))
+    clips = [s0, s1, s2a, s2, s3, s4, s5, s6, s7]
+    trans = ["fadewhite", "circleclose", "zoomin", "circleopen", "slideup", "radial", "smoothleft", "fadewhite"]
     durs = [probe_dur(c) for c in clips]
     ins: list[str] = []
     for c in clips:
@@ -662,7 +689,8 @@ def build_thumbs() -> None:
 
 
 def main() -> None:
-    if not BOOKS or not SONGS or not LOGO.exists() or not AERO_TRAILER.exists() or not THEME.exists():
+    if not BOOKS or not SONGS or not LOGO.exists() or not AERO_TRAILER.exists() or not THEME.exists() \
+            or not all(p.exists() for p in (AERO_CINEMATIC, AERO_SPLASH, AERO_BOSSES, PODCAST_ART)):
         raise SystemExit("missing source media in apps/web/public")
     OUT.mkdir(parents=True, exist_ok=True)
     only = set(sys.argv[1:])
@@ -672,12 +700,22 @@ def main() -> None:
             build_thumbs()
         if not only or "loops" in only:
             build_loops(tmp)
+        if "faceloops" in only:
+            LOOPS.mkdir(parents=True, exist_ok=True)
+            loop_from_frames("podcast", scene_podcast(854, 480, with_title=False))
+            loop_from_frames("studio", scene_emblem(854, 480, final=False), dur=6.0)
         if "shrink" in only:
             for name in ("opening-film-16x9.mp4", "opening-film-9x16.mp4"):
                 src = tmp / name
                 shutil.copy(OUT / name, src)
                 shrink_film(src, OUT / name, "820k")
             home_hero_loop(OUT / "opening-film-16x9.mp4")
+        if "filmtall" in only:
+            tall_raw = tmp / "film-tall.mp4"
+            build_film(720, 1280, tall_raw, tmp, 20)
+            shrink_film(tall_raw, OUT / "opening-film-9x16.mp4", "820k")
+            run(["ffmpeg", "-v", "error", "-y", "-ss", "2.0", "-i", str(OUT / "opening-film-9x16.mp4"),
+                 "-frames:v", "1", "-q:v", "4", str(OUT / "opening-film-poster-9x16.jpg")])
         if not only or "film" in only:
             wide_raw, tall_raw = tmp / "film-wide.mp4", tmp / "film-tall.mp4"
             build_film(1280, 720, wide_raw, tmp, 20)

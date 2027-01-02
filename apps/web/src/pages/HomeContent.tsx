@@ -14,7 +14,7 @@ import '../styles/landing.css';
 import '../styles/effects.css';
 import '../styles/dj-system.css';
 
-const INTRO_VIDEO = '/media/spotify-signing.mp4';
+const INTRO_VIDEO = '/media/cinema/loops/home.mp4';
 const networkSites = [
   { name: '3000 Studios VIP', url: 'https://3000studios.vip', tag: 'Main Launch' },
   { name: 'Music Catalog', url: '/music', tag: 'Tracks' },
@@ -33,7 +33,7 @@ export function HomeContent() {
             loop
             playsInline
             preload="none"
-            poster="/media/official-3000-studios-profile.webp"
+            poster="/media/brand/3000-studios-emblem.webp"
           />
           <div className="carpetDepth" aria-hidden="true" />
           <ReducedMotionGate>

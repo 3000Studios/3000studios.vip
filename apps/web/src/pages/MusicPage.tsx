@@ -41,13 +41,13 @@ function SonicPoster({
     <article className="sp-poster">
       <div className="sp-poster-art">
         <img
-          src={song.cover || '/media/official-3000-studios-profile.webp'}
+          src={song.cover || '/media/brand/3000-studios-emblem.webp'}
           alt={`${song.title} cover art`}
           loading="lazy"
           decoding="async"
           onError={(e) => {
             (e.target as HTMLImageElement).src =
-              '/media/official-3000-studios-profile.webp';
+              '/media/brand/3000-studios-emblem.webp';
           }}
         />
         <span className="sp-poster-n">№ {String(index + 1).padStart(2, '0')}</span>

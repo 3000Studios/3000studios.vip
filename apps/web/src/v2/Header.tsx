@@ -82,7 +82,7 @@ function Logo() {
             <circle cx="20" cy="20" r="15.3" fill="none" stroke="#3ee8ff" strokeOpacity="0.7" strokeWidth="0.8" strokeDasharray="2 4" />
           </g>
           <g className="core">
-            <image href="/media/official-3000-studios-profile-96.webp" x="7.5" y="7.5" width="25" height="25" clipPath="url(#emCoreClip)" />
+            <image href="/media/brand/3000-studios-emblem-96.webp" x="7.5" y="7.5" width="25" height="25" clipPath="url(#emCoreClip)" />
           </g>
         </svg>
       </span>

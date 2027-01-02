@@ -58,7 +58,7 @@ Vars already in `apps/api/wrangler.toml`: OWNER_EMAIL, APP_ENV, ACCESS_REQUIRED,
 Place full tracks under `apps/web/public/media/` (or R2 CDN):
 
 - always-feel-like.mp3 (already present)
-- spotify-signing.mp4 (opener, already present)
+- cinema/opening-film-16x9.mp4 and cinema/opening-film-9x16.mp4 (face-free opener, built by apps/web/scripts/make_cinema_media.py)
 - Add the rest of the catalog listed in `src/data/music.ts`
 
 ## Secret admin entrance

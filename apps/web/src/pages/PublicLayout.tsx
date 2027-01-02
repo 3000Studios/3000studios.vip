@@ -260,7 +260,7 @@ export function PublicLayout({
         >
           <img loading="lazy" decoding="async"
             className="officialProfileLogo"
-            src="/media/official-3000-studios-profile.webp"
+            src="/media/brand/3000-studios-emblem.webp"
             alt="3000 Studios — official artist profile"
           />
           <span className="logoStack">
@@ -348,7 +348,7 @@ export function PublicLayout({
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 32, margin: '36px 0 32px' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-                <img loading="lazy" decoding="async" src="/media/official-3000-studios-profile.webp" alt="3000 Studios" style={{ width: 36, height: 36, borderRadius: '50%', border: '1px solid #ffd700' }} />
+                <img loading="lazy" decoding="async" src="/media/brand/3000-studios-emblem.webp" alt="3000 Studios" style={{ width: 36, height: 36, borderRadius: '50%', border: '1px solid #ffd700' }} />
                 <strong style={{ color: '#ffd700', fontSize: 18, fontFamily: 'Syne, sans-serif' }}>3000 STUDIOS</strong>
               </div>
               <p style={{ color: 'var(--vip-text-muted)', fontSize: 13, lineHeight: 1.6, margin: '0 0 16px' }}>

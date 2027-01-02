@@ -25,7 +25,7 @@ export function WallpaperPage() {
     <div className="vipSite vipSite-spiral wallpaperPage">
       <VideoLiveWallpaper
         className="wallpaperPageBg"
-        sources={[{ src: '/media/spotify-signing.mp4', poster: '/media/hero-lcp.webp', mimeType: 'video/mp4' }]}
+        sources={[{ src: '/media/cinema/loops/home.mp4', poster: '/media/brand/hero-emblem.webp', mimeType: 'video/mp4' }]}
       />
       <main className="vipMain wallpaperHero">
         <motion.div
