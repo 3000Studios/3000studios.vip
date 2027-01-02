@@ -488,10 +488,9 @@ def scene_code(W: int, H: int, accent=CYAN, label: str = "apps"):
 
 
 # ---------------------------------------------------------------- video segments
-def aero_segment(path: Path, W: int, H: int, start: float, dur: float, title: bool) -> None:
+def aero_segment(path: Path, W: int, H: int, start: float, dur: float, title: bool, fill: bool = False) -> None:
     portrait = H > W
-    vf_parts = []
-    if portrait:
+    if portrait or fill:
         vf = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1[v]"
     else:
         vf = (f"[0:v]split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=24:4,eq=brightness=-0.18[bg];"
@@ -591,18 +590,24 @@ def shrink_film(src: Path, out: Path, vbit: str) -> None:
     print(f"film {out.name}: {out.stat().st_size / 1e6:.1f} MB")
 
 
-def home_hero_loop(film: Path) -> None:
-    """12 s silent montage (game, books, music) for the home hero backdrop."""
+def home_hero_loop(_film: Path | None = None) -> None:
+    """12 s silent montage for the home hero: game, books, music, no titles
+    (the hero carries its own headline)."""
     out = LOOPS / "home.mp4"
-    cuts = [(7.0, 4.0), (19.5, 4.0), (30.0, 4.0)]
-    ins: list[str] = []
-    for st, du in cuts:
-        ins += ["-ss", str(st), "-t", str(du), "-i", str(film)]
-    g = ";".join(f"[{i}:v]fps=24,scale=1280:720,setsar=1,format=yuv420p[c{i}]" for i in range(3))
-    g += ";[c0][c1]xfade=transition=fade:duration=0.6:offset=3.4[x];[x][c2]xfade=transition=fade:duration=0.6:offset=6.8,format=yuv420p[v]"
-    run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", g, "-map", "[v]", "-an", "-c:v", "libx264",
-         "-preset", "slow", "-crf", "31", "-profile:v", "main", "-movflags", "+faststart", str(out)])
-    run(["ffmpeg", "-v", "error", "-y", "-ss", "1.0", "-i", str(out), "-frames:v", "1", "-q:v", "5", str(LOOPS / "home.jpg")])
+    W, H = 1280, 720
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        a = tmp / "a.mp4"
+        aero_segment(a, W, H, 22.0, 4.6, False, fill=True)
+        b = tmp / "b.mp4"
+        render(b, W, H, 4.6, scene_books(W, H, with_title=False, mode="columns"), crf=20)
+        c = tmp / "c.mp4"
+        render(c, W, H, 4.6, scene_music(W, H, with_title=False, mode="ring"), crf=20)
+        g = ";".join(f"[{i}:v]fps=24,scale={W}:{H},setsar=1,format=yuv420p[c{i}]" for i in range(3))
+        g += ";[c0][c1]xfade=transition=fade:duration=0.8:offset=3.8[x];[x][c2]xfade=transition=fade:duration=0.8:offset=7.6,format=yuv420p[v]"
+        run(["ffmpeg", "-v", "error", "-y", "-i", str(a), "-i", str(b), "-i", str(c), "-filter_complex", g, "-map", "[v]", "-an",
+             "-c:v", "libx264", "-preset", "slow", "-crf", "33", "-profile:v", "main", "-movflags", "+faststart", str(out)])
+    run(["ffmpeg", "-v", "error", "-y", "-ss", "5.5", "-i", str(out), "-frames:v", "1", "-q:v", "5", str(LOOPS / "home.jpg")])
     print(f"loop home: {out.stat().st_size / 1e3:.0f} KB")
 
 
@@ -628,7 +633,7 @@ def build_loops(tmp: Path) -> None:
     W, H = 854, 480
     # Aeropocalypse gameplay, landscape composite
     aero = tmp / "aero-loop-src.mp4"
-    aero_segment(aero, W, H, 20.0, 8.0, False)
+    aero_segment(aero, W, H, 20.0, 8.0, False, fill=True)
     finish_loop(aero, "aeropocalypse")
     loop_from_frames("books", scene_books(W, H, with_title=False, mode="columns"))
     loop_from_frames("library", scene_books(W, H, with_title=False, mode="float"))

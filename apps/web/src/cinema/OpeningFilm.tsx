@@ -1,5 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
 
 /** One-minute 3000 Studios opening film (Boss order, 2027-01-02).
@@ -159,7 +160,7 @@ export function OpeningFilm() {
 
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div
       className={`cx-film${leaving ? ' is-leaving' : ''}`}
       role="dialog"
@@ -209,6 +210,7 @@ export function OpeningFilm() {
       <div className="cx-film-bar" aria-hidden="true">
         <span style={{ transform: `scaleX(${progress})` }} />
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

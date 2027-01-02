@@ -166,6 +166,10 @@
   transition: transform 0.25s linear;
 }
 
+/* The cookie choice waits until the film is over, then shows as usual. */
+html.cx-film-on .consentBanner,
+html.cx-film-on .vu-opener { display: none !important; }
+
 /* ---------------------------------------------------------- emblem burger */
 .em-burger.cx-emblem {
   width: 54px;
@@ -326,7 +330,7 @@ html.em-music-on .em-burger.cx-emblem .cx-emblem-gear { animation-duration: 4s; 
   transition: opacity 0.6s var(--cx-ease), transform 0.9s var(--cx-ease), filter 0.6s;
   filter: saturate(1.1) brightness(0.85);
 }
-.cx-vcard .sx-scene { opacity: 0.35; transition: opacity 0.5s; }
+.cx-vcard .sx-scene { display: none; }
 .cx-vcard .sx-card-number,
 .cx-vcard .sx-card-type,
 .cx-vcard .sx-card-arrow { position: absolute; z-index: 3; }
