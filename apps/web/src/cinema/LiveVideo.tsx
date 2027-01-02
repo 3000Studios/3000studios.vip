@@ -61,6 +61,7 @@ export function LiveVideo({
   const ref = useRef<HTMLVideoElement>(null);
   const [src, setSrc] = useState<string | undefined>(undefined);
   const [ready, setReady] = useState(false);
+  const inViewRef = useRef(false);
 
   useEffect(() => {
     const v = ref.current;
@@ -73,6 +74,7 @@ export function LiveVideo({
     const io = new IntersectionObserver(
       (entries) => {
         inView = entries[0]?.isIntersecting ?? false;
+        inViewRef.current = inView;
         if (inView) setSrc(loopSrc(topic));
         sync();
       },
@@ -100,7 +102,9 @@ export function LiveVideo({
       tabIndex={-1}
       onCanPlay={(e) => {
         setReady(true);
-        void e.currentTarget.play().catch(() => undefined);
+        const v = e.currentTarget;
+        if (inViewRef.current && !document.hidden) void v.play().catch(() => undefined);
+        else v.pause();
       }}
     />
   );

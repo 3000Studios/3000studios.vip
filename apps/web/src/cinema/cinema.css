@@ -628,8 +628,9 @@ html.cx-scroll .em-reveal.em-from-right { transform: perspective(900px) translat
 
 /* ---------------------------------------------------------- reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .cx-film,
   .cx-goo { display: none !important; }
+  .cx-film,
+  .cx-film * { animation: none !important; transition: none !important; }
   .em-burger.cx-emblem *,
   .cx-tornado-glow,
   .cx-tornado-debris i,
