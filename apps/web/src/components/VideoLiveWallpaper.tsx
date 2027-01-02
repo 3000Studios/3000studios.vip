@@ -8,7 +8,7 @@ type VideoSource = {
 };
 
 const DEFAULT_SOURCES: VideoSource[] = [
-  { src: '/media/spotify-signing.mp4', poster: '/media/hero-lcp.webp', mimeType: 'video/mp4' },
+  { src: '/media/cinema/loops/home.mp4', poster: '/media/brand/hero-emblem.webp', mimeType: 'video/mp4' },
 ];
 
 const GRADIENT_OVERLAY =

@@ -20,7 +20,7 @@ import type { VaultSong } from '../data/vaultSongs';
  */
 
 const ADVANCE_MS = 5000;
-const COVER_FALLBACK = '/media/official-3000-studios-profile.png';
+const COVER_FALLBACK = '/media/brand/3000-studios-emblem.png';
 
 function usePerView(): number {
   const [perView, setPerView] = useState(1);

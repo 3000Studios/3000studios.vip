@@ -32,7 +32,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const WEB = join(ROOT, 'apps', 'web');
 const ORIGIN = 'https://3000studios.vip';
 const SITE = '3000 Studios VIP';
-const DEFAULT_OG_IMAGE = `${ORIGIN}/media/official-3000-studios-profile.png`;
+const DEFAULT_OG_IMAGE = `${ORIGIN}/media/brand/3000-studios-emblem-og.jpg`;
 
 const read = (p) => readFileSync(p, 'utf8');
 const normTitle = (s) =>

@@ -73,7 +73,7 @@ export function PodcastPage() {
           loop
           playsInline
           preload="none"
-          poster="/media/official-3000-studios-profile.webp"
+          poster="/media/brand/3000-studios-emblem.webp"
           aria-hidden="true"
         />
         <div className="pod-hero-shade" aria-hidden="true" />

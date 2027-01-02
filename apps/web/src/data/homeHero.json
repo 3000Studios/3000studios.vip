@@ -1,6 +1,6 @@
 {
-  "src": "/media/hero-lcp-480.webp",
-  "srcSet": "/media/hero-lcp-480.webp 400w, /media/hero-lcp.webp 720w",
+  "src": "/media/brand/hero-emblem-480.webp",
+  "srcSet": "/media/brand/hero-emblem-480.webp 400w, /media/brand/hero-emblem.webp 720w",
   "sizes": "100vw",
   "width": 720,
   "height": 720,

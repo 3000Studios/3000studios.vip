@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { CaretLeft, CaretRight, Pause, Play } from '@phosphor-icons/react';
 import type { PublishedSong } from '../data/publishedSongs';
 
-const FALLBACK_COVER = '/media/official-3000-studios-profile.webp';
+const FALLBACK_COVER = '/media/brand/3000-studios-emblem.webp';
 
 export interface InvertedUCarouselProps {
   songs: PublishedSong[];

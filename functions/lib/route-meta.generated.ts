@@ -769,7 +769,7 @@ export const SONG_ROUTES: Record<string, RouteMetaEntry> = {
   "im-feelin-it": {
     "title": "I'm Feelin' It — 3000 Studios VIP",
     "description": "Listen to \"I'm Feelin' It\" by 3000 Studios — official music, video, and streaming links.",
-    "image": "https://3000studios.vip/media/official-3000-studios-profile.png",
+    "image": "https://3000studios.vip/media/brand/3000-studios-emblem-og.jpg",
     "type": "music.song",
     "song": {
       "title": "I'm Feelin' It",

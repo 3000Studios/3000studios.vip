@@ -29,7 +29,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     ],
     actionLabel: 'Play Aeropocalypse',
     actionUrl: '/aeropocalypse',
-    image: '/media/official-3000-studios-profile.png',
+    image: '/media/brand/3000-studios-emblem.png',
   },
   {
     id: 'amped-ear-dsp-system',
@@ -46,7 +46,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     ],
     actionLabel: 'Explore Apps',
     actionUrl: '/apps',
-    image: '/media/official-3000-studios-profile.png',
+    image: '/media/brand/3000-studios-emblem.png',
   },
   {
     id: '3000studios-vip-platform',
@@ -63,6 +63,6 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     ],
     actionLabel: 'View Music Catalog',
     actionUrl: '/music',
-    image: '/media/official-3000-studios-profile.png',
+    image: '/media/brand/3000-studios-emblem.png',
   },
 ];

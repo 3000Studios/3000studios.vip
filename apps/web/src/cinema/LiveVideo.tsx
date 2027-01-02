@@ -18,8 +18,8 @@ export type LoopTopic =
   | 'beats'
   | 'home';
 
-export const loopSrc = (t: LoopTopic) => `/media/cinema/loops/${t}.mp4`;
-export const loopPoster = (t: LoopTopic) => `/media/cinema/loops/${t}.jpg`;
+export const loopSrc = (t: LoopTopic) => `/media/cinema/loops/${t}.mp4?v=20270102`;
+export const loopPoster = (t: LoopTopic) => `/media/cinema/loops/${t}.jpg?v=20270102`;
 
 /** Page → loop used for that page's hero backdrop. */
 export function topicForPath(pathname: string): LoopTopic | null {

@@ -16,10 +16,10 @@ const LEGACY_OPENER_KEY = '3000_opener_seen_v1';
 export const FILM_EVENT = '3000:opening-film';
 
 const FILM = {
-  wide: '/media/cinema/opening-film-16x9.mp4',
-  tall: '/media/cinema/opening-film-9x16.mp4',
-  posterWide: '/media/cinema/opening-film-poster.jpg',
-  posterTall: '/media/cinema/opening-film-poster-9x16.jpg',
+  wide: '/media/cinema/opening-film-16x9.mp4?v=20270102',
+  tall: '/media/cinema/opening-film-9x16.mp4?v=20270102',
+  posterWide: '/media/cinema/opening-film-poster.jpg?v=20270102',
+  posterTall: '/media/cinema/opening-film-poster-9x16.jpg?v=20270102',
 };
 
 const SKIP_PATHS = [

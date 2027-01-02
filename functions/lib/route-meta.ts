@@ -34,7 +34,7 @@ type DailyMeta = RouteMetaEntry & { daily?: string };
 export const APEX_HOST = '3000studios.vip';
 export const WWW_HOST = 'www.3000studios.vip';
 export const ORIGIN = `https://${APEX_HOST}`;
-export const DEFAULT_OG_IMAGE = `${ORIGIN}/media/official-3000-studios-profile.png`;
+export const DEFAULT_OG_IMAGE = `${ORIGIN}/media/brand/3000-studios-emblem-og.jpg`;
 
 export const NOT_FOUND_META: RouteMetaEntry = {
   title: 'Page not found — 3000 Studios VIP',

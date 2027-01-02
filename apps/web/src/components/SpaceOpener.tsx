@@ -84,7 +84,7 @@ export function SpaceOpener({ forceOpen = false, onComplete }: SpaceOpenerProps)
       {
         label: songs[0]?.title.toUpperCase() || 'THE MUSIC VAULT',
         sub: '3000 STUDIOS SOUND',
-        src: songs[0]?.cover || '/media/official-3000-studios-profile.webp',
+        src: songs[0]?.cover || '/media/brand/3000-studios-emblem.webp',
         side: 1,
         yBias: 0.08,
         zStart: 3.4,
@@ -93,7 +93,7 @@ export function SpaceOpener({ forceOpen = false, onComplete }: SpaceOpenerProps)
       {
         label: books[0]?.title.toUpperCase() || '3000 STUDIOS PRESS',
         sub: '310 BOOKS PUBLISHED',
-        src: books[0] ? coverUrl(books[0]) : '/media/official-3000-studios-profile.webp',
+        src: books[0] ? coverUrl(books[0]) : '/media/brand/3000-studios-emblem.webp',
         side: -1,
         yBias: 0.12,
         zStart: 4.6,
@@ -102,7 +102,7 @@ export function SpaceOpener({ forceOpen = false, onComplete }: SpaceOpenerProps)
       {
         label: songs[1]?.title.toUpperCase() || 'OFFICIAL RELEASES',
         sub: 'SPOTIFY · APPLE · YOUTUBE',
-        src: songs[1]?.cover || '/media/official-3000-studios-profile.webp',
+        src: songs[1]?.cover || '/media/brand/3000-studios-emblem.webp',
         side: 1,
         yBias: -0.12,
         zStart: 5.8,
@@ -111,7 +111,7 @@ export function SpaceOpener({ forceOpen = false, onComplete }: SpaceOpenerProps)
       {
         label: books[1]?.title.toUpperCase() || 'FLOATING LIBRARY',
         sub: 'WORLDS TO EXPLORE',
-        src: books[1] ? coverUrl(books[1]) : '/media/official-3000-studios-profile.webp',
+        src: books[1] ? coverUrl(books[1]) : '/media/brand/3000-studios-emblem.webp',
         side: -1,
         yBias: -0.06,
         zStart: 7.0,
@@ -120,7 +120,7 @@ export function SpaceOpener({ forceOpen = false, onComplete }: SpaceOpenerProps)
       {
         label: '3000 STUDIOS PODCAST',
         sub: 'LIVE CONVERSATIONS & SOUND',
-        src: '/media/official-3000-studios-profile.webp',
+        src: '/media/brand/3000-studios-emblem.webp',
         side: 1,
         yBias: 0.04,
         zStart: 8.2,
