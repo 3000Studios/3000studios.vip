@@ -5,7 +5,7 @@ import { publishedSongs } from '../data/publishedSongs';
 import { CASH_APP_URL } from '../lib/liveRoom';
 import '../styles/vip-luxury.css';
 
-const OWNER_EMAIL = 'mr.jwswain@gmail.com';
+const OWNER_EMAIL = 'team@3000studios.vip';
 
 /** Release count derived from catalog data at runtime — never hardcoded. */
 const RELEASE_COUNT = new Set(publishedSongs.map((s) => s.slug)).size;

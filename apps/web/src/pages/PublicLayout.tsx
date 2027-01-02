@@ -14,7 +14,7 @@ import { usePrefersReducedMotion } from '../lib/mediaQuery';
 import { fadeUp } from './PageMotion';
 import { attachNavDance, syncAllNavCurrent } from '../liquid/loader';
 
-const OWNER_EMAIL = 'mr.jwswain@gmail.com';
+const OWNER_EMAIL = 'team@3000studios.vip';
 
 const navItems = [
   { to: '/', label: 'Home', icon: '⌂', hint: 'Studio Lobby' },
@@ -355,7 +355,7 @@ export function PublicLayout({
                 Original music label, game studio, AI laboratory, and digital software creators. We build the things we want to exist.
               </p>
               <div style={{ color: '#ffd700', fontSize: 12, fontWeight: 700 }}>
-                Owner & Producer: Jeremy Swain
+                Owner & Producer: 3000 Studios
               </div>
             </div>
 
@@ -439,7 +439,7 @@ export function PublicLayout({
 
           <div style={{ borderTop: '1px solid rgba(255, 215, 0, 0.15)', paddingTop: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, fontSize: 12, color: 'var(--vip-text-muted)' }}>
             <div>
-              © {new Date().getFullYear()} 3000 Studios. All Rights Reserved. Production by Jeremy Swain.
+              © {new Date().getFullYear()} 3000 Studios. All Rights Reserved. Production by 3000 Studios.
             </div>
             <div>
               Canonical Host: <strong style={{ color: '#ffd700' }}>3000studios.vip</strong> · Deployed via Cloudflare Edge

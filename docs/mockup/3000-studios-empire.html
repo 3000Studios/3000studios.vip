@@ -352,7 +352,7 @@ section{padding-block:clamp(56px,8vw,110px);position:relative}
 <div class="app">
   <header class="hdr">
     <div class="wrap">
-      <a class="brand" href="#home" aria-label="3000 Studios home"><span class="sig"><b>3K</b></span><span class="nm">3000 STUDIOS<small>EST. ACWORTH GA</small></span></a>
+      <a class="brand" href="#home" aria-label="3000 Studios home"><span class="sig"><b>3K</b></span><span class="nm">3000 STUDIOS<small>EST. 3000</small></span></a>
       <nav class="nav" id="nav" aria-label="Primary"></nav>
       <button class="burger" id="burger" aria-label="Open menu"><i></i></button>
     </div>
@@ -362,8 +362,8 @@ section{padding-block:clamp(56px,8vw,110px);position:relative}
     <div class="wrap">
       <div class="cols">
         <div>
-          <a class="brand" href="#home" style="padding:0"><span class="sig"><b>3K</b></span><span class="nm">3000 STUDIOS<small>EST. ACWORTH GA</small></span></a>
-          <p style="color:var(--fg-3);font-size:14px;margin-top:14px;max-width:34ch">Independent music, games, books, software and live media, run by Jeremy Swain.</p>
+          <a class="brand" href="#home" style="padding:0"><span class="sig"><b>3K</b></span><span class="nm">3000 STUDIOS<small>EST. 3000</small></span></a>
+          <p style="color:var(--fg-3);font-size:14px;margin-top:14px;max-width:34ch">Independent music, games, books, software and live media, run by 3000 Studios.</p>
         </div>
         <div><h5>PLAY</h5><a href="#aeropocalypse">Aeropocalypse</a><a href="#apps">Apps</a><a href="#projects">Projects</a><a href="#live">Live</a></div>
         <div><h5>LISTEN</h5><a href="#music">Music Vault</a><a href="#video">Video Vault</a><a href="#podcast">Podcast</a><a href="#beats">Beat Packs</a></div>
@@ -446,7 +446,7 @@ V.home=()=>`
 <div class="wrap">${note("home")}</div>
 <div class="hero"><div class="wrap">
   <div class="copy">
-    <span class="eyebrow">Independent studio &middot; Acworth, Georgia</span>
+    <span class="eyebrow">Independent studio &middot; Georgia, USA</span>
     <h1><span class="metal">The 3000</span><span class="l2">Studios Empire</span></h1>
     <p class="lead">Games, music, books, software and live shows, built by one independent studio. Start with the war in the sky.</p>
     <div class="ctas">${go("aeropocalypse","Enter Aeropocalypse","btn gold")}${go("pages","Explore the empire")}</div>
@@ -491,7 +491,7 @@ V.home=()=>`
 </div></section>
 
 <section style="padding-top:0"><div class="wrap grid g2">
-  <div class="glass gilt card lift"><span class="eyebrow" style="color:var(--violet)">Latest episode &middot; 26</span><h3>Stars After Dark</h3><div class="wave" aria-hidden="true">${Array.from({length:42},(_,i)=>`<i style="--h:${30+Math.round(Math.abs(Math.sin(i*1.7))*70)};--i:${i}"></i>`).join("")}</div><p>Follow and Subscribe open with the day and weather in Acworth and close the same way every time: stay mentally happy, and mentally healthy.</p><div class="foot">${go("podcast","All 26 episodes")}</div></div>
+  <div class="glass gilt card lift"><span class="eyebrow" style="color:var(--violet)">Latest episode &middot; 26</span><h3>Stars After Dark</h3><div class="wave" aria-hidden="true">${Array.from({length:42},(_,i)=>`<i style="--h:${30+Math.round(Math.abs(Math.sin(i*1.7))*70)};--i:${i}"></i>`).join("")}</div><p>Follow and Subscribe open with the day and the weather and close the same way every time: stay mentally happy, and mentally healthy.</p><div class="foot">${go("podcast","All 26 episodes")}</div></div>
   <div class="glass gilt card lift"><span class="eyebrow" style="color:var(--jade)">3000 Studios Press</span><h3>Eight books, $9.99 each</h3><div style="display:flex;gap:10px;margin-block:6px">${BOOKS.slice(0,5).map(b=>`<div style="width:18%;aspect-ratio:2/3;border-radius:3px 6px 6px 3px;background:${b[2]};box-shadow:6px 10px 16px -8px #000"></div>`).join("")}</div><p>EPUB and PDF sold direct from the studio store. Direct from the studio store and authorized partners.</p><div class="foot">${go("books","Browse the books")}</div></div>
 </div></section>
 
@@ -534,7 +534,7 @@ V.video=()=>phero("video","Video Vault","The screening room","Free on YouTube. E
 ${[["Music videos","Every single, official video",FEATURED.slice(0,4),"music"],["Aeropocalypse cinematics","Opening, mid-game and finale",["Opening Cinematic","Mid-Game Cinematic","Finale Cinematic"],"aeropocalypse"],["Live broadcasts","Archived from Live Command",["Podcast, live","Studio session","Broadcast archive"],"live"]].map((lane,li)=>`<div><div class="sec-head" style="margin-bottom:18px"><div class="l"><span class="eyebrow">${lane[1]}</span><h3 style="font-size:40px">${lane[0]}</h3></div>${go(lane[3],"Go to "+lane[3])}</div><div class="grid g4">${lane[2].map((t,i)=>`<a class="glass lift sheen" href="https://www.youtube.com/@3000Studio" target="_blank" rel="noopener" style="aspect-ratio:16/10;display:grid;place-items:center;position:relative;background:${cv(i+li*3)}"><span style="width:58px;height:58px;border-radius:50%;background:rgba(6,5,10,.7);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center"><span class="tri"></span></span><b style="position:absolute;left:14px;bottom:10px;font-family:var(--f-display);font-size:22px;text-transform:uppercase">${esc(t)}</b></a>`).join("")}</div></div>`).join("")}
 </div></section>`;
 
-V.live=()=>phero("live","Live Command","On air from<br>Acworth","Watch 3000 Studios live: broadcast deck, schedule and chat. Between shows the stage shows what is coming and what just aired.","rgba(61,242,168,.3)")+`
+V.live=()=>phero("live","Live Command","On air from<br>the studio","Watch 3000 Studios live: broadcast deck, schedule and chat. Between shows the stage shows what is coming and what just aired.","rgba(61,242,168,.3)")+`
 <section style="padding-top:0"><div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))">
   <div class="glass gilt" style="aspect-ratio:16/9;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,rgba(61,242,168,.18),transparent 60%),#05090a;max-width:100%">
     <div class="stars" style="opacity:.3"></div><div style="text-align:center;position:relative;display:grid;gap:10px;justify-items:center"><span class="chip">Off air</span><h3 style="font-size:40px">Next broadcast</h3><p style="color:var(--fg-2)">Announced here and on 3000 Studios social channels.</p></div>
@@ -546,7 +546,7 @@ V.live=()=>phero("live","Live Command","On air from<br>Acworth","Watch 3000 Stud
   </div>
 </div></section>`;
 
-V.podcast=()=>phero("podcast","The 3000 Studios Podcast","Follow and<br>Subscribe","26 episodes with hosts Follow and Subscribe. Each show opens with the day and weather in Acworth, features a song from the vault and takes a surprise call.","rgba(155,107,255,.45)",`<div class="hero ctas" style="padding:0">${ext("https://www.youtube.com/@3000Studio","Watch on YouTube","btn gold")}${ext("https://3000studios.substack.com","Substack")}</div>`)+`
+V.podcast=()=>phero("podcast","The 3000 Studios Podcast","Follow and<br>Subscribe","26 episodes with hosts Follow and Subscribe. Each show opens with the day and the weather, features a song from the vault and takes a surprise call.","rgba(155,107,255,.45)",`<div class="hero ctas" style="padding:0">${ext("https://www.youtube.com/@3000Studio","Watch on YouTube","btn gold")}${ext("https://3000studios.substack.com","Substack")}</div>`)+`
 <section style="padding-top:0"><div class="wrap" style="display:grid;gap:22px">
   <div class="hosts"><div class="glass host"><div class="av" style="--av:linear-gradient(135deg,#9b6bff,#3ee8ff)"></div><div><b>Follow</b><p style="color:var(--fg-3);font-size:14px">Co-host</p></div></div><div class="glass host"><div class="av" style="--av:linear-gradient(135deg,#f2c867,#ff5a2c)"></div><div><b>Subscribe</b><p style="color:var(--fg-3);font-size:14px">Co-host</p></div></div></div>
   <div class="glass gilt card"><span class="eyebrow" style="color:var(--violet)">Latest &middot; Episode 26</span><h3>Stars After Dark</h3><div class="wave" aria-hidden="true">${Array.from({length:64},(_,i)=>`<i style="--h:${25+Math.round(Math.abs(Math.sin(i*1.3)*Math.cos(i*.4))*75)};--i:${i}"></i>`).join("")}</div></div>
@@ -592,9 +592,9 @@ V.post=()=>`<div class="wrap">${note("post")}</div><div class="phero"><div class
 <section style="padding-top:0"><div class="wrap"><div class="article"><div style="height:280px;border-radius:var(--r);background:${POSTS[0][2]};position:relative;overflow:hidden">${""}</div><p>Aeropocalypse has 24 named bosses, from Vanguard Sentinel at level one to Apex Overlord 3000 at the end. Each one fights in phases, and each phase changes its bullet pattern.</p><blockquote>Four threat classes set the pace: ALPHA, OMEGA, TITAN and NEXUS.</blockquote><h2>Multi-phase combat</h2><p>Read the full post on the live site. This mockup shows the long-read layout: a narrow measure, generous spacing, pull quotes and related posts at the end.</p></div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sec-head"><div class="l"><span class="eyebrow">Related</span><h2>Keep <span class="metal">reading</span></h2></div></div><div class="grid g3">${POSTS.slice(1,4).map(p=>`<a class="glass post lift" href="#post"><div class="ph" style="--pc:${p[2]}"></div><div class="bd"><span class="chip">${p[1]}</span><h3>${esc(p[0])}</h3></div></a>`).join("")}</div></div></section>`;
 
-V.about=()=>phero("about","About 3000 Studios","Built<br>different","Independent AI-driven music production, cinematic video, games and creator media, from Acworth, Georgia to every screen on earth.","rgba(242,200,103,.4)",`<div class="stats">${stat("51","Released tracks")}${stat("26","Podcast episodes","vi")}${stat("8","Books in store","cy")}${stat("6","Blog articles","em")}</div>`)+`
+V.about=()=>phero("about","About 3000 Studios","Built<br>different","Independent AI-driven music production, cinematic video, games and creator media, to every screen on earth.","rgba(242,200,103,.4)",`<div class="stats">${stat("51","Released tracks")}${stat("26","Podcast episodes","vi")}${stat("8","Books in store","cy")}${stat("6","Blog articles","em")}</div>`)+`
 <section style="padding-top:0"><div class="wrap grid g2" style="align-items:start">
-  <div class="glass gilt card" style="padding:30px"><span class="eyebrow">The founder</span><h3 style="font-size:40px">Jeremy Swain</h3><p>Founded 3000 Studios as an independent label and creator media brand. Songs play as 1-minute previews on the site, and the catalog is distributed through DistroKid. The studio also runs a growing apps lab.</p></div>
+  <div class="glass gilt card" style="padding:30px"><span class="eyebrow">The studio</span><h3 style="font-size:40px">3000 Studios</h3><p>Founded 3000 Studios as an independent label and creator media brand. Songs play as 1-minute previews on the site, and the catalog is distributed through DistroKid. The studio also runs a growing apps lab.</p></div>
   <div class="glass" style="padding:10px">${[["Music","51 songs on every platform"],["Podcast","Follow and Subscribe, 26 episodes"],["Press","8 books in the studio store"],["Games","Aeropocalypse: Online in closed testing"],["Software","Amped Ear 3000 and the apps lab"],["Live","Live Command broadcast deck"]].map((r,i)=>`<div class="trk" style="grid-template-columns:44px 1fr"><span class="n">${String(i+1).padStart(2,"0")}</span><span><b>${r[0]}</b> <span style="color:var(--fg-3)">&middot; ${r[1]}</span></span></div>`).join("")}</div>
 </div></section>`;
 
@@ -605,7 +605,7 @@ V.contact=()=>phero("contact","Book the studio","Contact<br>3000 Studios","Booki
 </div></section>`;
 
 const legal=(id,title,eff,secs)=>phero(id,"Legal",title,eff,"rgba(255,255,255,.12)")+`<section style="padding-top:0"><div class="wrap legal"><nav aria-label="Sections">${secs.map((s,i)=>`<a href="#${id}" data-jump="${id}-${i}">${s[0]}</a>`).join("")}</nav><div class="doc">${secs.map((s,i)=>`<div class="glass card" data-sec="${id}-${i}"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("")}</div></div></section>`;
-V.privacy=()=>legal("privacy","Privacy<br>policy","Effective November 7, 2026. Operated by 3000 Studios (Jeremy Swain).",[["What we collect","Messages sent through the contact form, and local storage for playback settings and cookie consent."],["Hosting","The site is hosted on Cloudflare."],["Third parties","TikTok Login Kit, YouTube embeds, DistroKid HyperFollow and Spotify links."],["Advertising and cookies","With consent, Google AdSense and similar partners may use cookies, including the DoubleClick DART cookie."],["Payments","Merch is paid through Stripe or PayPal payment links."],["Children","The site is not directed at children under 13."]]);
+V.privacy=()=>legal("privacy","Privacy<br>policy","Effective November 7, 2026. Operated by 3000 Studios.",[["What we collect","Messages sent through the contact form, and local storage for playback settings and cookie consent."],["Hosting","The site is hosted on Cloudflare."],["Third parties","TikTok Login Kit, YouTube embeds, DistroKid HyperFollow and Spotify links."],["Advertising and cookies","With consent, Google AdSense and similar partners may use cookies, including the DoubleClick DART cookie."],["Payments","Merch is paid through Stripe or PayPal payment links."],["Children","The site is not directed at children under 13."]]);
 V.terms=()=>legal("terms","Terms of<br>service","Effective 12 September 2026.",[["The service","Streaming on the site is free. Store royalties are handled through DistroKid."],["Acceptable use","Use the site lawfully and respect the studio's work."],["TikTok promo","How TikTok promotion on the site works."],["YouTube and Instagram","Official videos live on @3000Studio. Shorts and Reels are 15-second promo cuts with a HyperFollow link."],["User content","What happens to anything you submit."],["Ads","Google AdSense or similar ads may appear."],["Disclaimer","The site is provided as-is."]]);
 
 /* page index: a live picture of every page */

@@ -9,7 +9,7 @@ import { WhepStreamPlayer } from '../components/WhepStreamPlayer';
 import { ADSENSE_LIVE_SLOT } from '../lib/adsense';
 
 /**
- * /live — Live Command, redesigned as the ON AIR FROM ACWORTH broadcast
+ * /live — Live Command, redesigned as the ON AIR FROM THE STUDIO broadcast
  * deck (mockup section 5).
  *
  * Honest live state, same as the page it replaces: `detectIsLive()` runs
@@ -68,7 +68,7 @@ export function LiveCommandPage() {
             {live === null ? 'Checking signal…' : isLive ? 'Live now' : 'Offline'}
           </span>
           <h1 className="nn-chrome" style={{ fontSize: 'clamp(38px, 8vw, 84px)', marginTop: 18 }}>
-            ON AIR FROM ACWORTH
+            ON AIR FROM THE STUDIO
           </h1>
           <p>
             Watch 3000 Studios live: broadcast deck, schedule and chat.

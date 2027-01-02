@@ -86,7 +86,7 @@ export function EpisodeSection() {
           Stars After Dark
         </h2>
         <p className="empire-lede">
-          Follow and Subscribe open with the day and weather in Acworth and close the same way
+          Follow and Subscribe open with the day and the weather and close the same way
           every time: stars after dark.
         </p>
         <Link className="empire-text-link" to="/podcast">
@@ -227,8 +227,8 @@ const FAQS = [
     a: 'Yes — booking, sync and press go through the contact form, and the studio replies to every message.',
   },
   {
-    q: 'Where is the studio based?',
-    a: 'Acworth, Georgia.',
+    q: 'Where can I hear 3000 Studios?',
+    a: 'Everywhere online. 3000 Studios is an independent label that ships to every platform.',
   },
 ] as const;
 

@@ -106,7 +106,7 @@ export function HeroEQ({ live }: { live: boolean }) {
           transition={{ duration: 0.8, delay: 0.35 }}
         >
           {live && <span className="v3-live-dot" aria-hidden="true" />}
-          {live ? 'On air now' : 'Independent label · Acworth, Georgia'}
+          {live ? 'On air now' : 'Independent label · Original music'}
         </motion.span>
 
         <motion.h1

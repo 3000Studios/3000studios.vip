@@ -38,7 +38,7 @@ export function AboutPage() {
           </h1>
           <p>
             Independent AI-driven music production, cinematic video, games, and
-            creator media — from Acworth, Georgia to every screen on earth.
+            creator media — to every screen on earth.
           </p>
         </section>
 
@@ -62,7 +62,7 @@ export function AboutPage() {
               <p style={{ margin: 0 }}>
                 <strong style={{ color: 'var(--nn-cyan)' }}>3000 Studios</strong> is an
                 independent music production label and creator media brand founded
-                by Jeremy Swain. Every release begins in the studio: original
+                as an independent studio. Every release begins in the studio: original
                 songwriting, cutting-edge AI production assistance, and meticulous
                 human arrangement, vocal production, mixing, and mastering.
               </p>
@@ -89,7 +89,7 @@ export function AboutPage() {
                 <Icon size={20} weight="duotone" />
               </a>
             ))}
-            <a href="mailto:mr.jwswain@gmail.com" aria-label="Email" title="Email">
+            <a href="mailto:team@3000studios.vip" aria-label="Email" title="Email">
               <EnvelopeSimple size={20} weight="duotone" />
             </a>
           </div>

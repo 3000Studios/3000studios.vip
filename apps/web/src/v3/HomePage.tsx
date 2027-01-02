@@ -71,7 +71,7 @@ export function HomePage() {
   usePageMeta({
     title: 'Official Music & Live Stage',
     description:
-      '3000 Studios — original music, cinematic videos, and live broadcasts from Acworth, Georgia. New singles weekly, on all platforms.',
+      '3000 Studios — original music, cinematic videos, and live broadcasts. New singles weekly, on all platforms.',
   });
 
   useEffect(() => {
@@ -234,7 +234,7 @@ export function HomePage() {
               <div className="mv-titlemeta">
                 <span className="artist">3000 Studios</span>
                 <span>Official Music Video</span>
-                <span>Acworth, Georgia</span>
+                <span>3000 Studios</span>
                 <a href={youtubeWatchUrl(current.videoId)} target="_blank" rel="noreferrer">
                   Watch on YouTube ↗
                 </a>

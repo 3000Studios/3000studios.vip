@@ -1,7 +1,7 @@
 import { PublicLayoutV2, LiveLine } from '../v2/PublicLayoutV2';
 import { Reveal } from '../v2/Reveal';
 
-const OWNER_EMAIL = 'mr.jwswain@gmail.com';
+const OWNER_EMAIL = 'team@3000studios.vip';
 
 const sections: { heading: string; body: string }[] = [
   {
