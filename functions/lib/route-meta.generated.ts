@@ -25,15 +25,15 @@ export type RouteMetaEntry = {
 export const STATIC_ROUTES: Record<string, RouteMetaEntry> = {
   "/": {
     "title": "3000 Studios VIP — Games, Books, Music & Creative Technology",
-    "description": "3000 Studios from Acworth, Georgia: AEROPOCALYPSE: ONLINE, free on Google Play, plus original music, books, the Follow and Subscribe podcast, and merch."
+    "description": "3000 Studios: AEROPOCALYPSE: ONLINE, free on Google Play, plus original music, books, the Follow and Subscribe podcast, and merch."
   },
   "/about": {
     "title": "About — 3000 Studios VIP",
-    "description": "3000 Studios is an independent, AI-driven music and media studio in Acworth, Georgia — original music, cinematic video, games, and live broadcasts."
+    "description": "3000 Studios is an independent, AI-driven music and media studio — original music, cinematic video, games, and live broadcasts."
   },
   "/contact": {
     "title": "Contact — 3000 Studios VIP",
-    "description": "Book 3000 Studios — sync licenses, music features, live stream bookings, brand sponsorships, and press. Reach Jeremy Swain directly."
+    "description": "Book 3000 Studios — sync licenses, music features, live stream bookings, brand sponsorships, and press. Reach the studio directly."
   },
   "/terms": {
     "title": "Terms Of Use — 3000 Studios VIP",

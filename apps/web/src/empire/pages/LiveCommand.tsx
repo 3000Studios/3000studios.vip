@@ -118,7 +118,7 @@ export function LiveCommand() {
           <>
             On air from
             <br />
-            Acworth
+            the studio
           </>
         }
         lead="Watch 3000 Studios live: the broadcast deck, the schedule and the chat. When the studio goes live, the feed takes over this screen by itself."

@@ -1,7 +1,7 @@
 export const MONTHLY_PRICE_CENTS = 399;
 export const YEARLY_PRICE_CENTS = 1999;
 
-export const OWNER_EMAIL = 'mr.jwswain@gmail.com';
+export const OWNER_EMAIL = 'team@3000studios.vip';
 
 /** Primary buy destinations — every song/track links to a purchase path. */
 export const SHOPIFY_STORE_URL = 'https://boughtitonline.com';

@@ -132,7 +132,7 @@ export function MusicPage() {
           </h1>
           <p>
             Original high-energy electronic, bass, hip-hop, and cybernetic
-            compositions produced by Jeremy Swain — presented as Sonic Print
+            compositions produced by 3000 Studios — presented as Sonic Print
             posters.
           </p>
           <div className="sp-hero-note">
