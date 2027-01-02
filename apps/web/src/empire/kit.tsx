@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { LiveVideo, topicForPath } from '../cinema/LiveVideo';
 import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react';
 import { Header } from '../v2/Header';
 import { Footer } from '../v2/Footer';
@@ -30,8 +31,14 @@ export function PageHero({
   orb?: string;
   children?: ReactNode;
 }) {
+  const topic = topicForPath(useLocation().pathname);
   return (
-    <section className="ep-hero em-nostagger">
+    <section className={`ep-hero em-nostagger${topic ? ' cx-has-herovideo' : ''}`}>
+      {topic ? (
+        <div className="cx-herovideo" aria-hidden="true">
+          <LiveVideo topic={topic} eager />
+        </div>
+      ) : null}
       <div className="ep-orb" style={{ '--orb': orb } as CSSProperties} aria-hidden="true" />
       <div className="em-wrap">
         <span className="em-kicker">{eyebrow}</span>

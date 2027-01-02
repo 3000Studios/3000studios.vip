@@ -17,6 +17,9 @@ import './empire/empire.css';
 import { RouteWallpaper } from './components/RouteWallpaper';
 import './styles/v3-wallpaper.css';
 import './styles/visual-upgrade.css';
+import './cinema/cinema.css';
+import { OpeningFilm } from './cinema/OpeningFilm';
+import { ScrollCinema } from './cinema/ScrollCinema';
 
 /* Route-level code splitting (fast-track 2026-10-29, audit Phase 2):
    every secondary page is lazy-loaded. Only the home page and the layout
@@ -133,6 +136,10 @@ function RootLayout() {
       {/* EMPIRE redesign 2026-11-18: per-page live aura, touch glow, click
           sounds + rings, scroll reveals, music-reactive headers, phone tilt. */}
       <EmpireFX />
+      {/* CINEMA layer (Boss order, 2027-01-02): one-minute opening film on
+          the first visit of a session, plus scroll-linked depth. */}
+      <OpeningFilm />
+      <ScrollCinema />
       <FxGate>
         <SparkClickFX />
         <StageFX />

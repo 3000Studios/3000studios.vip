@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { PublicLayoutV2 } from '../v2/PublicLayoutV2';
+import { LiveVideo } from '../cinema/LiveVideo';
 import '../styles/hire.css';
 import { FULL_BOOKS } from '../data/storeBooks.full';
 
@@ -42,7 +43,10 @@ export function HirePage() {
   return (
     <PublicLayoutV2>
       <div className="em-wrap hire-wrap">
-        <header className="hire-hero">
+        <header className="hire-hero cx-has-herovideo">
+          <div className="cx-herovideo" aria-hidden="true">
+            <LiveVideo topic="hire" eager />
+          </div>
           <span className="em-kicker">Services</span>
           <h1>
             Hire <span className="hire-accent">3000 Studios</span>

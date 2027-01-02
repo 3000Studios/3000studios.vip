@@ -43,6 +43,29 @@ export function GlobalChromeWallpaper({ zone }: GlobalChromeWallpaperProps) {
       };
     });
 
+    /* Live response (Boss order, 2027-01-02): the ribbons lean toward the
+       pointer or finger, a spotlight follows it, and every tap or click
+       drops a shockwave with sparks. */
+    const ptr = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, on: 0 };
+    const waves: { x: number; y: number; t0: number }[] = [];
+    const onMove = (e: PointerEvent) => {
+      const r = parent.getBoundingClientRect();
+      ptr.tx = (e.clientX - r.left) / Math.max(1, r.width);
+      ptr.ty = (e.clientY - r.top) / Math.max(1, r.height);
+      ptr.on = 1;
+    };
+    const onLeave = () => {
+      ptr.on = 0;
+    };
+    const onDown = (e: PointerEvent) => {
+      onMove(e);
+      waves.push({ x: ptr.tx, y: ptr.ty, t0: performance.now() });
+      if (waves.length > 6) waves.shift();
+    };
+    parent.addEventListener('pointermove', onMove, { passive: true });
+    parent.addEventListener('pointerdown', onDown, { passive: true });
+    parent.addEventListener('pointerleave', onLeave, { passive: true });
+
     const resize = () => {
       const rect = parent.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -58,6 +81,9 @@ export function GlobalChromeWallpaper({ zone }: GlobalChromeWallpaperProps) {
     const draw = (ms: number) => {
       if (!w || !h) return;
       const t = reduced ? 12000 : ms;
+      ptr.x += (ptr.tx - ptr.x) * 0.12;
+      ptr.y += (ptr.ty - ptr.y) * 0.12;
+      const pull = ptr.on;
       ctx.clearRect(0, 0, w, h);
 
       // Shared deep cosmic base gradient
@@ -77,6 +103,8 @@ export function GlobalChromeWallpaper({ zone }: GlobalChromeWallpaperProps) {
         { cx: 0.84 + Math.sin(t * 0.00035 + 1.4) * 0.1, cy: 0.55 + Math.cos(t * 0.00022) * 0.25, r: Math.max(w * 0.24, 170), c: 'rgba(62, 232, 255, 0.15)' },
       ];
       for (const orb of orbs) {
+        orb.cx += (ptr.x - orb.cx) * 0.18 * pull;
+        orb.cy += (ptr.y - orb.cy) * 0.18 * pull;
         const g = ctx.createRadialGradient(orb.cx * w, orb.cy * h, 0, orb.cx * w, orb.cy * h, orb.r);
         g.addColorStop(0, orb.c);
         g.addColorStop(1, 'rgba(0, 0, 0, 0)');
@@ -96,7 +124,9 @@ export function GlobalChromeWallpaper({ zone }: GlobalChromeWallpaperProps) {
         ctx.strokeStyle = r.color;
         ctx.lineWidth = r.lw;
         for (let x = 0; x <= w + step; x += step) {
+          const near = Math.exp(-(((x - ptr.x * w) / (w * 0.08)) ** 2));
           const y =
+            (ptr.y * h - r.yBase) * near * 0.7 * pull +
             r.yBase +
             Math.sin(x * r.freq + t * r.speed) * r.amp +
             Math.cos(x * r.freq * 0.5 - t * r.speed * 0.6) * (r.amp * 0.4);
@@ -106,6 +136,51 @@ export function GlobalChromeWallpaper({ zone }: GlobalChromeWallpaperProps) {
         ctx.stroke();
       }
       ctx.restore();
+
+      // Pointer spotlight + tap shockwaves
+      if (pull > 0) {
+        const px = ptr.x * w;
+        const py = ptr.y * h;
+        const sg = ctx.createRadialGradient(px, py, 0, px, py, Math.max(90, h * 1.6));
+        sg.addColorStop(0, 'rgba(255, 236, 180, 0.34)');
+        sg.addColorStop(0.35, 'rgba(62, 232, 255, 0.12)');
+        sg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = sg;
+        ctx.fillRect(0, 0, w, h);
+        ctx.restore();
+      }
+      const nowMs = performance.now();
+      for (let i = waves.length - 1; i >= 0; i--) {
+        const wv = waves[i];
+        const age = (nowMs - wv.t0) / 750;
+        if (age >= 1) {
+          waves.splice(i, 1);
+          continue;
+        }
+        const cx = wv.x * w;
+        const cy = wv.y * h;
+        const rad = 8 + age * Math.max(120, w * 0.12);
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = `rgba(242, 200, 103, ${(0.75 * (1 - age)).toFixed(3)})`;
+        ctx.lineWidth = 2.5 * (1 - age) + 0.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(62, 232, 255, ${(0.5 * (1 - age)).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad * 0.62, 0, Math.PI * 2);
+        ctx.stroke();
+        for (let k = 0; k < 10; k++) {
+          const a = (k / 10) * Math.PI * 2 + wv.t0;
+          const d = rad * (0.7 + (k % 3) * 0.15);
+          ctx.fillStyle = k % 2 ? `rgba(255, 226, 148, ${(1 - age).toFixed(3)})` : `rgba(126, 240, 255, ${(1 - age).toFixed(3)})`;
+          ctx.fillRect(cx + Math.cos(a) * d - 1.5, cy + Math.sin(a) * d - 1.5, 3, 3);
+        }
+        ctx.restore();
+      }
 
       // Drifting starlight motes
       for (const m of motes) {
@@ -136,11 +211,18 @@ export function GlobalChromeWallpaper({ zone }: GlobalChromeWallpaperProps) {
     );
     io.observe(canvas);
 
+    const unbind = () => {
+      parent.removeEventListener('pointermove', onMove);
+      parent.removeEventListener('pointerdown', onDown);
+      parent.removeEventListener('pointerleave', onLeave);
+    };
+
     if (reduced) {
       draw(12000);
       return () => {
         ro.disconnect();
         io.disconnect();
+        unbind();
       };
     }
 
@@ -156,6 +238,7 @@ export function GlobalChromeWallpaper({ zone }: GlobalChromeWallpaperProps) {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      unbind();
     };
   }, [zone]);
 
