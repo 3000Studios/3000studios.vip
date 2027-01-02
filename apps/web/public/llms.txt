@@ -1,7 +1,7 @@
 # 3000 Studios VIP
 
 > 3000 Studios is an independent, AI-driven music and media studio based in
-> Acworth, Georgia, run by Jeremy Swain. The studio releases original music
+> Acworth, Georgia, run by 3000 Studios. The studio releases original music
 > (new singles weekly, streaming on every platform), produces cinematic music
 > videos, broadcasts live shows, and develops AEROPOCALYPSE ONLINE, an
 > arcade flight combat game. Every song previews free for one minute
@@ -14,7 +14,7 @@
 - [Video Vault](https://3000studios.vip/video): Official music videos and Aeropocalypse cinematics.
 - [Live Stage](https://3000studios.vip/live): Watch 3000 Studios live broadcasts.
 - [Podcast](https://3000studios.vip/podcast): The 3000 Studios Podcast — every episode.
-- [Books](https://3000studios.vip/books): Books by Jeremy Swain from 3000 Studios Press — 296 listed titles (264 on sale now) across Payhip, XinXii, Gumroad, Books2Read, Ko-fi, and itch.io.
+- [Books](https://3000studios.vip/books): Books by 3000 Studios from 3000 Studios Press — 296 listed titles (264 on sale now) across Payhip, XinXii, Gumroad, Books2Read, Ko-fi, and itch.io.
 - [Beat Packs](https://3000studios.vip/beats): License 3000 Studios instrumentals and bundles.
 - [AEROPOCALYPSE ONLINE](https://3000studios.vip/aeropocalypse): AEROPOCALYPSE ONLINE — the arcade flight combat game with 25 stages and 24 bosses.
 - [Shop](https://3000studios.vip/shop): Merch, singles, and studio services.
@@ -31,6 +31,6 @@
 
 ## Contact
 
-- Email: mr.jwswain@gmail.com
+- Email: support@3000studios.vip
 - YouTube: https://www.youtube.com/@3000Studio
 - Spotify: https://open.spotify.com/artist/6VVHgvCMlHO6Ah7dkAIlik
