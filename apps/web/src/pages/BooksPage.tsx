@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { BookTornado } from '../cinema/BookTornado';
 import { Link } from 'react-router-dom';
 import { MagnifyingGlass } from '@phosphor-icons/react';
 import { PublicLayoutV2 } from '../v2/PublicLayoutV2';
@@ -58,6 +59,11 @@ export function BooksPage() {
   return (
     <PublicLayoutV2>
       <div className="em-wrap" style={{ paddingTop: 'clamp(28px, 6vw, 64px)' }}>
+        <BookTornado
+          books={FULL_BOOKS}
+          title="The Book Tornado"
+          lead={`${FULL_BOOKS.length} titles whipped into one storm. Swipe to spin it faster, tap any cover to buy.`}
+        />
         <SpineRack />
         <header className="em-sec-head" style={{ marginBottom: 8, marginTop: 28 }}>
           <div>

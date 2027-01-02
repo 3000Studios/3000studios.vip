@@ -1,5 +1,5 @@
 import { ShowcaseHero, ShowcaseGrid, ShowcaseJournal } from './home/Showcase';
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   GameController,
@@ -47,11 +47,7 @@ import { SpotlightRotator, type SpotlightItem } from './home/SpotlightRotator';
 import { MusicRail } from './home/MusicRail';
 import { SpineRack } from '../components/SpineRack';
 import { RailArrows } from '../components/RailArrows';
-import { shouldShowSpaceOpener } from '../components/SpaceOpener';
 
-const SpaceOpener = lazy(() =>
-  import('../components/SpaceOpener').then((m) => ({ default: m.SpaceOpener })),
-);
 
 /* Featured video: 'Always Feel Like' (oEmbed-verified official video). The
    first catalog entry pairs a title with a Shorts id, so it is skipped. */
@@ -323,14 +319,6 @@ function buildSpotlight(): SpotlightItem[] {
 }
 
 export function EmpireHome() {
-  const [showOpener, setShowOpener] = useState<boolean>(() => shouldShowSpaceOpener());
-  const [openerKey, setOpenerKey] = useState(0);
-
-  const replayOpener = useCallback(() => {
-    setOpenerKey((k) => k + 1);
-    setShowOpener(true);
-  }, []);
-
   const stepSection = useCallback((dir: -1 | 1) => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('.em-page main > section'));
     if (sections.length === 0) return;
@@ -358,15 +346,6 @@ export function EmpireHome() {
     <div className="em-home">
       <Header />
       <main id="main">
-        {showOpener && (
-          <Suspense fallback={null}>
-            <SpaceOpener
-              key={openerKey}
-              forceOpen={openerKey > 0}
-              onComplete={() => setShowOpener(false)}
-            />
-          </Suspense>
-        )}
         <nav className="vu-section-nav" aria-label="Navigate homepage sections">
           <button type="button" onClick={() => stepSection(-1)} aria-label="Previous homepage section">
             <CaretLeft size={16} weight="bold" />
@@ -376,7 +355,7 @@ export function EmpireHome() {
             <CaretRight size={16} weight="bold" />
           </button>
         </nav>
-        <ShowcaseHero onReplayIntro={replayOpener} />
+        <ShowcaseHero />
         <ShowcaseGrid />
         <ShowcaseJournal />
         {/* Hero: the Command Atrium over the Aeropocalypse key art. */}

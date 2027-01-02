@@ -153,6 +153,16 @@ export function RouteWallpaper() {
       ptr.on = true;
     };
     window.addEventListener('pointermove', onPointer, { passive: true });
+    /* Touch and click response (Boss order, 2027-01-02): every tap or click
+       on the page drops a ripple in this page's own colours, and a soft
+       glow trails the mouse or finger. */
+    const ripples: { x: number; y: number; t0: number }[] = [];
+    const onTap = (e: PointerEvent) => {
+      onPointer(e);
+      ripples.push({ x: e.clientX, y: e.clientY, t0: performance.now() });
+      if (ripples.length > 8) ripples.shift();
+    };
+    window.addEventListener('pointerdown', onTap, { passive: true });
 
     const density = Math.min(90, Math.max(28, Math.floor((window.innerWidth * window.innerHeight) / 26000)));
     const motes = makeParticles(density, window.innerWidth, window.innerHeight);
@@ -219,7 +229,7 @@ export function RouteWallpaper() {
       }
     };
 
-    const draw = (t: number) => {
+    const drawScene = (t: number) => {
       paintBase();
       const px = ptr.on ? ptr.x : 0.5 + Math.sin(t * 0.00007) * 0.08;
       const py = ptr.on ? ptr.y : 0.4;
@@ -878,11 +888,43 @@ export function RouteWallpaper() {
       }
     };
 
+    const draw = (t: number) => {
+      drawScene(t);
+      if (ptr.on) {
+        const gx = ptr.x * w;
+        const gy = ptr.y * h;
+        const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.min(w, h) * 0.32);
+        g.addColorStop(0, rgb(col[0], 0.16));
+        g.addColorStop(1, rgb(col[0], 0));
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+      const now = performance.now();
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const r = ripples[i];
+        const age = (now - r.t0) / 1100;
+        if (age >= 1) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        const e = 1 - Math.pow(1 - age, 3);
+        for (let k = 0; k < 3; k++) {
+          const rad = 10 + e * (140 + k * 70);
+          ctx.strokeStyle = rgb(col[k % col.length], 0.5 * (1 - age));
+          ctx.lineWidth = 2.2 * (1 - age) + 0.4;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, rad, 0, TAU);
+          ctx.stroke();
+        }
+      }
+    };
+
     if (reduced) {
       draw(1200);
       return () => {
         window.removeEventListener('resize', size);
         window.removeEventListener('pointermove', onPointer);
+        window.removeEventListener('pointerdown', onTap);
       };
     }
 
@@ -909,6 +951,7 @@ export function RouteWallpaper() {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', size);
       window.removeEventListener('pointermove', onPointer);
+      window.removeEventListener('pointerdown', onTap);
       document.removeEventListener('visibilitychange', onVis);
     };
   }, [route, slug, reduced]);

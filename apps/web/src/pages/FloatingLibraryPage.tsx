@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { LiveVideo } from '../cinema/LiveVideo';
 import { Link } from 'react-router-dom';
 import { CaretLeft, CaretRight, ArrowSquareOut, X, Pause, Play } from '@phosphor-icons/react';
 import { PublicLayoutV2 } from '../v2/PublicLayoutV2';
@@ -110,7 +111,10 @@ export function FloatingLibraryPage() {
         <div className="fl-stars" aria-hidden="true" />
         <div className="fl-stars2" aria-hidden="true" />
 
-        <header className="fl-head">
+        <header className="fl-head cx-has-herovideo">
+          <div className="cx-herovideo" aria-hidden="true">
+            <LiveVideo topic="library" eager />
+          </div>
           <span className="fl-kicker">3000 Studios Press · A world of stories</span>
           <h1>The Floating Library</h1>
           <p>

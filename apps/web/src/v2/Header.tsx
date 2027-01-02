@@ -28,6 +28,8 @@ import { isSfxOn, playHover, playSfx, setSfxOn } from '../empire/sfx';
 import { LiveWallpaper } from '../empire/LiveWallpaper';
 import { AERO_PLAY_URL, AERO_SITE_URL, SUPPORT_EMAIL } from '../empire/links';
 import { FULL_BOOKS } from '../data/storeBooks.full';
+import { EmblemBurger } from '../cinema/EmblemBurger';
+import { GooSplash } from '../cinema/GooSplash';
 
 type Item = { to: string; label: string; sub: string; icon: React.ReactNode; color: string; nav?: boolean };
 
@@ -318,27 +320,13 @@ export function Header() {
             >
               Subscribe
             </a>
-            <button
-              ref={burgerRef}
-              type="button"
-              className={`em-burger${open ? ' is-open' : ''}`}
-              aria-expanded={open}
-              aria-controls="em-menu"
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              onClick={toggleMenu}
-              data-em-silent
-            >
-              <span aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-            </button>
+            <EmblemBurger ref={burgerRef} open={open} onClick={toggleMenu} />
           </div>
           <span className="em-scrollline" aria-hidden="true" />
         </div>
       </header>
 
+      <GooSplash open={open} anchor={burgerRef} reduced={reducedMotion} />
       <div
         id="em-menu"
         className={`em-menu${open ? ' is-open' : ''}`}

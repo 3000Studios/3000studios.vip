@@ -1,4 +1,5 @@
 import { useMemo, useState, type CSSProperties } from 'react';
+import { LiveVideo } from '../../cinema/LiveVideo';
 import { Link } from 'react-router-dom';
 import { GooglePlayLogo, Globe } from '@phosphor-icons/react';
 import { EmpirePage, Head, Stat, Go } from '../kit';
@@ -52,7 +53,10 @@ export function AeroPage() {
   );
   return (
     <EmpirePage>
-      <section className="ep-band em-nostagger">
+      <section className="ep-band em-nostagger cx-has-herovideo">
+        <div className="cx-herovideo" aria-hidden="true">
+          <LiveVideo topic="aeropocalypse" eager />
+        </div>
         <div className="em-wrap">
           <div style={{ display: 'grid', gap: 20, minWidth: 0 }}>
             <span className="ep-chip is-live">Now on Google Play</span>

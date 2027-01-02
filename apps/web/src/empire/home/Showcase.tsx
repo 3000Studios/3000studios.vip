@@ -2,6 +2,21 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { BLOG_ARTICLES } from '../../data/blogArticles';
 import './showcase.css';
+import { LiveVideo, useCardLight, cardLightStyle, type LoopTopic } from '../../cinema/LiveVideo';
+import { replayOpeningFilm } from '../../cinema/OpeningFilm';
+
+const SCENE_TOPIC: Record<string, LoopTopic> = {
+  flight: 'aeropocalypse',
+  press: 'books',
+  sound: 'music',
+  film: 'video',
+  podcast: 'podcast',
+  code: 'apps',
+  network: 'projects',
+  library: 'library',
+  store: 'shop',
+  build: 'hire',
+};
 
 const WORK = [
   {
@@ -140,10 +155,13 @@ export function LivingSurface({ zone }: { zone: 'header' | 'footer' }) {
   );
 }
 
-export function ShowcaseHero({ onReplayIntro }: { onReplayIntro?: () => void } = {}) {
+export function ShowcaseHero({ onReplayIntro = replayOpeningFilm }: { onReplayIntro?: () => void } = {}) {
   const ref = useVisibleMotion<HTMLElement>();
   return (
-    <section ref={ref} className="sx-hero" aria-labelledby="sx-title">
+    <section ref={ref} className="sx-hero cx-has-herovideo" aria-labelledby="sx-title">
+      <div className="cx-herovideo" aria-hidden="true">
+        <LiveVideo topic="home" eager />
+      </div>
       <div className="sx-grid" aria-hidden="true" />
       <div className="sx-hero-copy">
         <p className="sx-eyebrow">
@@ -188,7 +206,7 @@ export function ShowcaseHero({ onReplayIntro }: { onReplayIntro?: () => void } =
         <a href="#showcase">Scroll to discover ↓</a>
         {onReplayIntro ? (
           <button type="button" className="sx-replay-btn" onClick={onReplayIntro}>
-            ▶ Replay Space Intro
+            ▶ Play the opening film
           </button>
         ) : (
           <span>3000studios.vip</span>
@@ -202,6 +220,7 @@ export function ShowcaseGrid() {
   const [filter, setFilter] = useState('Everything');
   const ref = useVisibleMotion<HTMLElement>(filter);
   const items = WORK.filter((item) => filter === 'Everything' || item.type === filter);
+  const light = useCardLight();
   return (
     <section ref={ref} className="sx-showcase" id="showcase" aria-labelledby="sx-work-title">
       <div className="sx-section-head">
@@ -237,11 +256,14 @@ export function ShowcaseGrid() {
         {items.map((item) => (
           <Link
             to={item.to}
-            className={`sx-card sx-card--${item.scene} acss-lift`}
+            className={`sx-card sx-card--${item.scene} acss-lift cx-vcard`}
             key={item.mark}
-            style={{ '--sx-index': Number(item.mark) } as CSSProperties}
+            style={{ ...cardLightStyle, '--sx-index': Number(item.mark) } as CSSProperties}
+            {...light}
           >
             <div className="sx-card-art" aria-hidden="true">
+              <LiveVideo topic={SCENE_TOPIC[item.scene] ?? 'studio'} className="cx-vcard-video" />
+              <span className="cx-vcard-glow" />
               <span className="sx-card-number">{item.mark} / 3000</span>
               <div className="sx-scene">
                 <i />
